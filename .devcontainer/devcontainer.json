@@ -1,0 +1,9 @@
+{
+  "name": "ec-final-software-engineering",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install && npm install -g @google/gemini-cli",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Сайт", "onAutoForward": "openBrowser" }
+  }
+}
