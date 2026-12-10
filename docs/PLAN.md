@@ -5,8 +5,7 @@
 
 ## Как работаем вдвоём
 - **Турсунбеков (A)** работает в ветке `main`. В конце дня — `git push`.
-- **Адисбек (B)** работает в GitHub Codespaces с агентом Gemini по `docs/guide-adisbek.md`: одна ветка `feature/day-ЧИСЛО` на день, вечером Pull Request в `main`. Ветки и коммиты делает её агент (правила в `AGENTS.md`).
-- **Проверка Pull Request:** агент Турсунбекова проверяет код и сборку, Турсунбеков смотрит сайт глазами, потом нажимает **Merge pull request** (не Squash). Замечания отправляет Адисбек текстом.
+- **Адисбек (B)** работает в одной ветке на день. Утром: `git checkout main`, `git pull`, `git checkout -b feature/day-11` (число — сегодняшнее). Делает задачи дня, вечером — `git push origin feature/day-11` и на GitHub Pull Request в `main`. Турсунбеков смотрит и нажимает **Merge pull request** (не Squash).
 - Каждый день, когда работали, — push в тот же день.
 
 ## Задачи
