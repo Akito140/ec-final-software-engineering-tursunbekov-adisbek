@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!--
+  Прототип первого экрана главной и блока «маршрут» — утверждён в задаче 2 (брендбук).
+  Это образец для задачи 7 (главная) и 9 (учебный план), а не код сайта.
+  При переносе в React: цвета, шрифты и отступы брать из src/tokens.css через var(--...),
+  точки рисовать на <canvas> так же, как здесь. Открыть: npm run dev → /docs/hero-prototype.html
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип первого экрана — Ренессанс из точек</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jura:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lapis: #0d1847;       /* лазурит: тёмные поверхности */
+    --lapis-2: #233271;     /* лазурит светлее: линии на тёмном */
+    --parchment: #f1ede3;   /* пергамент: светлые поверхности и точки */
+    --ink: #151a33;         /* чернила: текст на светлом */
+    --ultramarine: #2a3bc4; /* ультрамарин: ссылки и линии на светлом */
+    --verdigris: #2c7a5e;   /* ярь-медянка: сигнал «готово» */
+    --muted-dark: #b8bfdc;  /* второстепенный текст на лазурите */
+    --muted-light: #4c5170; /* второстепенный текст на пергаменте */
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jura', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-weight: 500; font-size: 18px; line-height: 1.55; color: var(--ink); background: var(--parchment); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ultramarine); outline-offset: 4px; }
+  .dark :focus-visible, .overlay :focus-visible { outline-color: var(--parchment); }
+
+  /* ---------- Шапка ---------- */
+  .header { position: relative; z-index: 3; display: flex; align-items: center; gap: 28px; padding: 22px clamp(20px, 4vw, 56px); }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.15; margin-right: auto; }
+  .nav { display: flex; gap: 18px; }
+  .nav a { text-decoration: none; font-size: 15px; padding: 10px 0; white-space: nowrap; color: var(--muted-dark); transition: color .2s; }
+  .nav a:hover { color: var(--parchment); }
+  /* Кнопка в шапке: не коробка, а тихая ссылка с кольцом-меткой, как узел на чертеже */
+  .apply { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .apply span:last-child { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .ring { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; flex: none; }
+  .ring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .25s; }
+  .apply:hover .ring::after, .primary:hover .ring::after { transform: scale(1); }
+  .menu-btn { display: none; align-items: center; gap: 12px; min-height: 44px; padding: 0 4px; background: none; border: 0; color: inherit; font: 600 16px var(--sans); cursor: pointer; }
+  .menu-btn i { display: block; width: 22px; height: 1.5px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
+
+  /* ---------- Первый экран: лазурит и колонны из точек ---------- */
+  .dark { background: var(--lapis); color: var(--parchment); }
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-text { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px clamp(20px, 4vw, 56px) 96px; max-width: 760px; pointer-events: none; }
+  .hero-text a { pointer-events: auto; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(56px, 8.4vw, 128px); line-height: .92; letter-spacing: -0.01em; margin: 0 0 28px; }
+  .lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--muted-dark); max-width: 36ch; margin: 0 0 40px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+  .primary { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 26px; border: 1px solid var(--parchment); text-decoration: none; font-weight: 700; font-size: 17px; transition: background .25s, color .25s; }
+  .primary:hover { background: var(--parchment); color: var(--lapis); }
+  .quiet { font-weight: 600; font-size: 17px; text-underline-offset: 6px; text-decoration-thickness: 1px; padding: 12px 0; }
+  /* Выноски к колоннам, как пометки на полях */
+  .note { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted-dark); white-space: nowrap; transform: translateY(-50%); }
+  .note i { width: 7px; height: 7px; border: 1px solid var(--parchment); border-radius: 50%; }
+  .note b { width: 28px; border-top: 1px solid var(--muted-dark); }
+
+  /* ---------- Мобильное меню на весь экран ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 20; background: var(--lapis); color: var(--parchment); display: flex; flex-direction: column; padding: 22px clamp(20px, 4vw, 56px) 32px; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+  .overlay.open { opacity: 1; visibility: visible; }
+  .overlay-top { display: flex; align-items: center; justify-content: space-between; }
+  .overlay nav { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .overlay nav a { font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.1; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--lapis-2); }
+  .overlay nav a:hover { color: var(--muted-dark); }
+  .overlay .menu-btn { display: inline-flex; }
+
+  /* ---------- Светлая часть: маршрут обучения ---------- */
+  .route { position: relative; padding: 112px clamp(20px, 4vw, 56px) 120px; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 5vw, 72px); line-height: 1; margin: 0 0 16px; max-width: 14ch; }
+  .route .lead { color: var(--muted-light); margin-bottom: 24px; }
+  .flow { position: relative; height: 300px; margin: 0 calc(-1 * clamp(20px, 4vw, 56px)); }
+  .flow canvas { width: 100%; height: 100%; display: block; }
+  .flow-label { position: absolute; top: 18px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .flow-label::after { content: ""; display: block; width: 1px; height: 40px; background: var(--ink); margin: 6px 0 0; opacity: .5; }
+  .semesters { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid var(--ink); }
+  .semesters li { padding-top: 20px; position: relative; }
+  .semesters li::before { content: ""; position: absolute; top: -7px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ultramarine); background: var(--parchment); }
+  .semesters h3 { font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 0 0 6px; }
+  .semesters p { margin: 0; color: var(--muted-light); font-size: 17px; }
+
+  @media (max-width: 1100px) { .note { display: none; } }
+  @media (max-width: 1150px) {
+    .header .nav, .header .apply { display: none; }
+    .header .menu-btn { display: inline-flex; }
+    .hero-text { justify-content: flex-start; padding-top: 40px; padding-bottom: 320px; }
+    .semesters { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  }
+  @media (max-width: 520px) {
+    .semesters { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--ink); padding-left: 24px; gap: 28px; }
+    .semesters li { padding-top: 0; }
+    .semesters li::before { top: 10px; left: -31px; }
+    .flow { height: 220px; }
+    .flow-label { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .overlay, .ring::after, .primary, .nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Первый экран ============ -->
+<section class="hero dark" aria-label="Первый экран">
+  <canvas id="columns" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="logo" href="#" aria-label="Программная инженерия, на главную">
+      <svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg>
+      <span>Программная<br>инженерия</span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#">О направлении</a><a href="#">Учебный план</a><a href="#">Технологии</a><a href="#">Преподаватели</a><a href="#">Карьера</a><a href="#">Проекты</a><a href="#">Новости</a><a href="#">Контакты</a>
+    </nav>
+    <a class="apply" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span><span>Подать заявку</span></a>
+    <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="menu">Меню <i aria-hidden="true"></i></button>
+  </header>
+
+  <div class="hero-text">
+    <h1>Программная инженерия</h1>
+    <p class="lead">Два года очно в Бишкеке. Семьдесят процентов времени вы пишете код и собираете проекты, в конце получаете диплом государственного образца.</p>
+    <div class="actions">
+      <a class="primary" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span>Подать заявку</a>
+      <a class="quiet" href="#route">Как устроена учёба</a>
+    </div>
+  </div>
+
+  <!-- Выноски: координаты ставит скрипт, чтобы попасть точно в колонны -->
+  <div class="note" id="note1" aria-hidden="true"><i></i><b></b>2 года</div>
+  <div class="note" id="note2" aria-hidden="true"><i></i><b></b>70% практики</div>
+</section>
+
+<!-- Мобильное меню -->
+<div class="overlay" id="menu" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="overlay-top">
+    <a class="logo" href="#"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a>
+    <button class="menu-btn" id="menuClose">Закрыть</button>
+  </div>
+  <nav aria-label="Главное меню">
+    <a href="#">О направлении</a><a href="#">Учебный план</a><a href="#">Технологии</a><a href="#">Преподаватели</a><a href="#">Карьера</a><a href="#">Проекты</a><a href="#">Новости</a><a href="#">Контакты</a>
+  </nav>
+  <a class="primary" href="https://college.edu.kg/admissions" target="_blank" rel="noopener" style="align-self:flex-start"><span class="ring" aria-hidden="true"></span>Подать заявку</a>
+</div>
+
+<!-- ============ Светлая часть ============ -->
+<section class="route" id="route" aria-labelledby="routeTitle">
+  <h2 id="routeTitle">От вопросов к профессии</h2>
+  <p class="lead">Четыре семестра по полгода. Каждый следующий опирается на предыдущий.</p>
+  <div class="flow">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="flow-label" id="lblA">Много вопросов</div>
+    <div class="flow-label" id="lblB">Поступление</div>
+    <div class="flow-label" id="lblC">Профессия</div>
+  </div>
+  <ol class="semesters">
+    <!-- TODO: заменить на реальные данные — предметы 1 и 2 семестра из учебного плана -->
+    <li><h3>Семестр 1</h3><p>Предметы — в учебном плане</p></li>
+    <li><h3>Семестр 2</h3><p>Предметы — в учебном плане</p></li>
+    <li><h3>Семестр 3</h3><p>API, тестирование, DevOps, мобильная разработка</p></li>
+    <li><h3>Семестр 4</h3><p>Стажировка</p></li>
+  </ol>
+</section>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PARCH = "#f1ede3", INK = "#151a33", BLUE = "#2a3bc4";
+
+  // ---------- Логотип SE из квадратных точек ----------
+  const S = [".###.", "#...#", "#....", ".###.", "....#", "#...#", ".###."];
+  const E = ["#####", "#....", "#....", "####.", "#....", "#....", "#####"];
+  document.querySelectorAll(".dotlogo").forEach((svg) => {
+    let html = "";
+    [S, E].forEach((L, li) => L.forEach((row, y) => [...row].forEach((ch, x) => {
+      const on = ch === "#", sz = on ? 4 : 2, off = on ? 0 : 1;
+      html += `<rect x="${3 + li * 34 + x * 6 + off}" y="${3 + y * 8 + off}" width="${sz}" height="${sz}" fill="currentColor" opacity="${on ? 1 : .3}"/>`;
+    })));
+    svg.innerHTML = html;
+  });
+
+  // ---------- Мобильное меню ----------
+  const menu = document.getElementById("menu"), openBtn = document.getElementById("menuOpen"), closeBtn = document.getElementById("menuClose");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    openBtn.setAttribute("aria-expanded", open);
+    (open ? closeBtn : openBtn).focus();      // фокус уходит в меню и возвращается на кнопку
+  }
+  openBtn.onclick = () => setMenu(true);
+  closeBtn.onclick = () => setMenu(false);
+  menu.querySelectorAll("nav a").forEach((a) => (a.onclick = () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false); });
+
+  // ---------- Колонны из точек ----------
+  // Матрица Байера 4×4 решает, где ставить точку: получается штриховка, как на гравюре
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const cv = document.getElementById("columns"), cx = cv.getContext("2d");
+  let W, H, dots = [], dust = [], cols = [], mouse = { x: -1e4, y: -1e4 }, heroVisible = true;
+
+  // Яркость в точке (x, y): 0 — пусто, 1 — самая светлая часть колонны
+  function shade(x, y) {
+    for (const c of cols) {
+      const h = c.bot - c.top, v = (y - c.top) / h;
+      let top = c.top;
+      if (c.broken) top += (Math.sin(x * .09) + Math.sin(x * .23)) * .02 * H; // обломанный верх
+      if (y < top || v > 1) continue;
+      let hw, flutes = false;
+      if (!c.broken && v < .035) hw = c.w * .9;                               // плита-абака
+      else if (!c.broken && v < .09) hw = c.w * (.85 - (v - .035) * 5);       // капитель
+      else if (v < .9) { hw = c.w * .5 * (1 - .08 * v); flutes = true; }      // ствол, чуть сужается
+      else hw = c.w * (v < .94 ? .6 : v < .97 ? .68 : .76);                   // база ступенями
+      if (!c.broken && v < .1) {                                              // завитки-волюты
+        for (const side of [-1, 1]) {
+          const d = Math.hypot(x - (c.x + side * c.w * .7), y - (c.top + .06 * h));
+          if (Math.abs(d - c.w * .14) < c.w * .05) return .85;
+        }
+      }
+      const u = (x - c.x) / hw;
+      if (Math.abs(u) > 1) continue;
+      let s = Math.sqrt(1 - u * u) * (.55 + .45 * (.5 - u * .5));             // объём, свет слева
+      if (flutes) s *= .5 + .5 * (.5 + .5 * Math.cos(u * Math.PI * 7));      // каннелюры
+      return s;
+    }
+    return 0;
+  }
+
+  function buildColumns() {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const mobile = W < 1150;
+    cols = mobile
+      // На телефоне колонны стоят под текстом, в отдельной полосе высотой 300 px
+      ? [{ x: .22 * W, w: .1 * W, top: H - 270, bot: H - 12 }, { x: .5 * W, w: .1 * W, top: H - 190, bot: H - 12, broken: true }, { x: .78 * W, w: .1 * W, top: H - 290, bot: H - 12 }]
+      : [{ x: .6 * W, w: .06 * W, top: .14 * H, bot: .95 * H }, { x: .76 * W, w: .06 * W, top: .36 * H, bot: .95 * H, broken: true }, { x: .91 * W, w: .06 * W, top: .1 * H, bot: .95 * H }];
+    const step = mobile ? 4 : 5;
+    dots = [];
+    for (let gy = 0, y = 0; y < H; y += step, gy++)
+      for (let gx = 0, x = 0; x < W; x += step, gx++) {
+        const s = shade(x, y);
+        if (s > BAYER[(gy % 4) * 4 + (gx % 4)] / 16 + .04)
+          dots.push({ x, y, a: .35 + .65 * s, ph: Math.random() * 6.28, ox: 0, oy: 0 });
+      }
+    // Пыль: редкие точки по всему экрану, медленно всплывают
+    dust = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .05 + Math.random() * .15, a: .15 + Math.random() * .3 }));
+    const n1 = document.getElementById("note1"), n2 = document.getElementById("note2");
+    n1.style.left = cols[0].x + cols[0].w * .5 + 10 + "px"; n1.style.top = cols[0].top + (cols[0].bot - cols[0].top) * .35 + "px";
+    n2.style.left = cols[1].x + cols[1].w * .5 + 10 + "px"; n2.style.top = cols[1].top + (cols[1].bot - cols[1].top) * .45 + "px";
+  }
+
+  function drawColumns(t) {
+    const time = (t || 0) / 1000;
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = PARCH;
+    for (const d of dust) {
+      if (!reduce) { d.y -= d.v; if (d.y < 0) d.y = H; }
+      cx.globalAlpha = d.a; cx.fillRect(d.x, d.y, 1.5, 1.5);
+    }
+    for (const d of dots) {
+      // Своя жизнь: медленная волна яркости идёт сверху вниз
+      const wave = reduce ? 1 : .72 + .28 * Math.sin(time * .9 - d.y * .012 + d.ph * .25);
+      // Ответ на курсор: точки мягко расступаются и плавно возвращаются
+      let tx = 0, ty = 0;
+      if (!reduce) {
+        const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < 140 && dist > 0) { const f = (1 - dist / 140) ** 2 * 26; tx = dx / dist * f; ty = dy / dist * f; }
+      }
+      d.ox += (tx - d.ox) * .1; d.oy += (ty - d.oy) * .1;
+      cx.globalAlpha = d.a * wave;
+      cx.fillRect(d.x + d.ox, d.y + d.oy, 2, 2);
+    }
+    cx.globalAlpha = 1;
+    if (!reduce && heroVisible) requestAnimationFrame(drawColumns);
+  }
+
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  hero.addEventListener("pointerleave", () => (mouse = { x: -1e4, y: -1e4 }));
+
+  // ---------- Поток: хаос точек слева собирается в узел и уходит линиями вправо ----------
+  const fv = document.getElementById("flow"), fx = fv.getContext("2d");
+  let FW, FH, parts = [], fmouse = { x: -1e4, y: -1e4 }, flowVisible = true;
+  const LINES = 5;
+  let NODE = .38;                    // где стоит узел «Поступление», доля ширины
+  const spawn = (x) => ({ x, y0: (Math.random() - .5) * 2, line: Math.floor(Math.random() * LINES), sp: .4 + Math.random() * .8, j: Math.random() * 6.28 });
+
+  function buildFlow() {
+    const r = fv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    FW = r.width; FH = r.height;
+    NODE = FW < 600 ? .55 : .38;
+    fv.width = FW * dpr; fv.height = FH * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    parts = Array.from({ length: Math.round(FW / 2.2) }, () => spawn(Math.random() * FW));
+    const pad = parseFloat(getComputedStyle(document.querySelector(".route")).paddingLeft);
+    const small = FW < 600;
+    document.getElementById("lblA").style.left = pad + "px";
+    document.getElementById("lblB").style.left = FW * NODE - 4 + "px";
+    const c = document.getElementById("lblC");
+    c.style.left = FW * .8 + "px";
+    c.style.display = small ? "none" : "";          // на телефоне третьей подписи не хватает места
+  }
+
+  function flowY(p, t) {
+    const cy = FH * .62, node = FW * NODE;
+    if (p.x < node) {
+      const k = Math.pow(p.x / node, 1.6);                          // ближе к узлу — плотнее
+      return cy + p.y0 * ((1 - k) * FH * .42 + 2) + Math.sin(t * .7 + p.j) * (1 - k) * 8;
+    }
+    const k = Math.min(1, (p.x - node) / (FW * .35));
+    return cy + (p.line - (LINES - 1) / 2) * 14 * k;                // линии плавно расходятся
+  }
+
+  function drawFlow(t) {
+    const time = (t || 0) / 1000, node = FW * NODE, cy = FH * .62;
+    fx.clearRect(0, 0, FW, FH);
+    fx.strokeStyle = BLUE; fx.globalAlpha = .3; fx.lineWidth = 1;
+    for (let i = 0; i < LINES; i++) {                               // направляющие линии
+      fx.beginPath();
+      for (let x = node; x <= FW; x += 8) { const k = Math.min(1, (x - node) / (FW * .35)); fx.lineTo(x, cy + (i - (LINES - 1) / 2) * 14 * k); }
+      fx.stroke();
+    }
+    for (const p of parts) {
+      if (!reduce) { p.x += p.sp * (p.x < node ? .6 : 1.4); if (p.x > FW) Object.assign(p, spawn(0)); }
+      let y = flowY(p, time);
+      const dx = p.x - fmouse.x, dy = y - fmouse.y, dist = Math.hypot(dx, dy);
+      if (!reduce && dist < 90) y += (dy >= 0 ? 1 : -1) * (1 - dist / 90) * 22;   // курсор раздвигает поток
+      const before = p.x < node;
+      fx.globalAlpha = before ? .4 + .45 * (p.x / node) : .85;
+      fx.fillStyle = before ? INK : BLUE;
+      fx.fillRect(p.x, y, before ? 2 : 1.6, before ? 2 : 1.6);
+    }
+    // Узел «Поступление»
+    fx.globalAlpha = 1;
+    fx.beginPath(); fx.arc(node, cy, 10, 0, 6.28); fx.fillStyle = PARCH; fx.fill(); fx.strokeStyle = INK; fx.lineWidth = 1.5; fx.stroke();
+    fx.beginPath(); fx.arc(node, cy, 3.5, 0, 6.28); fx.fillStyle = INK; fx.fill();
+    if (!reduce && flowVisible) requestAnimationFrame(drawFlow);
+  }
+  fv.addEventListener("pointermove", (e) => { const r = fv.getBoundingClientRect(); fmouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  fv.addEventListener("pointerleave", () => (fmouse = { x: -1e4, y: -1e4 }));
+
+  // Анимация идёт, только пока блок виден на экране
+  function watch(el, get, set, draw) {
+    new IntersectionObserver(([e]) => { const was = get(); set(e.isIntersecting); if (e.isIntersecting && !was && !reduce) requestAnimationFrame(draw); }).observe(el);
+  }
+
+  document.fonts.ready.then(() => {
+    buildColumns(); buildFlow();
+    watch(hero, () => heroVisible, (v) => (heroVisible = v), drawColumns);
+    watch(fv, () => flowVisible, (v) => (flowVisible = v), drawFlow);
+    requestAnimationFrame(drawColumns); requestAnimationFrame(drawFlow);
+  });
+  addEventListener("resize", () => { buildColumns(); buildFlow(); if (reduce) { drawColumns(); drawFlow(); } });
+</script>
+</body>
+</html>
