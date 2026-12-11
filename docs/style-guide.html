@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Витрина стилей — Программная инженерия E|C</title>
+<!-- Все цвета, шрифты и размеры берутся из токенов сайта -->
+<link rel="stylesheet" href="../src/tokens.css">
+<style>
+  /* ---------- Разметка самой витрины ---------- */
+  .page { max-width: var(--content-width); margin: 0 auto; padding: var(--space-8) var(--page-padding) var(--space-10); }
+  .intro h1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h2); line-height: 1; margin: 0 0 var(--space-4); }
+  .intro p { color: var(--color-muted-on-light); max-width: var(--text-width); margin: 0; }
+  .block { margin-top: var(--space-9); }
+  .block > h2 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: 40px; line-height: 1; margin: 0 0 var(--space-2); }
+  .block > p { color: var(--color-muted-on-light); margin: 0 0 var(--space-6); max-width: var(--text-width); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
+  .panel { padding: var(--space-7) var(--space-6); border: var(--line) var(--color-ink); }
+  .panel.dark { background: var(--color-lapis); color: var(--color-parchment); border-color: var(--color-lapis); }
+  .label { font-size: var(--text-s); color: var(--color-muted-on-light); margin: var(--space-3) 0 0; }
+  .dark .label { color: var(--color-muted-on-dark); }
+
+  /* На тёмном фоне фокус — пергаментом (ультрамарин на лазурите не виден) */
+  .dark :focus-visible { outline-color: var(--color-parchment); }
+
+  /* ---------- Логотип ---------- */
+  .logo { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; color: inherit; font-weight: var(--weight-bold); font-size: var(--text-s); line-height: 1.15; }
+
+  /* ---------- Цвета ---------- */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+  .swatch { border: var(--line) var(--color-ink); }
+  .swatch .chip { height: 96px; }
+  .swatch .info { padding: var(--space-3) var(--space-4) var(--space-4); }
+  .swatch b { display: block; }
+  .swatch code { font-size: var(--text-s); color: var(--color-muted-on-light); }
+  .contrast { width: 100%; border-collapse: collapse; margin-top: var(--space-6); font-size: var(--text-s); }
+  .contrast th, .contrast td { text-align: left; padding: var(--space-3) var(--space-2); border-bottom: var(--line) var(--color-parchment-deep); }
+  .contrast td:first-child { width: 160px; }
+  .sample { display: inline-block; padding: var(--space-1) var(--space-3); font-weight: var(--weight-bold); }
+
+  /* ---------- Типографика ---------- */
+  .type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-5); align-items: baseline; padding: var(--space-5) 0; border-top: var(--line) var(--color-parchment-deep); }
+  .type-row .meta { font-size: var(--text-s); color: var(--color-muted-on-light); }
+  .display { font-family: var(--font-display); font-weight: var(--weight-display); line-height: var(--leading-display); margin: 0; }
+  .t-h1 { font-size: var(--text-h1); }
+  .t-h2 { font-size: var(--text-h2); }
+  .t-h3 { font-size: var(--text-h3); line-height: 1.1; }
+  .t-l { font-size: var(--text-l); margin: 0; max-width: var(--text-width); }
+  .t-m { font-size: var(--text-m); margin: 0; max-width: var(--text-width); }
+  .t-s { font-size: var(--text-s); margin: 0; }
+
+  /* ---------- Отступы и формы ---------- */
+  .spaces { display: flex; flex-direction: column; gap: var(--space-2); }
+  .space { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-s); }
+  .space span:first-child { width: 110px; color: var(--color-muted-on-light); }
+  .space i { display: block; height: 12px; background: var(--color-ultramarine); }
+
+  /* ---------- Кнопки ---------- */
+  .ring { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: var(--radius-round); position: relative; flex: none; }
+  .ring::after { content: ""; position: absolute; inset: 2px; border-radius: var(--radius-round); background: currentColor; transform: scale(0); transition: transform var(--duration-fast) var(--ease); }
+  .btn { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 52px; padding: 0 var(--space-5); border: var(--line) currentColor; border-radius: var(--radius); font: var(--weight-bold) 17px var(--font-body); text-decoration: none; cursor: pointer; transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+  .btn:hover .ring::after, .apply:hover .ring::after { transform: scale(1); }
+  .btn-on-dark { color: var(--color-parchment); background: transparent; }
+  .btn-on-dark:hover { background: var(--color-parchment); color: var(--color-lapis); }
+  .btn-on-light { color: var(--color-parchment); background: var(--color-ultramarine); border-color: var(--color-ultramarine); }
+  .btn-on-light:hover { background: var(--color-lapis); border-color: var(--color-lapis); }
+  .link { color: inherit; font-weight: 600; font-size: 17px; text-underline-offset: 6px; text-decoration-thickness: 1px; display: inline-block; padding: var(--space-3) 0; }
+  .light .link { color: var(--color-ultramarine); }
+  .apply { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap-size); color: inherit; text-decoration: none; font-weight: var(--weight-bold); font-size: var(--text-s); white-space: nowrap; }
+  .apply span:last-child { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+  /* ---------- Карточка ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6); }
+  .card { display: flex; flex-direction: column; border-top: var(--line) var(--color-ink); padding-top: var(--space-4); }
+  .card-photo { aspect-ratio: 4 / 3; background-color: var(--color-parchment-deep); margin-bottom: var(--space-4);
+    /* Заглушка фото: сетка точек вместо картинки */
+    background-image: radial-gradient(var(--color-muted-on-light) 1px, transparent 1.5px); background-size: 12px 12px; }
+  .card-caption { font-size: var(--text-s); color: var(--color-ultramarine); font-weight: var(--weight-bold); margin: 0 0 var(--space-1); }
+  .card h3 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h3); line-height: 1.1; margin: 0 0 var(--space-2); }
+  .card p { margin: 0 0 var(--space-3); color: var(--color-muted-on-light); }
+  .card a { margin-top: auto; }
+  /* Правило для настоящих фото: чёрно-белые с синим тоном */
+  .photo-tone { filter: grayscale(1) sepia(.25) hue-rotate(185deg) saturate(1.6); }
+
+  /* ---------- Форма ---------- */
+  .field { display: flex; flex-direction: column; gap: var(--space-2); max-width: 360px; margin-bottom: var(--space-5); }
+  .field label { font-weight: var(--weight-bold); font-size: var(--text-s); }
+  .field input { font: inherit; padding: var(--space-3); min-height: var(--tap-size); border: var(--line) var(--color-ink); border-radius: var(--radius); background: var(--color-parchment); color: var(--color-ink); }
+  .field input[aria-invalid="true"] { border-color: var(--color-vermilion); border-width: 2px; }
+  .error { color: var(--color-vermilion); font-size: var(--text-s); margin: 0; }
+  .error::before { content: "× "; font-weight: var(--weight-bold); }
+  .success { color: var(--color-verdigris); font-weight: var(--weight-bold); margin: 0; }
+  .success::before { content: "✓ "; }
+
+  /* ---------- Шапка ---------- */
+  .header { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5); background: var(--color-lapis); color: var(--color-parchment); }
+  .header .logo { margin-right: auto; }
+  .nav { display: flex; gap: 14px; }
+  .nav a { color: var(--color-muted-on-dark); text-decoration: none; font-size: 15px; padding: 10px 0; white-space: nowrap; transition: color var(--duration-fast) var(--ease); }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--color-parchment); }
+  .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+  .menu-btn { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-size); background: none; border: 0; color: inherit; font: 600 var(--text-s) var(--font-body); cursor: pointer; }
+  .menu-btn i { display: block; width: 22px; height: 1.5px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
+  .phones { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-6); }
+  .phone { width: 375px; max-width: 100%; border: var(--line) var(--color-ink); }
+  .phone .header { padding: var(--space-4) var(--space-5); }
+  .phone .menu { background: var(--color-lapis); color: var(--color-parchment); padding: var(--space-4) var(--space-5) var(--space-6); }
+  .phone .menu a.item { display: block; font-family: var(--font-display); font-weight: var(--weight-display); font-size: 34px; line-height: 1.1; color: inherit; text-decoration: none; padding: var(--space-3) 0; border-bottom: var(--line) var(--color-lapis-line); }
+  .phone .menu .btn { margin-top: var(--space-6); }
+
+  /* Широкая шапка выходит за поля витрины, чтобы показать её в полную ширину, как на сайте */
+  .header-wide { margin: 0 calc(-1 * var(--page-padding)); padding: var(--space-5) var(--page-padding); gap: var(--space-4); }
+  @media (max-width: 1240px) { .header-wide .nav { display: none; } }
+  @media (max-width: 600px) { .type-row { grid-template-columns: 1fr; gap: var(--space-2); } }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <h1>Витрина стилей</h1>
+    <p>Живые примеры из брендбука <a href="BRAND.md">docs/BRAND.md</a>. Все значения берутся из <code>src/tokens.css</code>: поменяете токен — поменяется и витрина, и сайт.</p>
+  </header>
+
+  <!-- ===== Логотип ===== -->
+  <section class="block" aria-labelledby="h-logo">
+    <h2 id="h-logo">Логотип</h2>
+    <p>Буквы SE из точек на сетке 5×7 и надпись Jura Bold. Цвет логотипа — цвет текста вокруг.</p>
+    <div class="row">
+      <div class="panel dark"><a class="logo" href="#" aria-label="Программная инженерия, на главную"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a><p class="label">На лазурите</p></div>
+      <div class="panel"><a class="logo" href="#" aria-label="Программная инженерия, на главную"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a><p class="label">На пергаменте</p></div>
+      <div class="panel"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true" style="width:37px;height:32px"></svg><p class="label">Минимум: 32 px</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Цвета ===== -->
+  <section class="block" aria-labelledby="h-colors">
+    <h2 id="h-colors">Цвета</h2>
+    <p>Краски эпохи Возрождения. Пять основных и вспомогательные для второстепенного текста и линий.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background: var(--color-lapis)"></div><div class="info"><b>Лазурит</b><code>--color-lapis #0d1847</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-parchment)"></div><div class="info"><b>Пергамент</b><code>--color-parchment #f1ede3</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-ink)"></div><div class="info"><b>Чернила</b><code>--color-ink #151a33</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-ultramarine)"></div><div class="info"><b>Ультрамарин</b><code>--color-ultramarine #2a3bc4</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-verdigris)"></div><div class="info"><b>Ярь-медянка</b><code>--color-verdigris #276b52</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-vermilion)"></div><div class="info"><b>Киноварь</b><code>--color-vermilion #b0281c</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-parchment-deep)"></div><div class="info"><b>Пергамент тёмный</b><code>--color-parchment-deep #e6e0d2</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-lapis-line)"></div><div class="info"><b>Линия на лазурите</b><code>--color-lapis-line #233271</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-muted-on-dark)"></div><div class="info"><b>Второстепенный на тёмном</b><code>--color-muted-on-dark #b8bfdc</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-muted-on-light)"></div><div class="info"><b>Второстепенный на светлом</b><code>--color-muted-on-light #4c5170</code></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--color-vermilion-light)"></div><div class="info"><b>Киноварь светлая</b><code>--color-vermilion-light #ff8f80</code></div></div>
+    </div>
+
+    <table class="contrast">
+      <caption class="label" style="text-align:left; caption-side: top; margin: 0 0 var(--space-3)">Контраст текста по WCAG 2.2. Норма для обычного текста — 4.5:1.</caption>
+      <thead><tr><th scope="col">Пример</th><th scope="col">Пара</th><th scope="col">Контраст</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sample" style="background:var(--color-lapis);color:var(--color-parchment)">Текст</span></td><td>Пергамент на лазурите</td><td>14.50 : 1</td></tr>
+        <tr><td><span class="sample" style="background:var(--color-lapis);color:var(--color-muted-on-dark)">Текст</span></td><td>Второстепенный на лазурите</td><td>9.30 : 1</td></tr>
+        <tr><td><span class="sample" style="background:var(--color-lapis);color:var(--color-vermilion-light)">Ошибка</span></td><td>Светлая киноварь на лазурите</td><td>7.66 : 1</td></tr>
+        <tr><td><span class="sample" style="color:var(--color-ink)">Текст</span></td><td>Чернила на пергаменте</td><td>14.63 : 1</td></tr>
+        <tr><td><span class="sample" style="color:var(--color-muted-on-light)">Текст</span></td><td>Второстепенный на пергаменте</td><td>6.61 : 1</td></tr>
+        <tr><td><span class="sample" style="color:var(--color-ultramarine)">Ссылка</span></td><td>Ультрамарин на пергаменте</td><td>7.12 : 1</td></tr>
+        <tr><td><span class="sample" style="background:var(--color-ultramarine);color:var(--color-parchment)">Кнопка</span></td><td>Пергамент на ультрамарине</td><td>7.12 : 1</td></tr>
+        <tr><td><span class="sample" style="color:var(--color-verdigris)">Готово</span></td><td>Ярь-медянка на пергаменте</td><td>5.42 : 1</td></tr>
+        <tr><td><span class="sample" style="color:var(--color-vermilion)">Ошибка</span></td><td>Киноварь на пергаменте</td><td>5.67 : 1</td></tr>
+        <tr><td><span class="sample" style="background:var(--color-lapis);color:var(--color-ultramarine)">Нельзя</span></td><td>Ультрамарин на лазурите — не для текста</td><td>2.04 : 1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== Типографика ===== -->
+  <section class="block" aria-labelledby="h-type">
+    <h2 id="h-type">Шрифты и размеры</h2>
+    <p>Cormorant Garamond — заголовки, голос классики. Jura — текст и интерфейс, голос техники. Текст меньше 16 px не используем.</p>
+    <div class="type-row"><div class="meta">h1 · 56–128 px<br>Cormorant 600</div><p class="display t-h1">Программная инженерия</p></div>
+    <div class="type-row"><div class="meta">h2 · 40–72 px<br>Cormorant 600</div><p class="display t-h2">От вопросов к профессии</p></div>
+    <div class="type-row"><div class="meta">h3 · 28 px<br>Cormorant 600</div><p class="display t-h3">Семестр 3</p></div>
+    <div class="type-row"><div class="meta">Вводный · 21 px<br>Jura 500</div><p class="t-l">Два года очно в Бишкеке. Семьдесят процентов времени вы пишете код и собираете проекты.</p></div>
+    <div class="type-row"><div class="meta">Текст · 18 px<br>Jura 500</div><p class="t-m">В третьем семестре вы изучаете API, тестирование, DevOps и мобильную разработку. В четвёртом проходите стажировку.</p></div>
+    <div class="type-row"><div class="meta">Подпись · 16 px<br>Jura 500</div><p class="t-s">Подписи, меню, выноски. Это самый мелкий размер на сайте.</p></div>
+  </section>
+
+  <!-- ===== Отступы и углы ===== -->
+  <section class="block" aria-labelledby="h-space">
+    <h2 id="h-space">Отступы и углы</h2>
+    <p>Шаг 8 px. Углы — 2 px, почти острые. Теней нет, вместо них тонкие линии 1 px.</p>
+    <div class="spaces">
+      <div class="space"><span>--space-1</span><i style="width:var(--space-1)"></i>4</div>
+      <div class="space"><span>--space-2</span><i style="width:var(--space-2)"></i>8</div>
+      <div class="space"><span>--space-3</span><i style="width:var(--space-3)"></i>12</div>
+      <div class="space"><span>--space-4</span><i style="width:var(--space-4)"></i>16</div>
+      <div class="space"><span>--space-5</span><i style="width:var(--space-5)"></i>24</div>
+      <div class="space"><span>--space-6</span><i style="width:var(--space-6)"></i>32</div>
+      <div class="space"><span>--space-7</span><i style="width:var(--space-7)"></i>48</div>
+      <div class="space"><span>--space-8</span><i style="width:var(--space-8)"></i>64</div>
+      <div class="space"><span>--space-9</span><i style="width:var(--space-9)"></i>96</div>
+      <div class="space"><span>--space-10</span><i style="width:var(--space-10)"></i>128</div>
+    </div>
+  </section>
+
+  <!-- ===== Кнопки ===== -->
+  <section class="block" aria-labelledby="h-buttons">
+    <h2 id="h-buttons">Кнопки и ссылки</h2>
+    <p>На экране одна главная кнопка, второе действие — ссылка. Наведите курсор: колечко заполняется. Проверьте Tab: фокус виден на обоих фонах.</p>
+    <div class="row">
+      <div class="panel dark">
+        <div class="row" style="align-items:center">
+          <a class="btn btn-on-dark" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span>Подать заявку</a>
+          <a class="link" href="#">Как устроена учёба</a>
+        </div>
+        <p class="label">Главная и ссылка на лазурите</p>
+        <a class="apply" href="https://college.edu.kg/admissions" target="_blank" rel="noopener" style="margin-top: var(--space-5)"><span class="ring" aria-hidden="true"></span><span>Подать заявку</span></a>
+        <p class="label">Тихая кнопка для шапки</p>
+      </div>
+      <div class="panel light">
+        <div class="row" style="align-items:center">
+          <a class="btn btn-on-light" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span>Подать заявку</a>
+          <a class="link" href="#">Смотреть учебный план</a>
+        </div>
+        <p class="label">Главная и ссылка на пергаменте</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Карточка ===== -->
+  <section class="block" aria-labelledby="h-card">
+    <h2 id="h-card">Карточка</h2>
+    <p>Одна карточка для преподавателей, проектов, новостей и технологий: фото, подпись, заголовок, текст, ссылка. Линия сверху вместо рамки и тени.</p>
+    <div class="cards">
+      <!-- TODO: заменить на реальные данные -->
+      <article class="card"><div class="card-photo" role="img" aria-label="Место для фото преподавателя"></div><p class="card-caption">Программирование на Python</p><h3>Имя преподавателя</h3><p>Одно-два предложения о преподавателе и его опыте.</p><a class="link" href="#">Подробнее о курсе</a></article>
+      <article class="card"><div class="card-photo" role="img" aria-label="Место для скриншота проекта"></div><p class="card-caption">Проект студентов</p><h3>Название проекта</h3><p>Коротко: что делает проект и кто его сделал.</p><a class="link" href="#">Открыть проект</a></article>
+      <article class="card"><div class="card-photo" role="img" aria-label="Место для фото к новости"></div><p class="card-caption">Достижения</p><h3>Команда колледжа вышла в финал ICPC NERC</h3><p>Дата и короткий анонс новости.</p><a class="link" href="#">Читать новость</a></article>
+    </div>
+  </section>
+
+  <!-- ===== Форма ===== -->
+  <section class="block" aria-labelledby="h-form">
+    <h2 id="h-form">Поля формы</h2>
+    <p>Ошибка — рамка киноварью и текст под полем, а не только цвет. Успех — ярь-медянкой.</p>
+    <div class="field"><label for="f-name">Имя</label><input id="f-name" value="Айдана"></div>
+    <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" value="12345" aria-invalid="true" aria-describedby="f-phone-err"><p class="error" id="f-phone-err">Формат: +996 и 9 цифр</p></div>
+    <p class="success" role="status">Спасибо! Ваш вопрос сохранён</p>
+  </section>
+
+  <!-- ===== Шапка ===== -->
+  <section class="block" aria-labelledby="h-header">
+    <h2 id="h-header">Шапка</h2>
+    <p>Лазурит, логотип, 8 ссылок и тихая кнопка «Подать заявку». Текущая страница подчёркнута. На узком экране — кнопка «Меню» и меню на весь экран.</p>
+    <header class="header header-wide">
+      <a class="logo" href="#" aria-label="Программная инженерия, на главную"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a>
+      <nav class="nav" aria-label="Главное меню (пример)">
+        <a href="#">О направлении</a><a href="#" aria-current="page">Учебный план</a><a href="#">Технологии</a><a href="#">Преподаватели</a><a href="#">Карьера</a><a href="#">Проекты</a><a href="#">Новости</a><a href="#">Контакты</a>
+      </nav>
+      <a class="apply" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span><span>Подать заявку</span></a>
+    </header>
+
+    <div class="phones">
+      <div class="phone">
+        <header class="header"><a class="logo" href="#" aria-label="Программная инженерия, на главную"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a><button class="menu-btn" type="button" aria-expanded="false">Меню <i aria-hidden="true"></i></button></header>
+        <p class="label" style="padding: 0 var(--space-5) var(--space-4)">Телефон, меню закрыто</p>
+      </div>
+      <div class="phone">
+        <div class="menu">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-5)"><a class="logo" href="#" aria-label="Программная инженерия, на главную"><svg class="dotlogo" width="66" height="58" viewBox="0 0 66 58" aria-hidden="true"></svg><span>Программная<br>инженерия</span></a><button class="menu-btn" type="button">Закрыть</button></div>
+          <nav aria-label="Главное меню (пример, телефон)">
+            <a class="item" href="#">О направлении</a><a class="item" href="#">Учебный план</a><a class="item" href="#">Технологии</a><a class="item" href="#">Преподаватели</a><a class="item" href="#">Карьера</a><a class="item" href="#">Проекты</a><a class="item" href="#">Новости</a><a class="item" href="#">Контакты</a>
+          </nav>
+          <a class="btn btn-on-dark" href="https://college.edu.kg/admissions" target="_blank" rel="noopener"><span class="ring" aria-hidden="true"></span>Подать заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Логотип: буквы S и E сеткой точек 5×7. Яркие точки — буква, бледные — пустые клетки сетки
+  const S = [".###.", "#...#", "#....", ".###.", "....#", "#...#", ".###."];
+  const E = ["#####", "#....", "#....", "####.", "#....", "#....", "#####"];
+  document.querySelectorAll(".dotlogo").forEach((svg) => {
+    let html = "";
+    [S, E].forEach((letter, li) => letter.forEach((row, y) => [...row].forEach((ch, x) => {
+      const on = ch === "#";
+      const size = on ? 4 : 2;
+      const shift = on ? 0 : 1;
+      html += `<rect x="${3 + li * 34 + x * 6 + shift}" y="${3 + y * 8 + shift}" width="${size}" height="${size}" fill="currentColor" opacity="${on ? 1 : 0.3}"/>`;
+    })));
+    svg.innerHTML = html;
+  });
+</script>
+</body>
+</html>

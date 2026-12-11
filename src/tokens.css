@@ -1,1 +1,99 @@
-/* Дизайн-токены: цвета, шрифты, отступы. Заполняются в задаче 2 из docs/PLAN.md по docs/BRAND.md. */
+/* Дизайн-токены сайта: цвета, шрифты, размеры, отступы.
+   Правила и примеры — в docs/BRAND.md, витрина — docs/style-guide.html.
+   В остальном CSS цвета и размеры берём только отсюда через var(--...). */
+
+/* Шрифты с кириллицей: антиква эпохи Возрождения для заголовков и технический гротеск для текста */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jura:wght@400..700&display=swap");
+
+:root {
+  /* ---------- Цвета ---------- */
+  --color-lapis: #0d1847;          /* лазурит: тёмный фон первого экрана, меню, футера */
+  --color-lapis-line: #233271;     /* линии и разделители на лазурите (только декор) */
+  --color-parchment: #f1ede3;      /* пергамент: светлый фон страниц и текст на лазурите */
+  --color-parchment-deep: #e6e0d2; /* пергамент темнее: фон карточек и плашек */
+  --color-ink: #151a33;            /* чернила: основной текст на пергаменте */
+  --color-ultramarine: #2a3bc4;    /* ультрамарин: ссылки, линии, главная кнопка на светлом */
+  --color-verdigris: #276b52;      /* ярь-медянка: «готово», успешная отправка формы */
+  --color-vermilion: #b0281c;      /* киноварь: ошибки формы на светлом фоне */
+  --color-vermilion-light: #ff8f80;/* киноварь светлая: ошибки на лазурите */
+  --color-muted-on-dark: #b8bfdc;  /* второстепенный текст на лазурите */
+  --color-muted-on-light: #4c5170; /* второстепенный текст на пергаменте */
+
+  /* ---------- Шрифты ---------- */
+  --font-display: "Cormorant Garamond", Georgia, serif;  /* заголовки */
+  --font-body: "Jura", system-ui, sans-serif;            /* текст, меню, кнопки */
+
+  /* Шкала размеров. Меньше 16 px текста на сайте нет */
+  --text-s: 16px;      /* подписи, выноски, меню */
+  --text-m: 18px;      /* основной текст */
+  --text-l: 21px;      /* вводный абзац */
+  --text-h3: 28px;     /* заголовок карточки */
+  --text-h2: clamp(40px, 5vw, 72px);    /* заголовок раздела */
+  --text-h1: clamp(56px, 8.4vw, 128px); /* заголовок первого экрана */
+  --leading-text: 1.55;     /* межстрочный для текста */
+  --leading-display: 0.95;  /* межстрочный для крупных заголовков */
+  --weight-text: 500;
+  --weight-bold: 700;
+  --weight-display: 600;
+
+  /* ---------- Отступы (шаг 8 px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --page-padding: clamp(20px, 4vw, 56px); /* поля страницы слева и справа */
+  --content-width: 1200px;                /* максимальная ширина контента */
+  --text-width: 64ch;                     /* максимальная длина строки текста */
+
+  /* ---------- Формы ---------- */
+  --radius: 2px;            /* углы почти острые, как у камня и бумаги */
+  --radius-round: 50%;      /* только для точек-узлов */
+  --line: 1px solid;        /* тонкая линия: рамки кнопок, разделители */
+  --tap-size: 44px;         /* минимальный размер кнопки и ссылки в меню */
+
+  /* ---------- Движение ---------- */
+  --duration-fast: 200ms;   /* наведение, нажатие */
+  --duration: 400ms;        /* открытие меню, аккордеона, смена семестра */
+  --duration-page: 600ms;   /* переход между страницами */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* плавное замедление в конце */
+}
+
+/* ---------- Базовые стили всего сайта ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  font-weight: var(--weight-text);
+  line-height: var(--leading-text);
+  color: var(--color-ink);
+  background: var(--color-parchment);
+}
+
+/* Видимый фокус для клавиатуры на любом фоне */
+:focus-visible {
+  outline: 2px solid var(--color-ultramarine);
+  outline-offset: 4px;
+}
+
+/* Если в системе отключена анимация — отключаем и у нас */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
