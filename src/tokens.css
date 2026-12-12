@@ -81,6 +81,16 @@ body {
   background: var(--color-parchment);
 }
 
+/* Заголовки — антиквой (docs/BRAND.md, раздел 5). Размер и отступы задаёт страница */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+}
+
 /* Видимый фокус для клавиатуры на любом фоне */
 :focus-visible {
   outline: 2px solid var(--color-ultramarine);
@@ -95,5 +105,12 @@ body {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Переход между страницами — мгновенный. Звёздочка выше эти псевдоэлементы не задевает */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

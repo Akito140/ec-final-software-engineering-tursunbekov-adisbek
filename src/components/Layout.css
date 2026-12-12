@@ -1,0 +1,55 @@
+/* Каркас страницы, общие обёртки контента и переход между страницами. */
+
+/* Футер прижат к низу даже на короткой странице */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.layout-main {
+  flex: 1;
+}
+
+/* Ширина контента. Во всю ширину экрана идут только отдельные блоки, например первый экран главной */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* Верх внутренней страницы: заголовок страницы с отступом сверху */
+.page-intro {
+  padding-block: var(--space-9) var(--space-7);
+}
+
+.page-intro h1 {
+  font-size: var(--text-h2);
+}
+
+/* ---------- Переход между страницами: «погружение» за --duration-page ----------
+   Старая страница гаснет и чуть поднимается, новая всплывает снизу и проявляется:
+   движение вниз, вглубь сайта. Анимируем только opacity и сдвиг — это делает видеокарта.
+   Где браузер не умеет View Transitions, страница меняется мгновенно. */
+::view-transition-old(.page-out) {
+  animation: page-out calc(var(--duration-page) * 0.4) var(--ease) both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in calc(var(--duration-page) * 0.7) var(--ease) calc(var(--duration-page) * 0.3) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-4)));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-6));
+  }
+}
