@@ -97,6 +97,17 @@ h3 {
   outline-offset: 4px;
 }
 
+/* Тёмная поверхность: шапка, футер, первый экран, мобильное меню.
+   Ультрамарин на лазурите не виден (2.04 : 1), поэтому рамка фокуса здесь — пергаментом */
+.dark {
+  background: var(--color-lapis);
+  color: var(--color-parchment);
+}
+
+.dark :focus-visible {
+  outline-color: var(--color-parchment);
+}
+
 /* Если в системе отключена анимация — отключаем и у нас */
 @media (prefers-reduced-motion: reduce) {
   *,

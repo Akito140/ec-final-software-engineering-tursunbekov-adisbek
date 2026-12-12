@@ -1,0 +1,67 @@
+/* Шапка: два яруса на лазурите. Сверху логотип (позже справа — язык и «Подать заявку»),
+   под тонкой линией — меню из 9 ссылок. Сколько строк занимает меню, зависит от ширины:
+   - до 767 px   — пока переносится по строкам; бургер сделаем в задаче 14 (FR-02);
+   - 768–1199 px — 9 ссылок в строку не помещаются: две строки, сетка 5 + 4;
+   - с 1200 px   — одна строка на всю ширину контента. */
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-block: var(--space-5) var(--space-4);
+}
+
+/* Линия над меню — как разлиновка на чертеже. Только декор: --color-lapis-line */
+.header-menu {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-2);
+  list-style: none;
+  border-top: var(--line) var(--color-lapis-line);
+}
+
+.header-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-muted-on-dark);
+  font-size: var(--text-s);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.header-link:hover,
+.header-link[aria-current='page'] {
+  color: var(--color-parchment);
+}
+
+/* Текущая страница подчёркнута, жирность не меняем: иначе ссылки сдвигались бы при переходе */
+.header-link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-2);
+}
+
+/* Планшет: сетка из 5 колонок, ссылки сами встают в две строки — 5 о программе и 4 о результате.
+   Колонки выровнены, как оглавление, и растянуты на всю ширину: первая ссылка — под логотипом.
+   Ширина колонки auto: если перевод (задача 20) окажется длиннее, слова перенесутся, а не вылезут за экран */
+@media (min-width: 768px) {
+  .header-menu {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Широкий экран: все 9 ссылок в одну строку на всю ширину.
+   Меню занимает 872 px, контейнер с 1200 px — не уже 1088 px: на промежутки остаётся от 27 px */
+@media (min-width: 1200px) {
+  .header-menu {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+}

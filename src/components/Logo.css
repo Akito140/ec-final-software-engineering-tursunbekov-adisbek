@@ -1,0 +1,26 @@
+/* Логотип. Цвет знака и надписи — цвет текста вокруг: пергамент на лазурите, чернила на пергаменте. */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+}
+
+/* Размер знака как в утверждённом прототипе (docs/hero-prototype.html). Минимум по брендбуку — 32 px */
+.logo-mark {
+  flex: none;
+  width: 66px;
+  height: 58px;
+  fill: currentColor;
+}
+
+/* Ширина по самому длинному слову: каждое слово на своей строке, без <br> в тексте.
+   Так же перенесётся и перевод на EN и KG */
+.logo-text {
+  width: min-content;
+}

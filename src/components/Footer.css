@@ -1,0 +1,81 @@
+/* Футер на лазурите: логотип и контакты, под линией — авторы сайта.
+   Телефон: логотип и колонки контактов друг под другом. С 768 px — логотип слева, контакты колонками справа. */
+
+.footer {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.footer-main {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* <address> по умолчанию курсивный — курсив брендбук не разрешает */
+.footer-contacts {
+  font-style: normal;
+}
+
+.footer-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.footer-list dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-s);
+  color: var(--color-muted-on-dark);
+}
+
+.footer-list dd {
+  margin: 0;
+}
+
+.footer-socials {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Зона нажатия 44 px (--tap-size) без лишней высоты строки: padding расширяет ссылку,
+   отрицательный margin возвращает её на место. Так телефон стоит вровень с адресом */
+.footer-link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  margin-block: calc(-1 * var(--space-2));
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  white-space: nowrap; /* номер телефона не рвём на две строки */
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.footer-link:hover {
+  color: var(--color-muted-on-dark);
+}
+
+.footer-credits {
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-5);
+  border-top: var(--line) var(--color-lapis-line);
+  font-size: var(--text-s);
+  color: var(--color-muted-on-dark);
+}
+
+@media (min-width: 768px) {
+  .footer-main {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: var(--space-8);
+  }
+
+  /* Каждый пункт контактов — своя колонка. Колонок столько, сколько пунктов:
+     появится почта — станет четыре, вёрстку менять не нужно */
+  .footer-list {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    column-gap: var(--space-6);
+  }
+}
