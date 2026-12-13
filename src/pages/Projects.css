@@ -1,0 +1,26 @@
+/* Страница «Проекты студентов»: вводный текст и ссылка на площадку. Сетка и карточки — в components/Card.css. */
+.projects {
+  padding-bottom: var(--space-10);
+}
+
+.projects-lead {
+  max-width: var(--text-width);
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: var(--text-l);
+  color: var(--color-muted-on-light);
+}
+
+/* Второстепенное действие — подчёркнутая ссылка (docs/BRAND.md, «Кнопки») */
+.projects-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-ultramarine);
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.projects-link:hover {
+  text-decoration-thickness: 2px;
+}
