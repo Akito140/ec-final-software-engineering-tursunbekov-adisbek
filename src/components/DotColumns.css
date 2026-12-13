@@ -1,0 +1,51 @@
+/* Колонны из точек. Высоту и место полосы .dot-columns задаёт страница, холст и выноски — на весь первый экран. */
+
+/* Цвет точек скрипт берёт из color холста */
+.dot-columns-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-parchment);
+}
+
+/* Выноска к колонне, как пометка на полях: кольцо, линия, подпись. Место ставит скрипт */
+.dot-columns-note {
+  position: absolute;
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--color-muted-on-dark);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* Кольцо 7 px и линия 28 px перед подписью */
+.dot-columns-leader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot-columns-leader::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: var(--line) var(--color-parchment);
+  border-radius: var(--radius-round);
+}
+
+.dot-columns-leader::after {
+  content: '';
+  width: 28px;
+  border-top: var(--line) var(--color-muted-on-dark);
+}
+
+/* Выноска помещается между колоннами, только когда колонны стоят справа от текста на широком экране */
+@media (min-width: 1200px) {
+  .dot-columns-note {
+    display: flex;
+  }
+}

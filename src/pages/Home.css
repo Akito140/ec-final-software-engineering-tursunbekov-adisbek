@@ -1,0 +1,150 @@
+/* Главная: первый экран на лазурите с колоннами из точек и три преимущества на пергаменте (FR-07).
+   Первый экран: до 1023 px — текст, под ним полоса с колоннами. С 1024 px — текст слева, колонны справа,
+   и экран занимает всё окно под шапкой (--header-height ставит Header.jsx). */
+
+/* ---------- Первый экран ---------- */
+.hero {
+  position: relative; /* от него стоят холст и выноски колонн */
+  overflow: hidden;
+}
+
+/* Текст — вровень с логотипом в шапке (левый край .container), колонны уходят до правого поля окна */
+.hero-inner {
+  display: grid;
+  padding-block: var(--space-6) var(--space-5);
+  padding-inline: max(var(--page-padding), (100% - var(--content-width)) / 2 + var(--page-padding))
+    var(--page-padding);
+}
+
+/* Текст — над холстом с колоннами */
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* Каждое слово на своей строке: ширина колонки текста — по слову «Программная» */
+.hero-title {
+  width: min-content;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-h1);
+  letter-spacing: -0.01em;
+}
+
+.hero-lead {
+  max-width: 36ch;
+  margin: 0 0 var(--space-6);
+  color: var(--color-muted-on-dark);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* Второе действие — подчёркнутая ссылка без рамки (docs/BRAND.md, «Кнопки») */
+.hero-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.hero-more:hover {
+  color: var(--color-muted-on-dark);
+}
+
+/* Полоса колонн под текстом. На планшете выше: колонны не теряются на широком экране */
+.hero .dot-columns {
+  height: 280px;
+  margin-top: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .hero .dot-columns {
+    height: 360px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: center;
+    min-height: calc(100svh - var(--header-height, 0px));
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .hero-lead {
+    font-size: var(--text-l);
+  }
+
+  /* Колонны — во всю высоту экрана справа от текста */
+  .hero .dot-columns {
+    align-self: stretch;
+    height: auto;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Три преимущества ---------- */
+.advantages {
+  padding-block: var(--space-9) var(--space-10);
+}
+
+.advantages-title {
+  margin-bottom: var(--space-7);
+  font-size: var(--text-h2);
+}
+
+.advantages-list {
+  display: grid;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: advantage;
+}
+
+/* Каждое преимущество — под тонкой линией, как раздел чертежа */
+.advantages-item {
+  padding-top: var(--space-5);
+  border-top: var(--line) var(--color-ink);
+  counter-increment: advantage;
+}
+
+/* Римская цифра — как номер главы в старой книге. Порядок экранный чтец и так узнает из <ol> */
+.advantages-item::before {
+  content: counter(advantage, upper-roman);
+  display: block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-display);
+  line-height: 1;
+  color: var(--color-ultramarine);
+}
+
+.advantages-item h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-h3);
+  line-height: 1.1;
+}
+
+.advantages-item p {
+  max-width: var(--text-width);
+  margin: 0;
+  color: var(--color-muted-on-light);
+}
+
+@media (min-width: 768px) {
+  .advantages-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}

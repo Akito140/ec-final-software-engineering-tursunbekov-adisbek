@@ -1,0 +1,74 @@
+/* «Подать заявку»: кольцо-метка слева, как узел на чертеже. При наведении кольцо заполняется (docs/BRAND.md, «Кнопки»). */
+
+.apply {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  color: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Кольцо 12 px с линией 1.5 px — толщина линии как у иконок. Заливка растёт из центра */
+.apply-ring {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-round);
+}
+
+.apply-ring::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform var(--duration-fast) var(--ease);
+}
+
+.apply:hover .apply-ring::after,
+.apply:focus-visible .apply-ring::after {
+  transform: scale(1);
+}
+
+/* В шапке — тихая ссылка: подчёркнутый текст без рамки, чтобы не спорить с главной кнопкой экрана */
+.apply-quiet {
+  font-size: var(--text-s);
+}
+
+.apply-quiet .apply-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* Телефон: в строку с логотипом подпись не помещается (189 + 147 px при 335 px места).
+   Ставим её в две строки, как надпись логотипа: каждое слово на своей строке */
+@media (max-width: 767px) {
+  .apply-quiet .apply-text {
+    width: min-content;
+    white-space: normal;
+  }
+}
+
+/* Главная кнопка на лазурите: рамка пергаментом, при наведении заливается пергаментом */
+.apply-button {
+  min-height: calc(var(--tap-size) + var(--space-2));
+  padding-inline: var(--space-5);
+  border: var(--line) currentColor;
+  border-radius: var(--radius);
+  font-size: var(--text-m);
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.apply-button:hover {
+  background-color: var(--color-parchment);
+  color: var(--color-lapis);
+}

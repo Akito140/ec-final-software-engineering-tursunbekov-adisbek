@@ -1,16 +1,33 @@
-// Шапка сайта: логотип и главное меню на 9 страниц (FR-01).
+// Шапка сайта: логотип, «Подать заявку» и главное меню на 9 страниц (FR-01, FR-05).
+import { useLayoutEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { navigation } from '../data/navigation.js'
 import { ui } from '../data/ui.js'
+import ApplyLink from './ApplyLink.jsx'
 import Logo from './Logo.jsx'
 import './Header.css'
 
 export default function Header() {
+  const headerRef = useRef(null)
+
+  // Высота шапки → CSS-переменная --header-height: по ней первый экран главной занимает остаток окна.
+  // Высота меняется с шириной окна, загрузкой шрифтов и языком (задача 20), поэтому следит ResizeObserver.
+  // useLayoutEffect, а не useEffect: первое значение попадает в CSS до отрисовки, и первый экран не прыгает
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const observer = new ResizeObserver(([entry]) => {
+      root.style.setProperty('--header-height', `${entry.borderBoxSize[0].blockSize}px`)
+    })
+    observer.observe(headerRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <header className="header dark">
+    <header className="header dark" ref={headerRef}>
       <div className="container header-bar">
         <Logo />
-        {/* Справа здесь встанут переключатель языка (задача 20) и «Подать заявку» (задача 7) */}
+        {/* Слева от «Подать заявку» встанет переключатель языка (задача 20) */}
+        <ApplyLink />
       </div>
 
       <nav className="container" aria-label={ui.header.navLabel}>
