@@ -1,0 +1,239 @@
+/* Страница «Карьера»: профессии сеткой, стажировка с маршрутом из семестров, стена логотипов партнёров (FR-13). */
+
+.career-lead {
+  max-width: var(--text-width);
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-l);
+  color: var(--color-muted-on-light);
+}
+
+.career {
+  padding-bottom: var(--space-10);
+}
+
+.career-section + .career-section {
+  margin-top: var(--space-9);
+}
+
+.career-section h2 {
+  margin-bottom: var(--space-7);
+  font-size: var(--text-h2);
+}
+
+/* ---------- Профессии ----------
+   Одна колонка на телефоне, две на планшете, четыре с 1024 px: 8 профессий — ровно два ряда */
+.career-professions {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: profession;
+}
+
+.career-professions li {
+  padding-top: var(--space-4);
+  border-top: var(--line) var(--color-ink);
+  counter-increment: profession;
+}
+
+/* Номер профессии «01», «02»… — подпись над названием, как у навыков на странице «О направлении» */
+.career-professions li::before {
+  content: counter(profession, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  color: var(--color-ultramarine);
+}
+
+/* 0.95 из токенов — для однострочных заголовков, а название профессии бывает в 2 строки */
+.career-professions h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+  line-height: 1.1;
+}
+
+.career-professions p {
+  margin: 0;
+  color: var(--color-muted-on-light);
+}
+
+@media (min-width: 768px) {
+  .career-professions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-professions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Стажировка ----------
+   До 1024 px маршрут над текстом, с 1024 px — слева от него */
+.internship {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media (min-width: 1024px) {
+  .internship {
+    grid-template-columns: 5fr 7fr;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.internship-route-label {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-s);
+  color: var(--color-muted-on-light);
+}
+
+/* Тот же маршрут, что на «Учебном плане» (Curriculum.css), только неподвижный:
+   узлы-колечки на одной линии, до отмеченного семестра линия сплошная, дальше — точки 2 px.
+   --progress ставит страница: доля ширины ряда до узла семестра стажировки */
+.internship-steps {
+  --node: var(--space-3); /* диаметр узла */
+
+  position: relative;
+  isolation: isolate; /* узлы поверх линии */
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internship-steps::before,
+.internship-steps::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+}
+
+/* Впереди — пунктир из точек, пройденную часть срезаем слева */
+.internship-steps::before {
+  top: calc(var(--node) / 2 - 1px);
+  height: 2px;
+  background: repeating-linear-gradient(to right, var(--color-muted-on-light) 0 2px, transparent 2px var(--space-2));
+  clip-path: inset(0 0 0 calc(var(--progress) * 100%));
+}
+
+/* Пройдено — тонкая сплошная линия ультрамарином */
+.internship-steps::after {
+  top: calc(var(--node) / 2);
+  height: 1px;
+  background: var(--color-ultramarine);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+}
+
+/* Номер семестра — крупно антиквой, ровными цифрами, как на «Учебном плане» */
+.internship-step {
+  position: relative;
+  padding-top: calc(var(--node) + var(--space-4));
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-display);
+  font-variant-numeric: lining-nums;
+  line-height: var(--leading-display);
+  color: var(--color-muted-on-light);
+}
+
+.internship-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--node);
+  height: var(--node);
+  border: 1.5px solid var(--color-ultramarine);
+  border-radius: var(--radius-round);
+  background: var(--color-parchment);
+}
+
+/* Семестр стажировки: узел заполнен, номер — чернилами. Отмечен не только цветом */
+.internship-step.is-current {
+  color: var(--color-ink);
+}
+
+.internship-step.is-current::before {
+  background: var(--color-ultramarine);
+}
+
+.internship-text p {
+  max-width: var(--text-width);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-l);
+}
+
+/* Второстепенное действие — подчёркнутая ссылка, высота не меньше --tap-size (docs/BRAND.md, «Кнопки») */
+.career-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-ultramarine);
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.career-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Партнёры ----------
+   Ячейки одного размера: 2 колонки на телефоне, 3 на планшете, 6 с 1024 px.
+   Размер ячейки задаёт сетка, а не файл логотипа: заглушка и настоящий логотип занимают одно место */
+.career-partners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .career-partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-partners {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.partner {
+  display: flex;
+  aspect-ratio: 3 / 2;
+  padding: var(--space-4);
+  background: var(--color-parchment-deep);
+}
+
+.partner-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Логотип вписан в ячейку целиком, без обрезки. Серый, как вся графика сайта, а белый фон файла
+   смешивается с фоном ячейки (multiply) — логотипы разных компаний выглядят одной стеной */
+img.partner-logo {
+  object-fit: contain;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+/* Пока логотипа нет — поле точек, как у карточки без фото (Card.css) */
+.partner-placeholder {
+  background-image: radial-gradient(var(--color-muted-on-light) 1px, transparent 1.5px);
+  background-size: var(--space-3) var(--space-3);
+}

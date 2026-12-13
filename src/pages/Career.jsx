@@ -1,10 +1,86 @@
-// Страница «Карьера» (/career). Заглушка: содержимое — задача 13 из docs/PLAN.md.
+// Страница «Карьера» (/career): профессии выпускника, стажировка в 4 семестре и компании-партнёры (FR-13).
+import { Link } from 'react-router-dom'
+import { internship, partners, professions } from '../data/career.js'
+import { curriculum } from '../data/curriculum.js'
 import { ui } from '../data/ui.js'
+import './Career.css'
 
 export default function Career() {
   return (
-    <section className="container page-intro">
-      <h1>{ui.pages.career}</h1>
-    </section>
+    <>
+      <section className="container page-intro">
+        <h1>{ui.pages.career}</h1>
+        <p className="career-lead">{ui.career.lead}</p>
+      </section>
+
+      <div className="container career">
+        <section className="career-section" aria-labelledby="career-professions-title">
+          <h2 id="career-professions-title">{ui.career.professionsTitle}</h2>
+          {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
+          <ol className="career-professions">
+            {professions.map((profession) => (
+              <li key={profession.id}>
+                <h3>{profession.title}</h3>
+                {profession.text && <p>{profession.text}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="career-section" aria-labelledby="career-internship-title">
+          <h2 id="career-internship-title">{ui.career.internshipTitle}</h2>
+          <div className="internship">
+            <InternshipRoute semester={internship.semester} />
+            <div className="internship-text">
+              {internship.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {/* То же действие, что на главной, — та же подпись (docs/BRAND.md, «Тон голоса») */}
+              <Link className="career-link" to="/curriculum">
+                {ui.home.more}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="career-section" aria-labelledby="career-partners-title">
+          <h2 id="career-partners-title">{ui.career.partnersTitle}</h2>
+          <ul className="career-partners">
+            {partners.map((partner) => (
+              <li className="partner" key={partner.id}>
+                {/* Есть файл логотипа — показываем его, нет — заглушку той же ячейки.
+                    У заглушки роль картинки и то же название, что было бы в alt */}
+                {partner.logo ? (
+                  <img className="partner-logo" src={partner.logo} alt={partner.name} loading="lazy" decoding="async" />
+                ) : (
+                  <div className="partner-logo partner-placeholder" role="img" aria-label={partner.name} />
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </>
+  )
+}
+
+// Маршрут из семестров, как дорожная карта на «Учебном плане»: семестр стажировки отмечен,
+// путь до него — сплошная линия, после — точки (дальше — профессия).
+// Только рисунок: номер семестра стоит и в тексте рядом, поэтому экранный чтец маршрут пропускает
+function InternshipRoute({ semester }) {
+  // id семестра — его номер (src/data/curriculum.js), --progress — доля ширины до отмеченного узла
+  const progress = (semester - 1) / curriculum.length
+
+  return (
+    <div className="internship-route" aria-hidden="true">
+      <p className="internship-route-label">{ui.career.semesters}</p>
+      <ol className="internship-steps" style={{ '--progress': progress }}>
+        {curriculum.map((step) => (
+          <li key={step.id} className={step.id === semester ? 'internship-step is-current' : 'internship-step'}>
+            {step.id}
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
