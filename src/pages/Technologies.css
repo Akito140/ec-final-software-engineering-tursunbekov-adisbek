@@ -1,0 +1,4 @@
+/* Страница «Технологии»: сетка и карточки — в components/Card.css, здесь только отступ до футера. */
+.technologies {
+  padding-bottom: var(--space-10);
+}
