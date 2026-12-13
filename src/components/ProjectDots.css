@@ -1,0 +1,56 @@
+/* Названия проектов и обложка из точек. Расположение относительно заголовка раздела задаёт Home.css. */
+
+.project-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-names button {
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-quiet-on-light);
+  font: var(--weight-display) clamp(26px, 4vw, 58px) / 1.28 var(--font-display);
+  letter-spacing: -0.035em;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+
+.project-names button:hover {
+  color: var(--color-stone);
+}
+
+.project-names button[aria-pressed='true'] {
+  color: var(--color-ultramarine);
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  cursor: crosshair;
+}
+
+/* Запас высоты: описания разной длины не двигают страницу */
+.project-info {
+  min-height: 8em;
+  margin-top: var(--space-5);
+}
+
+.project-info p {
+  max-width: 32em;
+  margin: 0 0 var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .project-names {
+    display: grid;
+  }
+}
