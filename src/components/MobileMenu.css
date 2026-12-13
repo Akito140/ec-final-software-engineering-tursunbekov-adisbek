@@ -1,0 +1,121 @@
+/* Меню на телефоне: кнопка «Меню» в шапке и окно на лазурите во весь экран (FR-02).
+   С 768 px кнопки нет — меню показано в шапке целиком (Header.css).
+   Граница записана как (width < 768px), а не max-width: 767px: при масштабе 125% в Windows ширина окна
+   бывает дробной, например 767.5 px, и тогда max-width: 767px и min-width: 768px не срабатывают оба. */
+
+/* Кнопки «Меню» и «Закрыть»: подпись и иконка 24 px. Зона нажатия — не меньше 44 px (--tap-size) */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@media (width >= 768px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* ---------- Окно меню ----------
+   Модальный <dialog> браузер сам ставит поверх страницы: position: fixed и inset: 0.
+   Сбрасываем его стандартный вид — рамку, поля, ограничение размера. Цвета даёт класс .dark */
+.menu {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 var(--space-6);
+  border: 0;
+  /* Телефон боком (высота 375 px): все ссылки не влезают — окно прокручивается само, страница под ним нет */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Окно на весь экран, подложка не нужна */
+.menu::backdrop {
+  background: none;
+}
+
+/* Колонка: строка с логотипом, ссылки, внизу «Подать заявку».
+   Окно проявляется за --duration. Закрывается мгновенно: по ссылке дальше играет переход страницы,
+   и два движения не накладываются. @starting-style — откуда начинается проявление */
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transition: opacity var(--duration) var(--ease);
+}
+
+@starting-style {
+  .menu[open] {
+    opacity: 0;
+  }
+}
+
+/* Пока меню открыто, страница под ним не прокручивается */
+:root:has(.menu[open]) {
+  overflow: hidden;
+}
+
+/* Ссылки — крупной антиквой, под каждой тонкая линия, как разлиновка чертежа (docs/BRAND.md, раздел 5) */
+.menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line) var(--color-lapis-line);
+}
+
+.menu-list li {
+  border-bottom: var(--line) var(--color-lapis-line);
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding-block: var(--space-2);
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-display);
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.menu-link:hover {
+  color: var(--color-muted-on-dark);
+}
+
+/* Текущая страница подчёркнута — как в меню шапки */
+.menu-link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-2);
+}
+
+/* «Подать заявку» прижата к низу окна — под большим пальцем. Если окно короткое, стоит сразу под ссылками */
+.menu-apply {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
