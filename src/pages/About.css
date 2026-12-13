@@ -1,0 +1,97 @@
+/* Страница «О направлении»: факты строками, как спецификация на чертеже, и сетка навыков.
+   Узлы-кольца на линиях — те же, что у семестров на маршруте (docs/hero-prototype.html). */
+
+.about {
+  padding-bottom: var(--space-10);
+}
+
+/* ---------- Факты ---------- */
+.about-facts {
+  margin: 0;
+  border-bottom: var(--line) var(--color-ink);
+}
+
+/* Телефон: подпись над значением. С 768 px — подпись слева, значение справа на одной базовой линии */
+.about-fact {
+  --node-size: 13px; /* диаметр кольца-узла */
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: var(--line) var(--color-ink);
+}
+
+/* Узел на линии: кольцо ультрамарином, центр — на самой линии */
+.about-fact::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--node-size) / 2);
+  left: 0;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: 1.5px solid var(--color-ultramarine);
+  border-radius: var(--radius-round);
+  background: var(--color-parchment);
+}
+
+.about-fact dt {
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  color: var(--color-muted-on-light);
+}
+
+.about-fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-display);
+  /* У Cormorant цифры по умолчанию «старинные»: 7 уходит под строку. В фактах нужны ровные, как у прописных */
+  font-variant-numeric: lining-nums;
+}
+
+@media (min-width: 768px) {
+  .about-fact {
+    grid-template-columns: minmax(180px, 1fr) 3fr;
+    align-items: baseline;
+    column-gap: var(--space-6);
+  }
+}
+
+/* ---------- Навыки выпускника ---------- */
+.about-skills {
+  margin-top: var(--space-9);
+}
+
+.about-skills h2 {
+  margin-bottom: var(--space-7);
+  font-size: var(--text-h2);
+}
+
+/* Колонок столько, сколько влезает по 260 px: одна на телефоне, две на планшете, три на компьютере */
+.about-skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-7) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: skill;
+}
+
+.about-skills-list li {
+  padding-top: var(--space-4);
+  border-top: var(--line) var(--color-ink);
+  font-size: var(--text-l);
+  counter-increment: skill;
+}
+
+/* Номер навыка «01», «02»… — подпись над текстом */
+.about-skills-list li::before {
+  content: counter(skill, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  color: var(--color-ultramarine);
+}
