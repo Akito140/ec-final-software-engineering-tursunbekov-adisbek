@@ -4,9 +4,6 @@ import { ui } from '../data/ui.js'
 import Logo from './Logo.jsx'
 import './Footer.css'
 
-// Ссылка для звонка: только плюс и цифры, «+996 226 14 22 22» → «tel:+996226142222»
-const phoneHref = `tel:${contacts.phone.replace(/[^\d+]/g, '')}`
-
 export default function Footer() {
   return (
     <footer className="footer dark">
@@ -24,7 +21,7 @@ export default function Footer() {
               <div>
                 <dt>{ui.footer.phone}</dt>
                 <dd>
-                  <a className="footer-link" href={phoneHref}>
+                  <a className="footer-link" href={contacts.phoneHref}>
                     {contacts.phone}
                   </a>
                 </dd>

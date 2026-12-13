@@ -1,0 +1,214 @@
+/* Страница «Контакты»: адрес и телефон, карта со ссылками на сервисы карт, частые вопросы.
+   Телефон: всё друг под другом. С 768 px адрес и телефон — в строку над картой.
+   С 1024 px адрес и телефон — колонкой слева, карта справа. */
+
+.contacts {
+  padding-bottom: var(--space-10);
+}
+
+/* ---------- Адрес, телефон, карта ---------- */
+.contacts-location {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* <address> по умолчанию курсивный — курсив брендбук не разрешает */
+.contacts-info {
+  font-style: normal;
+}
+
+.contacts-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+/* Каждый пункт — под тонкой линией, подпись над значением, как факты на странице «О направлении» */
+.contacts-list > div {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--line) var(--color-ink);
+}
+
+.contacts-list dt {
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  color: var(--color-muted-on-light);
+}
+
+.contacts-list dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  /* У Cormorant цифры по умолчанию «старинные» и прыгают по высоте. В адресе и телефоне нужны ровные */
+  font-variant-numeric: lining-nums;
+}
+
+/* Телефон — ссылка для звонка. Зона нажатия не меньше --tap-size */
+.contacts-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  white-space: nowrap; /* номер не рвём на две строки */
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.contacts-phone:hover {
+  color: var(--color-ultramarine);
+}
+
+/* Карта в тонкой рамке. Пока она грузится — сетка точек, как у карточки без фото */
+.contacts-map-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: var(--line) var(--color-ink);
+  border-radius: var(--radius);
+  background-color: var(--color-parchment-deep);
+  background-image: radial-gradient(var(--color-muted-on-light) 1px, transparent 1.5px);
+  background-size: var(--space-3) var(--space-3);
+}
+
+/* Ссылки «Открыть в …» под картой: в строку, на узком экране переносятся */
+.contacts-map-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Второстепенное действие — подчёркнутая ссылка, высота не меньше --tap-size (docs/BRAND.md, «Кнопки») */
+.contacts-map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-ultramarine);
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.contacts-map-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 768px) {
+  .contacts-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-6);
+  }
+
+  .contacts-map-frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contacts-location {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    column-gap: var(--space-7);
+  }
+
+  .contacts-list {
+    grid-template-columns: none;
+  }
+
+  .contacts-map-frame {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- Частые вопросы ---------- */
+.faq {
+  margin-top: var(--space-9);
+}
+
+.faq h2 {
+  margin-bottom: var(--space-7);
+  font-size: var(--text-h2);
+}
+
+/* Вопросы разделены тонкими линиями, как строки на чертеже */
+.faq-list {
+  border-bottom: var(--line) var(--color-ink);
+}
+
+.faq-item {
+  border-top: var(--line) var(--color-ink);
+}
+
+/* Вопрос — вся строка нажимается. Стандартный треугольник браузера прячем, вместо него — стрелка справа */
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--tap-size);
+  padding-block: var(--space-4);
+  font-size: var(--text-l);
+  font-weight: var(--weight-bold);
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--color-ultramarine);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  color: var(--color-ultramarine);
+  transition: transform var(--duration) var(--ease);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-width: var(--text-width);
+  margin: 0;
+  padding-bottom: var(--space-5);
+}
+
+/* Плавное открытие и закрытие ответа за --duration. ::details-content — блок ответа внутри <details>,
+   interpolate-size разрешает анимировать высоту до auto. Где браузер этого не умеет, ответ открывается сразу */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size var(--duration) var(--ease),
+    opacity var(--duration) var(--ease),
+    content-visibility var(--duration) allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Общее правило «уменьшить движение» в tokens.css задевает только ::before и ::after — выключаем и здесь */
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+}
