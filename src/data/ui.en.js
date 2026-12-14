@@ -34,7 +34,16 @@ export const en = {
   home: {
     title: 'Software Engineering',
     more: 'View the curriculum',
-    advantagesTitle: 'What makes the program strong',
+    studyTitle: 'Four semesters stack into a column',
+    studyLead: 'Along the way you will learn',
+    and: 'and',
+    diploma: 'At the end you receive a state diploma, which crowns the column.',
+    advantagesTitle: 'What the program stands on',
+    projectsTitle: 'What students build',
+    projectsLead: 'Six projects by college students. Choose a title, then move the pointer over the picture.',
+    openProject: 'Open',
+    allProjects: 'View all projects',
+    applyTitle: 'Start with an application',
   },
 
   logo: {
