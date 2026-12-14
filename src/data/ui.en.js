@@ -1,0 +1,96 @@
+// Тексты интерфейса на английском (FR-03). Ключи — как в ui.js. Строки, которой здесь нет, сайт покажет по-русски.
+export const en = {
+  siteTitle: 'Software Engineering — E|C',
+
+  pages: {
+    home: 'Home',
+    about: 'About the program',
+    curriculum: 'Curriculum',
+    technologies: 'Technologies',
+    teachers: 'Teachers',
+    career: 'Careers',
+    projects: 'Student projects',
+    news: 'News',
+    newsArticle: 'News article',
+    contacts: 'Contacts',
+    notFound: 'Page not found',
+  },
+
+  notFound: {
+    code: 'Error 404',
+    title: 'This page does not exist',
+    link: 'Back to the home page',
+  },
+
+  about: {
+    skillsTitle: 'Graduate skills',
+  },
+
+  skipLink: 'Skip to content',
+  newTab: 'opens in a new tab',
+
+  apply: 'Apply',
+
+  home: {
+    title: 'Software Engineering',
+    more: 'View the curriculum',
+    advantagesTitle: 'What makes the program strong',
+  },
+
+  logo: {
+    text: 'Software Engineering',
+    label: 'Software Engineering, home page',
+  },
+
+  header: {
+    navLabel: 'Main menu',
+    menu: 'Menu',
+    menuClose: 'Close',
+    language: 'Site language',
+  },
+
+  curriculum: {
+    lead: 'Two years of study, four semesters. Choose a semester to see its subjects.',
+    tabsLabel: 'Semesters',
+    semester: 'Semester',
+    subjectsPending: 'The list of subjects is being confirmed',
+  },
+
+  career: {
+    lead: 'What you can work as after graduation, how the internship works and which companies the college partners with.',
+    professionsTitle: 'Graduate professions',
+    internshipTitle: 'Internship',
+    semesters: 'Semesters',
+    partnersTitle: 'Partner companies',
+  },
+
+  projects: {
+    lead: 'College students build apps, websites and bots and publish them on the Nerds platform. Open any project to learn more about it.',
+    all: 'View all projects on Nerds',
+    open: 'View project',
+    categories: {
+      startup: 'Startup',
+      outsource: 'Client project',
+    },
+  },
+
+  footer: {
+    address: 'Address',
+    phone: 'Phone',
+    email: 'Email',
+    socials: 'Social media',
+    credits: 'Built by students Tursunbekov and Adisbek',
+  },
+
+  contacts: {
+    address: 'Address',
+    phone: 'Phone',
+    mapTitle: 'The college on the map',
+    openIn: {
+      '2gis': 'Open in 2GIS',
+      yandex: 'Open in Yandex Maps',
+      google: 'Open in Google Maps',
+    },
+    faqTitle: 'Frequently asked questions',
+  },
+}

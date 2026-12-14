@@ -1,15 +1,18 @@
-// Шапка сайта: логотип, «Подать заявку» и главное меню на 9 страниц (FR-01, FR-05). На телефоне — кнопка «Меню» (FR-02).
+// Шапка сайта: логотип, язык, «Подать заявку» и главное меню на 9 страниц (FR-01, FR-03, FR-05).
+// На телефоне — кнопка «Меню» (FR-02).
 import { useLayoutEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { navigation } from '../data/navigation.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import ApplyLink from './ApplyLink.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
 import Logo from './Logo.jsx'
 import MobileMenu from './MobileMenu.jsx'
 import './Header.css'
 
 export default function Header() {
   const headerRef = useRef(null)
+  const ui = useUi()
 
   // Высота шапки → CSS-переменная --header-height: по ней первый экран главной занимает остаток окна.
   // Высота меняется с шириной окна, загрузкой шрифтов и языком (задача 20), поэтому следит ResizeObserver.
@@ -27,9 +30,9 @@ export default function Header() {
     <header className="header dark" ref={headerRef}>
       <div className="container header-bar">
         <Logo />
-        {/* Слева от «Подать заявку» встанет переключатель языка (задача 20) */}
+        <LanguageSwitch />
         <ApplyLink />
-        {/* До 767 px вместо меню и «Подать заявку» — кнопка «Меню», они переезжают в её окно */}
+        {/* До 767 px вместо меню, языка и «Подать заявку» — кнопка «Меню», они переезжают в её окно */}
         <MobileMenu />
       </div>
 

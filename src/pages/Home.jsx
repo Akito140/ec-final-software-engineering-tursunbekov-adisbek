@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom'
 import ApplyLink from '../components/ApplyLink.jsx'
 import DotColumns from '../components/DotColumns.jsx'
 import { advantages, hero } from '../data/home.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Home.css'
 
 export default function Home() {
+  const ui = useUi()
+
   return (
     <>
       <section className="hero dark" aria-labelledby="hero-title">

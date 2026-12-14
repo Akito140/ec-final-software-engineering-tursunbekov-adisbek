@@ -1,7 +1,7 @@
 // Страница «Учебный план» (/curriculum): дорожная карта из 4 семестров, выбранный семестр показывает свои предметы (FR-10).
 import { useId, useRef, useState } from 'react'
 import { curriculum } from '../data/curriculum.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Curriculum.css'
 
 // Управление с клавиатуры по шаблону «Вкладки» из WAI-ARIA APG: клавиша → номер следующего семестра.
@@ -20,6 +20,7 @@ export default function Curriculum() {
   const tabRefs = useRef([])
   // Уникальная приставка для id: связывает кнопку семестра с его списком предметов
   const baseId = useId()
+  const ui = useUi()
   const tabId = (semester) => `${baseId}-tab-${semester.id}`
   const panelId = (semester) => `${baseId}-panel-${semester.id}`
 

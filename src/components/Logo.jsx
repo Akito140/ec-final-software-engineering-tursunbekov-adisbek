@@ -1,6 +1,6 @@
 // Логотип: знак SE из квадратных точек и надпись, ссылка на главную (docs/BRAND.md, раздел 3).
 import { Link } from 'react-router-dom'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Logo.css'
 
 // Буквы S и E на сетке 5×7: # — точка буквы, . — пустая клетка
@@ -28,6 +28,8 @@ const DOTS = LETTERS.flatMap((rows, letter) =>
 )
 
 export default function Logo() {
+  const ui = useUi()
+
   return (
     <Link className="logo" to="/" aria-label={ui.logo.label}>
       <svg className="logo-mark" viewBox="0 0 66 58" aria-hidden="true">

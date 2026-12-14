@@ -2,10 +2,12 @@
 // Каждая ведёт на страницу проекта на площадке колледжа: там полное описание, демо и код.
 import Card from '../components/Card.jsx'
 import { nerdsUrl, projects } from '../data/projects.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Projects.css'
 
 export default function Projects() {
+  const ui = useUi()
+
   return (
     <div className="container projects">
       <div className="page-intro">
