@@ -102,6 +102,10 @@ export const en = {
     allNews: 'View all news',
   },
 
+  teachers: {
+    lead: 'Courses in the program are taught by college faculty and specialists from IT companies.',
+  },
+
   footer: {
     address: 'Address',
     phone: 'Phone',

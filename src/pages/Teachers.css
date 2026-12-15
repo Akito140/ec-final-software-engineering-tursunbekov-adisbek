@@ -1,0 +1,23 @@
+/* Страница «Преподаватели»: вводный текст. Сетка и карточки — в components/Card.css. */
+.teachers {
+  padding-bottom: var(--space-10);
+}
+
+.teachers-lead {
+  max-width: var(--text-width);
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-l);
+  color: var(--color-muted-on-light);
+}
+
+/* Шесть карточек: колонки шире общих 260 px, чтобы на компьютере было ровно 3 + 3, а не 4 + 2 */
+.teachers .card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+/* Фото — вертикальные портреты 2:3. Общие 4:3 оставляли от них одно лицо, поэтому здесь кадр
+   вертикальный 3:4: виден человек по пояс. Лишнее срезаем снизу, макушку не трогаем */
+.teachers .card-photo {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 0;
+}
