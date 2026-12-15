@@ -22,14 +22,14 @@ export const contacts = {
     ],
   },
 
-  // Почты в разделе 6 SRS нет. Пока null — футер строку «Почта» не показывает.
-  email: null, // TODO: заменить на реальные данные
+  // Почта, Instagram, Telegram, WhatsApp — из футера college.edu.kg, 15.12.
+  // Без почты (null) футер строку «Почта» не показывает.
+  email: 'info@college.edu.kg',
 
-  // Соцсети есть на college.edu.kg (раздел 6 SRS), но адресов страниц в SRS нет.
-  // Сейчас ссылки ведут на сами сервисы.
+  // Telegram и WhatsApp ведут на тот же номер, что и телефон выше
   socials: [
-    { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/' }, // TODO: заменить на реальные данные
-    { id: 'telegram', name: 'Telegram', url: 'https://t.me/' }, // TODO: заменить на реальные данные
-    { id: 'whatsapp', name: 'WhatsApp', url: 'https://www.whatsapp.com/' }, // TODO: заменить на реальные данные
+    { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/engineering.college.la/' },
+    { id: 'telegram', name: 'Telegram', url: 'https://t.me/+996226142222' },
+    { id: 'whatsapp', name: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=996226142222' },
   ],
 }

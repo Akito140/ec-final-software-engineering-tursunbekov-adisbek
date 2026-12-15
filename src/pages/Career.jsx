@@ -5,6 +5,10 @@ import { curriculum } from '../data/curriculum.js'
 import { useUi } from '../hooks/useUi.js'
 import './Career.css'
 
+// Заглушки (draft: true в src/data/career.js) на сайте не показываем
+const realProfessions = professions.filter((profession) => !profession.draft)
+const internshipParagraphs = internship.paragraphs.filter((paragraph) => !paragraph.draft)
+
 export default function Career() {
   const ui = useUi()
 
@@ -16,26 +20,29 @@ export default function Career() {
       </section>
 
       <div className="container career">
-        <section className="career-section" aria-labelledby="career-professions-title">
-          <h2 id="career-professions-title">{ui.career.professionsTitle}</h2>
-          {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
-          <ol className="career-professions">
-            {professions.map((profession) => (
-              <li key={profession.id}>
-                <h3>{profession.title}</h3>
-                {profession.text && <p>{profession.text}</p>}
-              </li>
-            ))}
-          </ol>
-        </section>
+        {/* Пока профессий нет — блока нет: пустой заголовок абитуриенту не нужен */}
+        {realProfessions.length > 0 && (
+          <section className="career-section" aria-labelledby="career-professions-title">
+            <h2 id="career-professions-title">{ui.career.professionsTitle}</h2>
+            {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
+            <ol className="career-professions">
+              {realProfessions.map((profession) => (
+                <li key={profession.id}>
+                  <h3>{profession.title}</h3>
+                  {profession.text && <p>{profession.text}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className="career-section" aria-labelledby="career-internship-title">
           <h2 id="career-internship-title">{ui.career.internshipTitle}</h2>
           <div className="internship">
             <InternshipRoute semester={internship.semester} />
             <div className="internship-text">
-              {internship.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {internshipParagraphs.map((paragraph) => (
+                <p key={paragraph.id}>{paragraph.text}</p>
               ))}
               {/* То же действие, что на главной, — та же подпись (docs/BRAND.md, «Тон голоса») */}
               <Link className="career-link" to="/curriculum">

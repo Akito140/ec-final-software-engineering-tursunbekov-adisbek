@@ -3,6 +3,9 @@ import { facts, skills } from '../data/about.js'
 import { useUi } from '../hooks/useUi.js'
 import './About.css'
 
+// Заглушки (draft: true в src/data/about.js) на сайте не показываем
+const realSkills = skills.filter((skill) => !skill.draft)
+
 export default function About() {
   const ui = useUi()
 
@@ -27,15 +30,18 @@ export default function About() {
         ))}
       </dl>
 
-      <section className="about-skills" aria-labelledby="about-skills-title">
-        <h2 id="about-skills-title">{ui.about.skillsTitle}</h2>
-        {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
-        <ol className="about-skills-list">
-          {skills.map((skill) => (
-            <li key={skill.id}>{skill.text}</li>
-          ))}
-        </ol>
-      </section>
+      {/* Пока навыков нет — блока нет */}
+      {realSkills.length > 0 && (
+        <section className="about-skills" aria-labelledby="about-skills-title">
+          <h2 id="about-skills-title">{ui.about.skillsTitle}</h2>
+          {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
+          <ol className="about-skills-list">
+            {realSkills.map((skill) => (
+              <li key={skill.id}>{skill.text}</li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   )
 }
