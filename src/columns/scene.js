@@ -110,8 +110,9 @@ export function startScene(canvas, palette, setup, live) {
   const sizes = new ResizeObserver(resize)
   sizes.observe(canvas)
   if (scene.watch) sizes.observe(scene.watch)
-  const screen = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+  // Под нагрузкой браузер присылает несколько записей сразу — верна последняя
+  const screen = new IntersectionObserver((entries) => {
+    visible = entries.at(-1).isIntersecting
     update()
   })
   screen.observe(canvas)
