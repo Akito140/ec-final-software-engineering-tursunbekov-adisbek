@@ -144,7 +144,8 @@ function setup(s, live) {
 // Семестр относительно выбранного: пройден, выбран или ещё впереди
 const stateOf = (index, active) => (index < active ? 'is-done' : index === active ? 'is-active' : undefined)
 
-// semesters: [{ id, title, text }] — ровно четыре, по числу барабанов
+// semesters: [{ id, title, note, content }] — ровно четыре, по числу барабанов.
+// note — мелкая подпись у названия (курс), content — готовая разметка с предметами
 export default function StudyColumn({ semesters }) {
   const [active, setActive] = useState(0)
   // Сколько барабанов снизу уже встало. Текст семестра виден, только когда его барабан на месте
@@ -201,10 +202,10 @@ export default function StudyColumn({ semesters }) {
                 aria-expanded={index === active && index < settled}
                 onClick={() => go(index)}
               >
-                {semester.title}
+                {semester.title} <span className="semester-note">{semester.note}</span>
               </button>
               <div className="semester-fold">
-                <p>{semester.text}</p>
+                <div className="semester-content">{semester.content}</div>
               </div>
             </li>
           ))}

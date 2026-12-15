@@ -18,7 +18,7 @@
 }
 
 .study-stage {
-  margin-block: var(--space-5) var(--space-8);
+  margin-block: var(--space-5) var(--space-6);
 }
 
 .semesters {
@@ -119,10 +119,38 @@
   visibility: visible;
 }
 
-.semester-fold p {
+/* Курс — мелко рядом с названием семестра */
+.semester-note {
+  margin-left: var(--space-2);
+  font: var(--weight-text) var(--text-s) / 1 var(--font-body);
+  letter-spacing: 0;
+}
+
+/* Предметы плотно: колонна и все четыре семестра помещаются на один экран */
+.semester-content {
   overflow: hidden;
-  max-width: 21em;
+  font-size: var(--text-s);
+  line-height: 1.4;
+}
+
+.semester-content .subject-areas {
+  gap: var(--space-1);
+  padding-bottom: var(--space-3); /* на телефоне под текстом сразу стоит следующий семестр */
+}
+
+/* Названия тем — небесным, сами предметы — белым: сначала читается предмет */
+.semester-content dt {
+  color: var(--color-muted-on-dark);
+  line-height: inherit;
+}
+
+.semester-content p {
+  max-width: 28em;
   margin: 0;
+}
+
+.semester-content .semester-diploma {
+  margin-top: var(--space-2);
 }
 
 @media (min-width: 768px) {
@@ -139,20 +167,19 @@
 
   /* Список снизу вверх, как этажи: семестр 1 — у нижнего барабана, и линии не пересекаются.
      В разметке порядок прежний, 1 → 4: так его читает экранный чтец и проходит Tab.
-     Под списком — постоянное место для текста семестра (самый длинный — 7 строк):
+     Под списком — постоянное место для предметов семестра (самый длинный — 8 строк):
      текст открывается там, названия и линии к ним не двигаются */
   .semesters {
     display: flex;
     flex-direction: column-reverse;
     gap: var(--space-3);
-    margin-bottom: calc(7lh + var(--space-6));
+    margin-bottom: calc(8lh + var(--space-6));
   }
 
   /* Все тексты в одном месте под списком. Старый гаснет, новый проявляется следом */
   .semester-fold {
     position: absolute;
-    top: calc(100% + var(--space-6));
-    left: 0;
+    inset: calc(100% + var(--space-6)) 0 auto;
     grid-template-rows: 1fr;
     opacity: 0;
     transition:
@@ -173,7 +200,15 @@
     content: none;
   }
 
-  .semester-fold p {
-    max-width: 28em;
+  .semester-content .subject-areas {
+    gap: var(--space-2);
+    padding-bottom: 0;
+  }
+}
+
+/* Места больше: самое длинное название темы помещается в одну строку */
+@media (min-width: 1024px) {
+  .semester-content .subject-area {
+    grid-template-columns: 12em minmax(0, 1fr);
   }
 }

@@ -1,12 +1,23 @@
-// Страница «Учебный план» (/curriculum): дорожная карта из 4 семестров направления (2 и 3 курс),
-// выбранный семестр показывает свои предметы (FR-10).
+// Страница «Учебный план» (/curriculum): дорожная карта из трёх курсов. Нажали на курс — видно, что изучают
+// в этом году: его семестры и предметы по темам (FR-10).
 import { useId, useRef, useState } from 'react'
-import { curriculum } from '../data/curriculum.js'
+import SubjectAreas from '../components/SubjectAreas.jsx'
+import { allAreas, courses, curriculum } from '../data/curriculum.js'
 import { useUi } from '../hooks/useUi.js'
 import './Curriculum.css'
 
-// Управление с клавиатуры по шаблону «Вкладки» из WAI-ARIA APG: клавиша → номер следующего семестра.
-// Ряд семестров горизонтальный на любой ширине, поэтому стрелки влево и вправо; с краю — по кругу
+// Где на дороге стоят курсы, в процентах от ширины и высоты карты. Те же точки — у линии ROAD ниже
+const STOPS = [
+  { x: 0, y: 92 },
+  { x: 35, y: 60 },
+  { x: 70, y: 28 },
+]
+const FINISH = { x: 100, y: 5 }
+// Дорога поднимается от 1 курса к диплому: у каждой остановки ровная площадка, между ними подъём
+const ROAD = 'M0 92 C17 92 18 60 35 60 S53 28 70 28 S86 5 100 5'
+
+// Управление с клавиатуры по шаблону «Вкладки» из WAI-ARIA APG: клавиша → номер следующего курса.
+// Курсы идут слева направо на любой ширине, поэтому стрелки влево и вправо; с краю — по кругу
 const keySteps = {
   ArrowLeft: (index, count) => (index - 1 + count) % count,
   ArrowRight: (index, count) => (index + 1) % count,
@@ -15,24 +26,24 @@ const keySteps = {
 }
 
 export default function Curriculum() {
-  // При открытии страницы выбран семестр 1 (FR-10)
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  // Кнопки семестров: стрелкой переводим фокус на соседнюю
+  // Открыт 2 курс: с него начинается направление и первый семестр (FR-10)
+  const [selectedIndex, setSelectedIndex] = useState(1)
+  // Кнопки курсов: стрелкой переводим фокус на соседнюю
   const tabRefs = useRef([])
-  // Уникальная приставка для id: связывает кнопку семестра с его списком предметов
+  // Уникальная приставка для id: связывает кнопку курса с его описанием
   const baseId = useId()
   const ui = useUi()
-  const tabId = (semester) => `${baseId}-tab-${semester.id}`
-  const panelId = (semester) => `${baseId}-panel-${semester.id}`
+  const tabId = (course) => `${baseId}-tab-${course.id}`
+  const panelId = (course) => `${baseId}-panel-${course.id}`
 
-  // Выбор и фокус переходят вместе: в ряду в Tab попадает только выбранный семестр
-  // (roving tabindex), поэтому один Tab с семестров ведёт сразу к предметам, а не через 4 кнопки
+  // Выбор и фокус переходят вместе: в ряду в Tab попадает только выбранный курс
+  // (roving tabindex), поэтому один Tab с курсов ведёт сразу к предметам, а не через все кнопки
   function handleKeyDown(event, index) {
     const step = keySteps[event.key]
     if (!step) return
 
     event.preventDefault() // Home и End не должны прокручивать страницу
-    const next = step(index, curriculum.length)
+    const next = step(index, courses.length)
     setSelectedIndex(next)
     tabRefs.current[next].focus()
   }
@@ -45,71 +56,85 @@ export default function Curriculum() {
       </section>
 
       <div className="container curriculum">
-        {/* --progress — доля ширины до выбранного семестра: по ней CSS рисует пройденную часть маршрута */}
-        <div
-          className="roadmap"
-          role="tablist"
-          aria-label={ui.curriculum.tabsLabel}
-          style={{ '--progress': selectedIndex / curriculum.length }}
-        >
-          {curriculum.map((semester, index) => {
-            const isSelected = index === selectedIndex
+        <div className="road" style={{ '--passed': `${STOPS[selectedIndex].x}%` }}>
+          {/* Дорога растягивается под ширину экрана, а толщина линий — нет (non-scaling-stroke в CSS).
+              Точками — весь путь, сплошной поверх — путь до выбранного курса */}
+          <svg className="road-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className="road-ahead" d={ROAD} />
+            <path className="road-passed" d={ROAD} />
+          </svg>
 
-            return (
-              <button
-                key={semester.id}
-                ref={(element) => {
-                  tabRefs.current[index] = element
-                }}
-                className="roadmap-tab"
-                id={tabId(semester)}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={panelId(semester)}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setSelectedIndex(index)}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-              >
-                <span className="roadmap-node" aria-hidden="true" />
-                {/* Пробел между словом и цифрой — чтобы экранный чтец прочитал «Семестр 3», а не «Семестр3» */}
-                <span className="roadmap-label">{ui.curriculum.semester}</span>{' '}
-                <span className="roadmap-number">{semester.id}</span>
-                {/* Курс под номером. Запятая только для экранного чтеца: «Семестр 1, 2 курс», а не «Семестр 1 2 курс» */}
-                <span className="roadmap-course">
-                  <span className="visually-hidden">, </span>
-                  {ui.curriculum.courses[semester.course]}
-                </span>
-              </button>
-            )
-          })}
+          <div className="road-stops" role="tablist" aria-label={ui.curriculum.tabsLabel}>
+            {courses.map((course, index) => {
+              const isSelected = index === selectedIndex
+              const semesters = semestersOf(course)
+
+              return (
+                <button
+                  key={course.id}
+                  ref={(element) => {
+                    tabRefs.current[index] = element
+                  }}
+                  className="road-stop"
+                  style={{ left: `${STOPS[index].x}%`, top: `${STOPS[index].y}%` }}
+                  id={tabId(course)}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={panelId(course)}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setSelectedIndex(index)}
+                  onKeyDown={(event) => handleKeyDown(event, index)}
+                >
+                  <span className="road-node" aria-hidden="true" />
+                  <span className="road-course">{ui.curriculum.courses[course.id]}</span>{' '}
+                  <span className="road-note">
+                    {semesters.length
+                      ? `${ui.curriculum.semesters} ${semesters.map((semester) => semester.id).join(', ')}`
+                      : ui.curriculum.school}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          <p className="road-finish" style={{ top: `${FINISH.y}%` }}>
+            {ui.curriculum.finish}
+          </p>
         </div>
 
-        {/* Панель у каждого семестра своя, невыбранные спрятаны через hidden: так aria-controls
+        {/* Панель у каждого курса своя, невыбранные спрятаны через hidden: так aria-controls
             каждой кнопки указывает на существующий элемент. tabIndex 0 — в панели нет ссылок,
             и без него с клавиатуры до предметов не добраться */}
-        {curriculum.map((semester, index) => (
+        {courses.map((course, index) => (
           <div
-            key={semester.id}
-            className="semester-panel"
-            id={panelId(semester)}
+            key={course.id}
+            className="course"
+            id={panelId(course)}
             role="tabpanel"
-            aria-labelledby={tabId(semester)}
+            aria-labelledby={tabId(course)}
             tabIndex={0}
             hidden={index !== selectedIndex}
           >
-            {semester.subjects.length > 0 ? (
-              <ul className="semester-subjects">
-                {semester.subjects.map((subject) => (
-                  <li key={subject}>{subject}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="semester-pending">{ui.curriculum.subjectsPending}</p>
-            )}
+            <p className="course-text">{course.text}</p>
+            <div className="course-semesters">
+              {semestersOf(course).map((semester) => (
+                <section className="course-semester" key={semester.id}>
+                  <h2>
+                    {ui.curriculum.semester} {semester.id}
+                  </h2>
+                  <SubjectAreas subjects={semester.subjects} areas={allAreas} />
+                </section>
+              ))}
+            </div>
           </div>
         ))}
       </div>
     </>
   )
+}
+
+// Семестры курса. У 1 курса их нет: там школьная программа
+function semestersOf(course) {
+  return curriculum.filter((semester) => semester.course === course.id)
 }

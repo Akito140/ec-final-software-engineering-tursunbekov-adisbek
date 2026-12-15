@@ -170,6 +170,21 @@
   max-width: 13em;
 }
 
+/* Мини-терминал: до 1023 px под текстом, с 1024 px — справа от него */
+.first-code {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-section) var(--edge) 0;
+}
+
+@media (min-width: 1024px) {
+  .first-code {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: var(--space-8);
+  }
+}
+
 .advantages {
   padding: var(--space-section) var(--edge);
 }
