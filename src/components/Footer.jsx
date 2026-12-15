@@ -24,7 +24,7 @@ export default function Footer() {
                 {/* Номер только для WhatsApp — ссылка открывает чат, а не звонок */}
                 <dt>{ui.footer.whatsapp}</dt>
                 <dd>
-                  <a className="footer-link" href={contacts.whatsappHref} target="_blank" rel="noreferrer">
+                  <a className="footer-link footer-phone" href={contacts.whatsappHref} target="_blank" rel="noreferrer">
                     {contacts.phone}
                     <span className="visually-hidden"> ({ui.newTab})</span>
                   </a>

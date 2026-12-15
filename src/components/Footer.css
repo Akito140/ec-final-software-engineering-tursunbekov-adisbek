@@ -1,5 +1,6 @@
 /* Футер на лазурите: логотип и контакты, под линией — авторы сайта.
-   Телефон: логотип и колонки контактов друг под другом. С 768 px — логотип слева, контакты колонками справа. */
+   Телефон: логотип и контакты друг под другом. Планшет (768 px): логотип сверху, контакты в 2 колонки.
+   С 1024 px — логотип слева, контакты колонками справа. */
 
 .footer {
   padding-block: var(--space-8) var(--space-6);
@@ -29,6 +30,7 @@
 
 .footer-list dd {
   margin: 0;
+  min-width: 0; /* колонка грида не растягивается под длинную ссылку */
 }
 
 .footer-socials {
@@ -48,8 +50,14 @@
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
-  white-space: nowrap; /* номер телефона не рвём на две строки */
+  max-width: 100%;
+  overflow-wrap: break-word; /* длинная почта или ссылка переносится, только если не влезает в колонку */
   transition: color var(--duration-fast) var(--ease);
+}
+
+/* Номер телефона не рвём на две строки */
+.footer-phone {
+  white-space: nowrap;
 }
 
 .footer-link:hover {
@@ -64,7 +72,15 @@
   color: var(--color-muted-on-dark);
 }
 
+/* Планшет: в одну строку с логотипом четыре колонки не влезают — ставим контакты 2 × 2 */
 @media (min-width: 768px) {
+  .footer-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
   .footer-main {
     grid-template-columns: auto 1fr;
     align-items: start;
@@ -74,6 +90,7 @@
   /* Каждый пункт контактов — своя колонка. Колонок столько, сколько пунктов:
      появится почта — станет четыре, вёрстку менять не нужно */
   .footer-list {
+    grid-template-columns: none;
     grid-auto-flow: column;
     justify-content: space-between;
     column-gap: var(--space-6);
