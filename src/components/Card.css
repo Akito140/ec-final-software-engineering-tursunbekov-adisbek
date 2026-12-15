@@ -51,7 +51,7 @@
   background-color: var(--color-parchment-deep);
 }
 
-/* Любое фото — в одном тоне с графикой сайта; кадрируем, а не растягиваем */
+/* Обработка фото — одно правило из токенов; кадрируем, а не растягиваем */
 .card-photo {
   object-fit: cover;
   filter: var(--photo-tone);
