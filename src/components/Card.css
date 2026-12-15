@@ -68,6 +68,10 @@
   margin-bottom: var(--space-2);
   font-size: var(--text-h3);
   line-height: 1.1;
+  /* Длинное слово («Третьекурсники») на узком телефоне не влезает в карточку: переносим по слогам,
+     а где словаря переносов нет — просто по ширине */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .card-text {
