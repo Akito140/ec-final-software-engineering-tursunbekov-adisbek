@@ -1,23 +1,15 @@
-// Главная (/): первый экран с колоннами, четыре семестра, три преимущества, проекты и призыв подать заявку (FR-05, FR-07).
+// Главная (/): первый экран с колоннами, четыре семестра, три преимущества и призыв подать заявку (FR-05, FR-07).
 import { Link } from 'react-router-dom'
 import ApplyLink from '../components/ApplyLink.jsx'
 import Colonnade from '../components/Colonnade.jsx'
 import HeroColumns from '../components/HeroColumns.jsx'
 import Pillars from '../components/Pillars.jsx'
-import ProjectDots from '../components/ProjectDots.jsx'
 import StudyColumn from '../components/StudyColumn.jsx'
 import { curriculum } from '../data/curriculum.js'
-import { advantages, featuredProjects, hero } from '../data/home.js'
-import { nerdsUrl, projects } from '../data/projects.js'
+import { advantages, hero } from '../data/home.js'
 import { technologies } from '../data/technologies.js'
 import { useUi } from '../hooks/useUi.js'
 import './Home.css'
-
-// Проекты от языка не зависят: собираем один раз при загрузке
-const featured = featuredProjects.map((id) => {
-  const project = projects.find((item) => item.id === id)
-  return { ...project, url: `${nerdsUrl}/projects/${project.nerdsId}` }
-})
 
 export default function Home() {
   const ui = useUi()
@@ -75,17 +67,6 @@ export default function Home() {
       <section className="advantages" aria-labelledby="advantages-title">
         <h2 id="advantages-title">{ui.home.advantagesTitle}</h2>
         <Pillars items={advantages} />
-      </section>
-
-      <section className="home-projects" aria-labelledby="home-projects-title">
-        <div>
-          <h2 id="home-projects-title">{ui.home.projectsTitle}</h2>
-          <p className="home-lead">{ui.home.projectsLead}</p>
-        </div>
-        <ProjectDots projects={featured} />
-        <Link className="text-link" to="/projects">
-          {ui.home.allProjects}
-        </Link>
       </section>
 
       <section className="dark" aria-labelledby="home-apply-title">

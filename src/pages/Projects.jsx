@@ -1,9 +1,18 @@
 // Страница «Проекты студентов» (/projects): карточки из src/data/projects.js (FR-14).
 // Каждая ведёт на страницу проекта на площадке колледжа: там полное описание, демо и код.
+// Над карточками — избранные проекты из точек. Временно: их место на главной, вернутся туда позже.
 import Card from '../components/Card.jsx'
+import ProjectDots from '../components/ProjectDots.jsx'
+import { featuredProjects } from '../data/home.js'
 import { nerdsUrl, projects } from '../data/projects.js'
 import { useUi } from '../hooks/useUi.js'
 import './Projects.css'
+
+// Проекты от языка не зависят: собираем один раз при загрузке
+const featured = featuredProjects.map((id) => {
+  const project = projects.find((item) => item.id === id)
+  return { ...project, url: `${nerdsUrl}/projects/${project.nerdsId}` }
+})
 
 export default function Projects() {
   const ui = useUi()
@@ -18,6 +27,14 @@ export default function Projects() {
           <span className="visually-hidden"> ({ui.newTab})</span>
         </a>
       </div>
+
+      <section className="projects-showcase" aria-labelledby="projects-showcase-title">
+        <div>
+          <h2 id="projects-showcase-title">{ui.home.projectsTitle}</h2>
+          <p className="projects-showcase-lead">{ui.home.projectsLead}</p>
+        </div>
+        <ProjectDots projects={featured} />
+      </section>
 
       <ul className="card-grid">
         {projects.map((project) => (

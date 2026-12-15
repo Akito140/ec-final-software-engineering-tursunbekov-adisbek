@@ -1,4 +1,4 @@
-/* Названия проектов и обложка из точек. Расположение относительно заголовка раздела задаёт Home.css. */
+/* Названия проектов и обложка из точек. Расположение относительно заголовка раздела задаёт страница. */
 
 .project-names {
   display: flex;
@@ -47,6 +47,21 @@
 .project-info p {
   max-width: 32em;
   margin: 0 0 var(--space-2);
+}
+
+/* «Открыть …» — второе действие: подчёркнутая ссылка без рамки (docs/BRAND.md, «Кнопки»).
+   Стиль свой у блока: он стоит не только на главной */
+.project-info .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: inherit;
+  text-underline-offset: 6px;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.project-info .text-link:hover {
+  color: var(--color-ultramarine);
 }
 
 @media (min-width: 1024px) {
