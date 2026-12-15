@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  padding: var(--space-7) var(--page-padding);
+  padding: var(--space-7) var(--space-5);
   border-radius: var(--radius);
   background: var(--color-parchment-deep);
 }
@@ -13,7 +13,7 @@
 /* Мельче общего --text-h2: слово «программирование?» должно влезать в панель на телефоне */
 .quiz h2 {
   max-width: 14em;
-  font-size: clamp(27px, 4.4vw, 64px);
+  font-size: min(6.5vw, max(30px, 4.4vw), 64px);
   text-wrap: balance;
 }
 

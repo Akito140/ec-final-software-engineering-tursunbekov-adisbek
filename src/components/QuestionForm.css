@@ -7,7 +7,7 @@
   display: grid;
   gap: var(--space-7);
   margin-top: var(--space-section);
-  padding: var(--space-7) var(--page-padding);
+  padding: var(--space-7) var(--space-5);
   border-radius: var(--radius);
   background: var(--color-parchment-deep);
 }
