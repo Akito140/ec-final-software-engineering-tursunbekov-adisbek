@@ -106,3 +106,22 @@
 .card-linked:hover .card-link {
   text-decoration-thickness: 2px;
 }
+
+/* Надпись на сетке точек — например, «Заглушка: это не реальная новость». Белая плашка по центру */
+.card-placeholder:has(.card-media-label) {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.card-media-label {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--line) var(--color-ink);
+  border-radius: var(--radius);
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  text-align: center;
+}

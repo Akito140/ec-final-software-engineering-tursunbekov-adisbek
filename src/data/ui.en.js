@@ -87,6 +87,18 @@ export const en = {
     },
   },
 
+  news: {
+    filterLabel: 'News categories',
+    all: 'All',
+    read: 'Read the story',
+    categories: {
+      achievements: 'Achievements',
+      events: 'Events',
+      study: 'Studies',
+    },
+    placeholder: 'Placeholder: not a real news story',
+  },
+
   footer: {
     address: 'Address',
     phone: 'Phone',

@@ -88,6 +88,18 @@ export const ky = {
     },
   },
 
+  news: {
+    filterLabel: 'Жаңылыктардын категориялары',
+    all: 'Баары',
+    read: 'Жаңылыкты окуу',
+    categories: {
+      achievements: 'Жетишкендиктер',
+      events: 'Иш-чаралар',
+      study: 'Окуу',
+    },
+    placeholder: 'Үлгү: бул чыныгы жаңылык эмес',
+  },
+
   footer: {
     address: 'Дарек',
     phone: 'Телефон',

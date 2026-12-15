@@ -1,0 +1,40 @@
+/* Страница «Новости»: кнопки фильтра над карточками. Сетка и карточки — в components/Card.css. */
+.news {
+  padding-bottom: var(--space-10);
+}
+
+/* На телефоне кнопки переносятся на новую строку, а не уходят за край */
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+/* Кнопка-переключатель: рамка 1 px, высота не меньше --tap-size (docs/BRAND.md, «Кнопки») */
+.news-filter-option {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-4);
+  border: var(--line) var(--color-ultramarine);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-ultramarine);
+  font: inherit;
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.news-filter-option:hover {
+  background: var(--color-parchment-deep);
+}
+
+/* Выбранная категория залита синим: выбор виден по заливке, а не только по оттенку */
+.news-filter-option[aria-pressed='true'] {
+  background: var(--color-ultramarine);
+  color: var(--color-parchment);
+  cursor: default;
+}
