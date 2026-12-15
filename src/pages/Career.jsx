@@ -1,7 +1,10 @@
 // Страница «Карьера» (/career): профессии выпускника, производственная практика в 3 семестре и компании-партнёры (FR-13).
 import { Link } from 'react-router-dom'
+import Professions from '../components/Professions.jsx'
 import { internship, partners, professions } from '../data/career.js'
 import { curriculum } from '../data/curriculum.js'
+import { technologies } from '../data/technologies.js'
+import { useInView } from '../hooks/useInView.js'
 import { useUi } from '../hooks/useUi.js'
 import './Career.css'
 
@@ -24,15 +27,8 @@ export default function Career() {
         {realProfessions.length > 0 && (
           <section className="career-section" aria-labelledby="career-professions-title">
             <h2 id="career-professions-title">{ui.career.professionsTitle}</h2>
-            {/* Нумерованный список: номера «01», «02»… рисует CSS-счётчик */}
-            <ol className="career-professions">
-              {realProfessions.map((profession) => (
-                <li key={profession.id}>
-                  <h3>{profession.title}</h3>
-                  {profession.text && <p>{profession.text}</p>}
-                </li>
-              ))}
-            </ol>
+            <p className="career-section-lead">{ui.career.professionsLead}</p>
+            <Professions items={realProfessions} technologies={technologies} />
           </section>
         )}
 
@@ -84,11 +80,13 @@ export default function Career() {
 // Только рисунок: номер семестра стоит и в тексте рядом, поэтому экранный чтец маршрут пропускает
 function InternshipRoute({ semester }) {
   const ui = useUi()
+  // Линия доходит до семестра практики, когда маршрут увидели
+  const [ref, inView] = useInView()
   // id семестра — его номер (src/data/curriculum.js), --progress — доля ширины до отмеченного узла
-  const progress = (semester - 1) / curriculum.length
+  const progress = inView ? (semester - 1) / curriculum.length : 0
 
   return (
-    <div className="internship-route" aria-hidden="true">
+    <div className="internship-route" aria-hidden="true" ref={ref}>
       <p className="internship-route-label">{ui.career.semesters}</p>
       <ol className="internship-steps" style={{ '--progress': progress }}>
         {curriculum.map((step) => (

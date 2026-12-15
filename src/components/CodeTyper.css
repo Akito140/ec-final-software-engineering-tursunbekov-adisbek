@@ -1,0 +1,48 @@
+/* Печатающийся код. Фон задаёт блок вокруг: код светлый и рассчитан на лазурит. */
+
+.code {
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: var(--text-s);
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-wrap; /* на телефоне длинная строка переносится, а не уезжает за край */
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.code-rest {
+  visibility: hidden;
+}
+
+/* Курсор не занимает места: ширину съедает отрицательный отступ */
+.code-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.15em;
+  margin-right: -9px;
+  background: var(--color-dots);
+  vertical-align: text-bottom;
+}
+
+/* Напечатали — курсор гаснет: мигать без конца нельзя */
+.code-cursor:not(.is-typing) {
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease) 1s;
+}
+
+/* Вывод программы — под линией из точек, отдельно от кода */
+.code-output {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  background: radial-gradient(var(--color-dots) 1px, transparent 1.5px) 0 0 / var(--space-2) 3px repeat-x;
+  font-family: var(--font-code);
+  font-size: var(--text-s);
+  color: var(--color-muted-on-dark);
+  white-space: pre-line; /* перенос строки в output — новая строка вывода */
+  visibility: hidden;
+}
+
+.code-output.is-shown {
+  visibility: visible;
+}

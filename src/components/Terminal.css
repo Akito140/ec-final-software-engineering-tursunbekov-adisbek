@@ -1,0 +1,66 @@
+/* Мини-терминал: лазурная панель, сверху файлы и кнопка запуска, ниже код. */
+
+.terminal {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--line) var(--color-lapis-line);
+}
+
+.terminal-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.terminal button {
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-quiet-on-dark);
+  font: var(--weight-text) var(--text-s) / 1 var(--font-code);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.terminal button:hover {
+  color: var(--color-muted-on-dark);
+}
+
+/* Открытый файл — белый и подчёркнут: виден не только по цвету */
+.terminal button[aria-pressed='true'] {
+  color: var(--color-parchment);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.terminal .terminal-run {
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+}
+
+/* Запас высоты под самый длинный файл: при смене файла страница не прыгает */
+.terminal-body {
+  min-height: 15em;
+  padding: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .terminal-bar {
+    padding-inline: var(--space-6);
+  }
+
+  .terminal-body {
+    padding: var(--space-6);
+  }
+}

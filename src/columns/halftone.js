@@ -116,7 +116,8 @@ export function startHalftone(canvas) {
     frame = requestAnimationFrame(tick)
   }
   // Кадры идут, только пока холст на экране и анимация не отключена в системе
-  const screen = new IntersectionObserver(([entry]) => {
+  const screen = new IntersectionObserver((entries) => {
+    const entry = entries.at(-1) // под нагрузкой записей несколько, верна последняя
     cancelAnimationFrame(frame)
     frame = last = 0
     if (entry.isIntersecting && !reducedMotion.matches) frame = requestAnimationFrame(tick)

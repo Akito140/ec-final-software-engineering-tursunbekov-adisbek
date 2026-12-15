@@ -1,4 +1,4 @@
-/* Страница «Учебный план»: дорожная карта из курсов и что изучают на выбранном курсе (FR-10). */
+/* Страница «Учебный план»: дорога из трёх курсов к диплому и предметы выбранного курса (FR-10). */
 
 .curriculum-lead {
   max-width: var(--text-width);
@@ -7,189 +7,266 @@
   color: var(--color-muted-on-light);
 }
 
-/* После 11 класса — сразу на 2 курс: отдельной строкой с синей чертой слева, чтобы не потерялась в абзаце */
-.curriculum-note {
-  max-width: var(--text-width);
-  margin: var(--space-4) 0 0;
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-ultramarine);
-}
-
 .curriculum {
   padding-bottom: var(--space-10);
 }
 
-/* ---------- Дорожная карта ----------
-   Курсы — колонки одной ширины, узел каждого стоит в левом верхнем углу колонки.
-   Через все узлы идёт линия маршрута: до выбранного курса — сплошная (путь пройден),
-   дальше — пунктир из точек, как пустые клетки логотипа. Точки «собираются» в линию —
-   путь от вопросов к профессии (docs/BRAND.md, раздел 1).
-   --progress ставит страница: доля ширины ряда до узла выбранного курса (0, 1/3, 2/3). */
-.roadmap {
-  --node: var(--space-3); /* диаметр узла */
+/* ---------- Дорога ----------
+   Впереди она из точек, как пустые клетки логотипа, до выбранного курса — сплошная. Точки «собираются»
+   в линию — путь от вопросов к профессии (docs/BRAND.md, раздел 1).
+   --passed ставит страница: доля ширины до выбранного курса.
+   Снизу запас под подпись 1 курса: он стоит ниже всех */
+.road {
+  --node: 18px; /* диаметр узла */
 
   position: relative;
-  isolation: isolate; /* узлы поверх линии, не выходя за пределы карты */
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
+  height: 150px;
+  margin: var(--space-8) calc(var(--node) / 2) 104px;
 }
 
-/* Обе линии на уровне центра узлов. Анимируем только clip-path и transform — без перерисовки страницы */
-.roadmap::before,
-.roadmap::after {
-  content: '';
+.road-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+
+.road-map path {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+/* Точки: штрих нулевой длины со скруглёнными концами — это круг */
+.road-ahead {
+  stroke: var(--color-muted-on-light);
+  stroke-width: 3;
+  stroke-dasharray: 0 9;
+}
+
+/* Дорога идёт только вправо, поэтому пройденную часть открываем слева направо, как шторку */
+.road-passed {
+  stroke: var(--color-ultramarine);
+  stroke-width: 3;
+  clip-path: view-box inset(-10% calc(100% - var(--passed)) -10% 0);
+  transition: clip-path 900ms var(--ease);
+}
+
+/* Курс — кнопка под своим узлом. Узел стоит ровно на дороге */
+.road-stop {
   position: absolute;
-  inset-inline: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Впереди — точки 2 × 2 px через 8 px. Пройденную часть срезаем слева */
-.roadmap::before {
-  top: calc(var(--node) / 2 - 1px);
-  height: 2px;
-  background: repeating-linear-gradient(to right, var(--color-muted-on-light) 0 2px, transparent 2px var(--space-2));
-  clip-path: inset(0 0 0 calc(var(--progress) * 100%));
-  transition: clip-path var(--duration) var(--ease);
-}
-
-/* Пройдено — тонкая сплошная линия ультрамарином, растёт слева направо */
-.roadmap::after {
-  top: calc(var(--node) / 2);
-  height: 1px;
-  background: var(--color-ultramarine);
-  transform: scaleX(var(--progress));
-  transform-origin: left;
-  transition: transform var(--duration) var(--ease);
-}
-
-/* Курс — кнопка на всю колонку: нажимать можно на узел, слово и цифру */
-.roadmap-tab {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
   gap: var(--space-1);
-  min-width: 0;
-  padding: calc(var(--node) + var(--space-4)) var(--space-2) var(--space-2) 0;
+  width: 32%;
+  margin: calc(var(--node) / -2) 0 0 calc(var(--node) / -2);
+  padding: calc(var(--node) + var(--space-3)) var(--space-2) var(--space-2) 0;
   border: 0;
   background: none;
-  color: var(--color-muted-on-light);
+  color: var(--color-quiet-on-light);
   font: inherit;
   text-align: left;
   cursor: pointer;
   transition: color var(--duration-fast) var(--ease);
 }
 
-.roadmap-tab:hover,
-.roadmap-tab[aria-selected='true'] {
+.road-stop:hover,
+.road-stop[aria-selected='true'] {
   color: var(--color-ink);
 }
 
-/* Узел — колечко, как в кнопке. Выбранный курс заполнен: выбор виден не только по цвету */
-.roadmap-node {
+.road-node {
   position: absolute;
   top: 0;
   left: 0;
   width: var(--node);
   height: var(--node);
-  border: 1.5px solid var(--color-ultramarine);
+  border: 2px solid var(--color-ultramarine);
   border-radius: var(--radius-round);
   background: var(--color-parchment);
-  transition: background-color var(--duration) var(--ease);
+  transition:
+    background-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 
-.roadmap-tab[aria-selected='true'] .roadmap-node {
+.road-stop:hover .road-node {
+  box-shadow: 0 0 0 6px var(--color-parchment-deep);
+}
+
+/* Выбранный курс: узел закрашен и с кольцом — выбор виден не только по цвету.
+   Задержка — чтобы узел загорелся, когда до него дойдёт линия */
+.road-stop[aria-selected='true'] .road-node {
   background: var(--color-ultramarine);
+  box-shadow: 0 0 0 6px var(--color-parchment-deep);
+  transition-delay: 250ms;
 }
 
-.roadmap-label {
-  font-size: var(--text-s);
-}
-
-/* Номер курса — крупно антиквой. У Cormorant цифры по умолчанию «старинные»: 1 и 2 ниже строчных,
-   3 и 4 уходят под строку — в ряду они разной высоты. Ровные цифры, как в фактах на странице «О направлении» */
-.roadmap-number {
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
+.road-course {
+  font-size: clamp(26px, 4vw, 56px);
   font-weight: var(--weight-display);
-  font-variant-numeric: lining-nums;
-  line-height: var(--leading-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
 }
 
-/* «Школьная программа» или «Семестры 1–2» — мелкой подписью под номером, как слово «Курс» над ним */
-.roadmap-caption {
+.road-note {
   font-size: var(--text-s);
+  line-height: 1.3;
 }
 
-/* ---------- Что изучают на выбранном курсе ---------- */
-.course-panel {
-  margin-top: var(--space-7);
-}
-
-/* Семестры курса друг под другом, у каждого свой заголовок */
-.semester + .semester {
-  margin-top: var(--space-7);
-}
-
-.semester-title {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-h3);
-}
-
-/* Каждый предмет — строка с линией сверху, как строка таблицы на чертеже.
-   С 768 px — две колонки, с 1024 px — три, точно под колонками курсов */
-.semester-subjects {
-  display: grid;
+/* Конец дороги. Это не кнопка, поэтому без кольца: закрашенная точка, подпись над ней */
+.road-finish {
+  position: absolute;
+  right: 0;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-bottom: var(--space-4);
+  transform: translateY(-100%);
+  color: var(--color-ultramarine);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
 }
 
-.semester-subjects li,
-.semester-pending,
-.course-school {
-  padding-block: var(--space-4);
-  border-top: var(--line) var(--color-ink);
-  font-size: var(--text-l);
-}
-
-.semester-subjects li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding-right: var(--space-3);
-}
-
-/* Квадратная точка 4 px — яркая клетка логотипа. Без translate она стояла бы на базовой линии */
-.semester-subjects li::before {
+.road-finish::before {
   content: '';
-  flex: none;
-  width: var(--space-1);
-  height: var(--space-1);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-round);
   background: var(--color-ultramarine);
-  transform: translateY(-0.35em);
-}
-
-.semester-pending,
-.course-school {
-  margin: 0;
-}
-
-/* «Уточняется» — второстепенным цветом; школьная программа — обычным, это ответ на вопрос про 1 курс */
-.semester-pending {
-  color: var(--color-muted-on-light);
+  transform: translate(50%, 50%);
 }
 
 @media (min-width: 768px) {
-  .semester-subjects {
-    grid-template-columns: repeat(2, 1fr);
+  .road {
+    height: 240px;
+    margin-bottom: 128px;
   }
 }
 
 @media (min-width: 1024px) {
-  .semester-subjects {
-    grid-template-columns: repeat(3, 1fr);
+  .road {
+    height: 270px;
+  }
+}
+
+/* ---------- Что изучают на выбранном курсе ---------- */
+.course {
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--color-parchment-deep);
+}
+
+.course-text {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--text-l);
+}
+
+.course-semesters {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.course-semesters:not(:empty) {
+  margin-top: var(--space-7);
+}
+
+.course-semester h2 {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-h3);
+}
+
+/* Предметы: темы разделены линиями, сами предметы — крупнее подписи темы */
+.course .subject-areas {
+  gap: 0;
+}
+
+.course .subject-area {
+  position: relative;
+  padding-block: var(--space-4);
+}
+
+/* Линия над темой прочерчивается слева направо, когда открывают курс */
+.course .subject-area::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-ink);
+  transform-origin: left;
+}
+
+.course .subject-area dt {
+  color: var(--color-muted-on-light);
+}
+
+.course .subject-area dd {
+  font-weight: var(--weight-bold);
+}
+
+.course .subject-area dd + dd {
+  margin-top: var(--space-1);
+}
+
+/* Общие предметы — тише: главное в учебном плане — предметы направления */
+.course .subject-area-general dd {
+  color: var(--color-muted-on-light);
+  font-weight: var(--weight-text);
+}
+
+.course .subjects-pending {
+  padding-top: var(--space-4);
+  border-top: var(--line) var(--color-ink);
+  color: var(--color-muted-on-light);
+}
+
+/* Открыли курс — панель появилась, и линии с предметами проявляются по очереди сверху вниз.
+   Анимация играет сама: скрытая через hidden панель каждый раз начинает её заново */
+@media (prefers-reduced-motion: no-preference) {
+  .course .subject-area {
+    animation: course-fade var(--duration) var(--ease) calc(var(--row) * 70ms) both;
+  }
+
+  .course .subject-area::before {
+    animation: course-line var(--duration-page) var(--ease) calc(var(--row) * 70ms) both;
+  }
+
+  .course .subject-area:nth-child(1) { --row: 1; }
+  .course .subject-area:nth-child(2) { --row: 2; }
+  .course .subject-area:nth-child(3) { --row: 3; }
+  .course .subject-area:nth-child(4) { --row: 4; }
+  .course .subject-area:nth-child(5) { --row: 5; }
+}
+
+@keyframes course-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes course-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .course {
+    padding: var(--space-7);
+  }
+
+  .course .subject-area {
+    grid-template-columns: 9em minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .course {
+    padding: var(--space-8);
+  }
+
+  .course-semesters {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-8);
   }
 }

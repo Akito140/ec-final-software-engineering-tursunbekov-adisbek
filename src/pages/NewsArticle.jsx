@@ -37,7 +37,7 @@ export default function NewsArticle() {
       {/* Фото 3:2 (docs/BRAND.md, раздел 6). Пока его нет — сетка точек, как в карточке.
           У ненастоящей новости на точках надпись: её читает и экранный чтец */}
       {item.image ? (
-        <img className="news-article-media news-article-photo" src={item.image} alt={item.imageAlt} />
+        <img className="news-article-media news-article-photo from-dots" src={item.image} alt={item.imageAlt} />
       ) : item.placeholder ? (
         <div className="news-article-media news-article-placeholder">
           <p className="news-article-label">{ui.news.placeholder}</p>

@@ -3,6 +3,78 @@
   padding-bottom: var(--space-10);
 }
 
+/* Главная новость. Телефон: обычная карточка. С 768 px — фото слева, текст справа, заголовок крупнее.
+   Линию сверху убираем: блок и так выделен размером */
+.news-lead {
+  margin-bottom: var(--space-9);
+}
+
+.news-lead .card {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.news-lead .card-media {
+  border-radius: var(--radius);
+}
+
+.news-lead .card-title {
+  font-size: clamp(30px, 3.6vw, 52px);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .news-lead .card {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto 1fr; /* пустые ряды сверху и снизу ставят текст по середине фото */
+    column-gap: var(--space-7);
+  }
+
+  .news-lead .card-media {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .news-lead .card-caption {
+    grid-row: 2;
+  }
+
+  .news-lead .card-title {
+    grid-row: 3;
+    margin-bottom: var(--space-4);
+  }
+
+  .news-lead .card-text {
+    grid-row: 4;
+  }
+
+  .news-lead .card-link {
+    grid-row: 5;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .news-lead .card-caption,
+  .news-lead .card-title,
+  .news-lead .card-text,
+  .news-lead .card-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+.news-list {
+  animation: news-appear var(--duration) var(--ease);
+}
+
+@keyframes news-appear {
+  from {
+    opacity: 0;
+  }
+}
+
 /* На телефоне кнопки переносятся на новую строку, а не уходят за край */
 .news-filter {
   display: flex;
