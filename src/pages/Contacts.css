@@ -125,9 +125,24 @@
   }
 }
 
-/* ---------- Частые вопросы ---------- */
+/* ---------- Частые вопросы ----------
+   С 1024 px заголовок слева и стоит на месте, пока листают вопросы справа */
 .faq {
-  margin-top: var(--space-9);
+  margin-top: var(--space-section);
+}
+
+@media (min-width: 1024px) {
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .faq h2 {
+    position: sticky;
+    top: var(--space-6);
+  }
 }
 
 .faq h2 {
@@ -163,7 +178,8 @@
   display: none;
 }
 
-.faq-question:hover {
+.faq-question:hover,
+.faq-item[open] .faq-question {
   color: var(--color-ultramarine);
 }
 

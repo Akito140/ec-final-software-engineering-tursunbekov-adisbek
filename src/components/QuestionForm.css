@@ -1,11 +1,15 @@
 /* Форма вопроса под частыми вопросами на «Контактах».
    Телефон: заголовок, под ним поля друг под другом. С 768 px телефон и email — в одну строку.
-   С 1024 px заголовок колонкой слева, форма справа — как адрес и карта в начале страницы. */
+   С 1024 px заголовок колонкой слева, форма справа — как адрес и карта в начале страницы.
+   Форма стоит на голубой панели: это главное действие страницы. */
 
 .question {
   display: grid;
   gap: var(--space-7);
-  margin-top: var(--space-9);
+  margin-top: var(--space-section);
+  padding: var(--space-7) var(--page-padding);
+  border-radius: var(--radius);
+  background: var(--color-parchment-deep);
 }
 
 .question h2 {
@@ -68,6 +72,7 @@ textarea.question-input {
 }
 
 .question-error {
+  animation: question-message var(--duration) var(--ease);
   margin: 0;
   font-size: var(--text-s);
   font-weight: var(--weight-bold);
@@ -111,7 +116,44 @@ textarea.question-input {
 }
 
 .question-status-success {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  animation: question-message var(--duration) var(--ease);
   color: var(--color-verdigris);
+}
+
+/* Галочка из двух сторон квадрата: прочерчивается, когда вопрос сохранён */
+.question-status-success::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 18px;
+  margin-left: var(--space-1); /* повёрнутая галочка шире своей коробки */
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+  animation: question-check var(--duration-page) var(--ease) var(--duration-fast) backwards;
+}
+
+/* Сообщение появляется сверху вниз — из-под поля или кнопки, к которым относится */
+@keyframes question-message {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-2)));
+  }
+}
+
+@keyframes question-check {
+  from {
+    clip-path: inset(100% 100% 0 0);
+  }
+  50% {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
 }
 
 .question-status-saveError {
@@ -137,5 +179,6 @@ textarea.question-input {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: start;
     column-gap: var(--space-7);
+    padding: var(--space-8);
   }
 }
