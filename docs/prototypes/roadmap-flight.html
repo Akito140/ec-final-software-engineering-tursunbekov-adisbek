@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип: дорожная карта «полёт между колоннами»</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+<style>
+  /* Прототип для предпросмотра, не часть сайта. Цвета — как в src/tokens.css */
+  :root { --lapis:#0a1747; --line:#22357f; --white:#fff; --muted:#a9c0ff; --quiet:#7f95de; --dots:#86a4ff; --blue:#2450f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Geologica",system-ui,sans-serif; font-weight:300; color:var(--white); background:#fff; }
+  .note { color:var(--lapis); padding:24px clamp(32px,4vw,56px); font-size:16px; }
+  .road { position:relative; height:max(600px, 88vh); background:var(--lapis); overflow:hidden; outline:none; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:default; }
+  .info { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(44%, 540px); transition:opacity .35s, transform .35s; }
+  .info.hide { opacity:0; transform:translate(-50%,-46%); }
+  .kicker { color:var(--muted); font-size:16px; letter-spacing:.04em; }
+  .info h2 { font-size:clamp(34px,4.4vw,64px); font-weight:500; letter-spacing:-.03em; line-height:1.1; margin:8px 0 12px; }
+  .info p { font-size:18px; line-height:1.5; color:var(--muted); margin:0 0 20px; }
+  .sem { margin-top:16px; }
+  .sem h3 { font-size:16px; font-weight:500; margin:0 0 8px; color:var(--white); }
+  .sem ul { margin:0; padding:0; list-style:none; column-gap:24px; }
+  @media (min-width:1100px) { .sem ul { columns:2; } }
+  .info { max-height:calc(100% - 140px); overflow:auto; scrollbar-width:none; }
+  .sem li { font-size:16px; line-height:1.45; padding:2px 0 2px 14px; position:relative; break-inside:avoid; color:#dfe6ff; }
+  .sem li::before { content:""; position:absolute; left:0; top:.7em; width:4px; height:4px; border-radius:50%; background:var(--dots); }
+  .steps { position:absolute; left:50%; bottom:28px; transform:translateX(-50%); display:flex; gap:8px; }
+  .steps button { font:inherit; font-size:16px; color:var(--quiet); background:none; border:1px solid var(--line); border-radius:999px; padding:8px 16px; cursor:pointer; }
+  .steps button[aria-current="step"] { color:var(--white); border-color:var(--dots); }
+  .steps button:focus-visible { outline:2px solid var(--white); outline-offset:2px; }
+  .hint { position:absolute; right:clamp(32px,4vw,56px); bottom:34px; color:var(--quiet); font-size:16px; }
+  @media (max-width: 767px) {
+    .info { width:auto; left:32px; right:32px; top:auto; bottom:88px; transform:none; }
+    .info.hide { transform:translateY(8px); }
+    .sem ul { columns:1; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<p class="note">Прототип Турсунбекова для дорожной карты (не часть сайта, образец для переноса в /curriculum). Клик по дальней колонне, колесо мыши над блоком, стрелки ← → или кнопки курсов.</p>
+
+<section class="road" tabindex="0" aria-label="Дорожная карта обучения">
+  <canvas aria-hidden="true"></canvas>
+  <div class="info" aria-live="polite"></div>
+  <nav class="steps" aria-label="Курсы"></nav>
+  <span class="hint">Нажмите на дальнюю колонну →</span>
+</section>
+
+<p class="note">Ниже — остальная страница учебного плана.</p>
+<div style="height:60vh"></div>
+
+<script>
+// Данные — из src/data/curriculum.js (ветка Адисбека), без выдумок
+const courses = [
+  { id:1, sub:'Школьная программа', text:'Полная школьная программа, предметы направления начинаются на 2 курсе. После 11 класса этот год не нужен: вы поступаете сразу на 2 курс.', sems:[] },
+  { id:2, sub:'Семестры 1, 2', text:'Начинаются предметы направления: первый язык программирования, сайты, сети и базы данных.',
+    sems:[
+      { t:'Семестр 1', s:['Программирование на Java','Веб-программирование 1','Операционные системы и среды','Компьютерные сети','Профессиональная математика 1','Инструменты искусственного интеллекта'] },
+      { t:'Семестр 2', s:['Объектно-ориентированное программирование','Разработка программного обеспечения 1','Программное обеспечение компьютерных сетей','Базы данных','Дискретная математика'] },
+    ] },
+  { id:3, sub:'Семестры 3, 4', text:'Мобильные приложения, информационная безопасность и производственная практика. В конце года — диплом государственного образца.',
+    sems:[
+      { t:'Семестр 3', s:['Разработка программного обеспечения 2','Разработка мобильных приложений','Компьютерная графика и мультимедиа','Информационная безопасность','Технические средства информатизации','Структуры данных','Производственная практика'] },
+      { t:'Семестр 4', s:['Список предметов уточняется'] },
+    ] },
+]
+
+const road = document.querySelector('.road')
+const canvas = road.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const info = road.querySelector('.info')
+const steps = road.querySelector('.steps')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Мир: колонна курса k стоит в (k*GAP_X, 0, k*GAP_Z). Камера смотрит вдоль оси z
+const GAP_X = 22, GAP_Z = 18, NEAR = 7, SHIFT = 5.2   // SHIFT — колонна курса уезжает влево от центра
+const COL_R = 0.55, COL_H = 3.4, RINGS = 22, PER_RING = 16
+
+let W = 0, H = 0, F = 0, mobile = false
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  W = road.clientWidth; H = road.clientHeight
+  canvas.width = W * dpr; canvas.height = H * dpr
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  mobile = W < 768
+  F = mobile ? W * 0.9 : W * 0.5
+}
+addEventListener('resize', resize); resize()
+
+// Звёзды-точки вокруг всего пути
+const stars = Array.from({ length: 900 }, () => ({
+  x: -25 + Math.random() * (GAP_X * 3 + 50),
+  y: -14 + Math.random() * 28,
+  z: -12 + Math.random() * (GAP_Z * 3 + 40),
+  px: null, py: null,
+}))
+
+// Камера: позиция для курса i (дробное i — в пути между колоннами)
+const camFor = (i) => ({ x: i * GAP_X + SHIFT * (mobile ? 0.55 : 1), y: mobile ? 1.6 : 0, z: i * GAP_Z - NEAR })
+let current = 0, from = 0, to = 0, t0 = 0, DUR = reduce ? 1 : 1500
+let pos = 0 // дробный номер курса, где сейчас камера
+
+function project(x, y, z, cam) {
+  const dz = z - cam.z
+  if (dz < 0.3) return null
+  const s = F / dz
+  return { x: W / 2 + (x - cam.x) * s, y: H / 2 + (y - cam.y) * s, s, dz }
+}
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+let hitNext = null, hitPrev = null
+
+function frame(now) {
+  const k = Math.min((now - t0) / DUR, 1)
+  pos = from + (to - from) * ease(k)
+  const speed = Math.abs(to - from) * (k < 1 ? Math.sin(Math.PI * k) : 0) // 0..1, пик в середине полёта
+  const cam = camFor(pos)
+
+  ctx.fillStyle = '#0a1747'
+  ctx.fillRect(0, 0, W, H)
+
+  // Звёзды: в полёте тянутся в штрихи — ощущение скорости
+  for (const st of stars) {
+    const p = project(st.x, st.y, st.z, cam)
+    if (!p || p.x < -50 || p.x > W + 50 || p.y < -50 || p.y > H + 50) { st.px = null; continue }
+    const a = Math.min(1, 9 / p.dz) * 0.8
+    ctx.strokeStyle = ctx.fillStyle = `rgba(134,164,255,${a})`
+    const r = Math.max(0.6, Math.min(2.2, p.s * 0.035))
+    if (speed > 0.05 && st.px !== null) {
+      ctx.lineWidth = r; ctx.beginPath(); ctx.moveTo(st.px, st.py); ctx.lineTo(p.x, p.y); ctx.stroke()
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill()
+    }
+    st.px = p.x; st.py = p.y
+  }
+
+  // Колонны из точек: кольца, медленно вращаются
+  const spin = now / 4000
+  hitNext = hitPrev = null
+  for (let c = 0; c < courses.length; c++) {
+    const cx = c * GAP_X, cz = c * GAP_Z
+    const near = 1 - Math.min(1, Math.abs(c - pos)) // 1 — колонна выбранного курса
+    let box = null
+    for (let r = 0; r < RINGS; r++) {
+      const y = -COL_H / 2 + (r / (RINGS - 1)) * COL_H
+      for (let j = 0; j < PER_RING; j++) {
+        const ang = (j / PER_RING) * Math.PI * 2 + spin + r * 0.12
+        const x = cx + Math.cos(ang) * COL_R, z = cz + Math.sin(ang) * COL_R
+        const p = project(x, y, z, cam)
+        if (!p) continue
+        const front = (Math.sin(ang) * -1 + 1) / 2 // ближняя сторона ярче
+        const a = (0.25 + 0.75 * front) * (0.45 + 0.55 * near) * Math.min(1, 14 / p.dz)
+        ctx.fillStyle = near > 0.5 ? `rgba(255,255,255,${a})` : `rgba(134,164,255,${a})`
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.7, p.s * 0.045), 0, Math.PI * 2); ctx.fill()
+        box = box ? { x0: Math.min(box.x0, p.x), x1: Math.max(box.x1, p.x), y0: Math.min(box.y0, p.y), y1: Math.max(box.y1, p.y) }
+                  : { x0: p.x, x1: p.x, y0: p.y, y1: p.y }
+      }
+    }
+    // Подпись под колонной
+    const lp = project(cx, COL_H / 2 + 0.55, cz, cam)
+    if (lp && lp.x > -40 && lp.x < W + 40) {
+      ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * near})`
+      ctx.font = `500 ${Math.max(14, Math.min(22, lp.s * 0.3))}px Geologica, system-ui`
+      ctx.textAlign = 'center'
+      ctx.fillText(`${courses[c].id} курс`, lp.x, lp.y)
+    }
+    if (box && c === current + 1) hitNext = box
+    if (box && c === current - 1) hitPrev = box
+  }
+
+  requestAnimationFrame(frame)
+}
+
+function render() {
+  const c = courses[current]
+  info.innerHTML = `
+    <div class="kicker">${c.id} курс · ${c.sub}</div>
+    <h2>${c.id === 1 ? 'Школьная программа' : c.id === 2 ? 'Основа профессии' : 'Специализация и диплом'}</h2>
+    <p>${c.text}</p>
+    ${c.sems.map((s) => `<div class="sem"><h3>${s.t}</h3><ul>${s.s.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}`
+  steps.innerHTML = courses.map((x, i) =>
+    `<button type="button" data-i="${i}" ${i === current ? 'aria-current="step"' : ''}>${x.id} курс</button>`).join('')
+}
+
+function go(i) {
+  i = Math.max(0, Math.min(courses.length - 1, i))
+  if (i === to && performance.now() - t0 < DUR) return
+  if (i === current && pos === i) return
+  from = pos; to = i; t0 = performance.now()
+  DUR = reduce ? 1 : 900 + 600 * Math.abs(to - from)
+  info.classList.add('hide')
+  setTimeout(() => { current = i; render(); info.classList.remove('hide') }, reduce ? 0 : DUR * 0.6)
+}
+
+steps.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i) })
+const inside = (b, x, y) => b && x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 30
+canvas.addEventListener('click', (e) => {
+  const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
+  if (inside(hitNext, x, y)) go(current + 1)
+  else if (inside(hitPrev, x, y)) go(current - 1)
+})
+canvas.addEventListener('mousemove', (e) => {
+  const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
+  canvas.style.cursor = inside(hitNext, x, y) || inside(hitPrev, x, y) ? 'pointer' : 'default'
+})
+// Колесо листает курсы; на краях отпускает прокрутку страницы
+let wheelLock = 0
+road.addEventListener('wheel', (e) => {
+  const dir = Math.sign(e.deltaY)
+  const next = current + dir
+  if (next < 0 || next >= courses.length) return
+  e.preventDefault()
+  if (performance.now() < wheelLock) return
+  wheelLock = performance.now() + 1100
+  go(next)
+}, { passive: false })
+road.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') go(current + 1)
+  if (e.key === 'ArrowLeft') go(current - 1)
+})
+
+render()
+const hint = road.querySelector('.hint')
+setInterval(() => { hint.style.opacity = current < courses.length - 1 ? 1 : 0 }, 200)
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>
