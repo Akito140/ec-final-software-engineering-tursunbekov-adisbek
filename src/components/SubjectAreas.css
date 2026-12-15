@@ -1,0 +1,38 @@
+/* Предметы по темам. Телефон: тема над предметами — рядом длинные названия не помещаются.
+   С 768 px тема слева, её предметы столбиком справа: глаз идёт по одной линии.
+   Цвета берём у текста вокруг: блок стоит и на лазурите (главная), и на белом (учебный план). */
+
+.subject-areas {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.subject-area dt {
+  font-size: var(--text-s);
+  line-height: 1.6;
+}
+
+.subject-area dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .subject-area {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  .subject-area dt {
+    grid-row: 1 / span 9; /* подпись темы тянется вдоль всех своих предметов */
+  }
+
+  .subject-area dd {
+    grid-column: 2;
+  }
+}
+
+.subjects-pending {
+  margin: 0;
+}

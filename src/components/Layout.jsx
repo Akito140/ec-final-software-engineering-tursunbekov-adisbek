@@ -5,6 +5,7 @@ import { useUi } from '../hooks/useUi.js'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 import './Layout.css'
+import '../motion.css'
 
 export default function Layout() {
   const { pathname } = useLocation()

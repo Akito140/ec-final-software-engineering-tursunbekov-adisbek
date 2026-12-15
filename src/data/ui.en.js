@@ -23,6 +23,9 @@ export const en = {
   },
 
   about: {
+    directionTitle: 'What software engineering is',
+    factsTitle: 'How the studies work',
+    stepsTitle: 'How a program is made',
     skillsTitle: 'Graduate skills',
   },
 
@@ -44,6 +47,21 @@ export const en = {
     openProject: 'Open',
     allProjects: 'View all projects',
     applyTitle: 'Start with an application',
+    terminalTitle: 'Your first code in the very first semester',
+    terminalLead: 'The program starts straight away with Java and web programming. Choose a file and see what the code does.',
+  },
+
+  terminal: {
+    files: 'Code files',
+    run: 'Run again',
+  },
+
+  quiz: {
+    title: 'Is programming right for you?',
+    question: 'Question',
+    of: 'of',
+    back: 'Previous question',
+    again: 'Take it again',
   },
 
   logo: {
@@ -59,24 +77,41 @@ export const en = {
   },
 
   curriculum: {
-    lead: 'Studies take three years. Year 1 follows the school curriculum; years 2 and 3 cover the program subjects, two semesters a year. Choose a year to see what is studied in it.',
-    afterGrade11: 'After grade 11 you start straight in year 2.',
+    lead: 'Three years from the school curriculum to a diploma. Choose a year to see what you study in it.',
     tabsLabel: 'Years',
-    course: 'Year',
+    semester: 'Semester',
     school: 'School curriculum',
     semesters: 'Semesters',
-    schoolProgram: 'School curriculum: general education subjects.',
-    semester: 'Semester',
+    finish: 'Diploma',
     courses: {
+      1: 'Year 1',
       2: 'Year 2',
       3: 'Year 3',
     },
+    areas: {
+      dev: 'Development',
+      systems: 'Systems and networks',
+      data: 'Maths, data and AI',
+      practice: 'Practice',
+      general: 'General subjects',
+    },
     subjectsPending: 'The list of subjects is being confirmed',
+  },
+
+  technologies: {
+    lead: 'Nine languages and tools for building websites, apps and services. Press any of them to see what its code looks like.',
+    groups: {
+      web: 'The page in the browser',
+      server: 'Server and data',
+      team: 'Teamwork',
+    },
   },
 
   career: {
     lead: 'What you can work as after graduation, how the internship works and which companies the college partners with.',
     professionsTitle: 'Graduate professions',
+    professionsLead: 'Press a profession to find out what this specialist does.',
+    useful: 'Useful from the program',
     internshipTitle: 'Internship',
     semesters: 'Semesters',
     partnersTitle: 'Partner companies',
@@ -86,6 +121,8 @@ export const en = {
     lead: 'College students build apps, websites and bots and publish them on the Nerds platform. Open any project to learn more about it.',
     all: 'View all projects on Nerds',
     open: 'View project',
+    earned: 'earned by college students from their own projects',
+    earnedSource: 'According to the Nerds platform, as of',
     categories: {
       startup: 'Startup',
       outsource: 'Client project',
@@ -109,6 +146,15 @@ export const en = {
 
   teachers: {
     lead: 'Courses in the program are taught by college faculty and specialists from IT companies.',
+    subjects: 'Teaches',
+    also: 'Also teaches',
+    experience: 'Experience',
+    hint: 'Click a card to learn more about the person.',
+    previous: 'Previous teacher',
+    next: 'Next teacher',
+    pause: 'Stop the carousel',
+    play: 'Start the carousel',
+    close: 'Back to everyone',
   },
 
   footer: {

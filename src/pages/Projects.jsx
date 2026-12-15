@@ -1,11 +1,12 @@
 // Страница «Проекты студентов» (/projects): карточки из src/data/projects.js (FR-14).
 // Каждая ведёт на страницу проекта на площадке колледжа: там полное описание, демо и код.
-// Над карточками — избранные проекты из точек. Временно: их место на главной, вернутся туда позже.
+// Вверху — сколько студенты заработали на проектах. Над карточками — избранные проекты из точек. Временно: их место на главной, вернутся туда позже.
 import Card from '../components/Card.jsx'
+import DotNumber from '../components/DotNumber.jsx'
 import ProjectDots from '../components/ProjectDots.jsx'
 import { featuredProjects } from '../data/home.js'
-import { nerdsUrl, projects } from '../data/projects.js'
-import { useUi } from '../hooks/useUi.js'
+import { earnings, nerdsUrl, projects } from '../data/projects.js'
+import { useLanguage } from '../hooks/useUi.js'
 import './Projects.css'
 
 // Проекты от языка не зависят: собираем один раз при загрузке
@@ -15,7 +16,14 @@ const featured = featuredProjects.map((id) => {
 })
 
 export default function Projects() {
-  const ui = useUi()
+  const { id: language, ui } = useLanguage()
+  // Дата на языке сайта. Кыргызский знают не все браузеры — тогда по-русски (как в NewsMeta.jsx)
+  const earningsDate = new Intl.DateTimeFormat([language, 'ru'], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(earnings.date))
 
   return (
     <div className="container projects">
@@ -26,6 +34,16 @@ export default function Projects() {
           {ui.projects.all}
           <span className="visually-hidden"> ({ui.newTab})</span>
         </a>
+      </div>
+
+      <div className="projects-earned">
+        <DotNumber value={earnings.value} />
+        <div>
+          <p className="projects-earned-text">{ui.projects.earned}</p>
+          <p className="projects-earned-source">
+            {ui.projects.earnedSource} <time dateTime={earnings.date}>{earningsDate}</time>
+          </p>
+        </div>
       </div>
 
       <section className="projects-showcase" aria-labelledby="projects-showcase-title">

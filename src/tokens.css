@@ -26,6 +26,7 @@
   /* ---------- Шрифты ---------- */
   --font-display: "Geologica", system-ui, sans-serif; /* заголовки */
   --font-body: var(--font-display);                   /* текст, меню, кнопки — тот же шрифт, тоньше */
+  --font-code: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; /* только код: в нём буквы должны стоять ровно друг под другом */
 
   /* Шкала размеров. Меньше 16 px текста на сайте нет */
   --text-s: 16px;      /* подписи, выноски, меню */

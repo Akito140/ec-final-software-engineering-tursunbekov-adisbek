@@ -40,7 +40,7 @@ function setup(s, live) {
   const linkDrums = () => {
     const { svg, labels, paths, nodes } = live.current
     const area = svg?.getBoundingClientRect()
-    // Пустые элементы или нулевой размер — страница как раз уходит или ещё не показана
+    // До 768 px линий нет: колонна над списком. Пустые элементы — страница как раз уходит
     if (!area?.width || labels.some((label) => !label)) return
     const turnX = Math.round(stage.getBoundingClientRect().left - area.left) // первый излом — у левого края колонны
     labels.forEach((label, index) => {
@@ -82,7 +82,7 @@ function setup(s, live) {
     layout() {
       const { width, height } = stage.getBoundingClientRect()
       camera = stageCamera(s, stage, {
-        unit: Math.min(height / 9.6, width / 4.6), // по ширине — с запасом: капитель при повороте шире ствола
+        unit: Math.min(height / 9.6, width / 4.2),
         eyeY: 7.4,
         targetY: 3.6,
         fov: 0.55,
@@ -144,7 +144,8 @@ function setup(s, live) {
 // Семестр относительно выбранного: пройден, выбран или ещё впереди
 const stateOf = (index, active) => (index < active ? 'is-done' : index === active ? 'is-active' : undefined)
 
-// semesters: [{ id, title, text }] — ровно четыре, по числу барабанов
+// semesters: [{ id, title, note, content }] — ровно четыре, по числу барабанов.
+// note — мелкая подпись у названия (курс), content — готовая разметка с предметами
 export default function StudyColumn({ semesters }) {
   const [active, setActive] = useState(0)
   // Сколько барабанов снизу уже встало. Текст семестра виден, только когда его барабан на месте
@@ -201,10 +202,10 @@ export default function StudyColumn({ semesters }) {
                 aria-expanded={index === active && index < settled}
                 onClick={() => go(index)}
               >
-                {semester.title}
+                {semester.title} <span className="semester-note">{semester.note}</span>
               </button>
               <div className="semester-fold">
-                <p>{semester.text}</p>
+                <div className="semester-content">{semester.content}</div>
               </div>
             </li>
           ))}

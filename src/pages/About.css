@@ -1,13 +1,196 @@
-/* Страница «О направлении»: факты строками, как спецификация на чертеже, и сетка навыков.
+/* Страница «О направлении»: что это за профессия, шаги работы, факты о программе, тест.
    Узлы-кольца на линиях — те же, что у семестров на маршруте (docs/hero-prototype.html). */
 
 .about {
   padding-bottom: var(--space-10);
 }
 
+.about-section + .about-section {
+  margin-top: var(--space-section);
+}
+
+.about-section > h2,
+.about-process h2 {
+  font-size: var(--text-h2);
+  text-wrap: balance;
+}
+
+/* ---------- Что такое программная инженерия ----------
+   С 1024 px: заголовок слева, рядом крупно главная мысль, под ней пояснение в две колонки */
+.about-direction {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about-direction-lead {
+  margin: 0;
+  color: var(--color-ultramarine);
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: var(--weight-display);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.about-direction-text {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+}
+
+.about-direction-text p {
+  max-width: 34em;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .about-direction-text {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-direction {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-7) var(--space-8);
+  }
+
+  .about-direction h2 {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------- Как рождается программа ----------
+   Шаги стоят на одной линии. Впереди она из точек, пройденная часть — сплошная:
+   линия растёт вместе с прокруткой. Где браузер не умеет анимацию от прокрутки, линия сплошная сразу */
+.about-process {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.about-process-head p {
+  max-width: 26em;
+  margin: var(--space-5) 0 0;
+}
+
+.about-steps {
+  --node: 13px; /* диаметр узла */
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Отсчёт — от середины экрана: линия дошла ровно до того места, которое читают */
+  view-timeline: --steps block;
+  view-timeline-inset: 55% 45%;
+}
+
+.about-steps::before,
+.about-steps::after {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  bottom: 0;
+  left: calc(var(--node) / 2 - 1px);
+  z-index: -1;
+  width: 2px;
+}
+
+.about-steps::before {
+  background: repeating-linear-gradient(to bottom, var(--color-muted-on-light) 0 2px, transparent 2px var(--space-2));
+}
+
+.about-steps::after {
+  background: var(--color-ultramarine);
+  transform-origin: top;
+}
+
+.about-step {
+  position: relative;
+  padding-left: var(--space-7);
+  view-timeline: --step block;
+  view-timeline-inset: 55% 45%;
+}
+
+/* Узел шага: кольцо, после прохождения — закрашенное */
+.about-step::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: var(--node);
+  height: var(--node);
+  border: 1.5px solid var(--color-ultramarine);
+  border-radius: var(--radius-round);
+  background: var(--color-ultramarine);
+}
+
+.about-step h3 {
+  font-size: var(--text-h3);
+}
+
+.about-step p {
+  max-width: 32em;
+  margin: var(--space-3) 0 0;
+}
+
+/* Пример про столовую — на голубой плашке: его можно читать отдельно, сверху вниз, как историю */
+.about-step .about-step-example {
+  width: fit-content;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-parchment-deep);
+  color: var(--color-muted-on-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about-steps::after {
+      animation: steps-line linear both;
+      animation-timeline: --steps;
+      animation-range: cover;
+    }
+
+    .about-step::before {
+      animation: steps-node linear both;
+      animation-timeline: --step;
+      animation-range: cover 0% cover 8%;
+    }
+  }
+}
+
+@keyframes steps-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes steps-node {
+  from {
+    background: var(--color-parchment);
+  }
+}
+
+/* Заголовок стоит на месте, пока мимо идут шаги */
+@media (min-width: 1024px) {
+  .about-process {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-8);
+  }
+
+  .about-process-head {
+    position: sticky;
+    top: var(--space-8);
+    align-self: start;
+  }
+}
+
 /* ---------- Факты ---------- */
 .about-facts {
-  margin: 0;
+  margin: var(--space-7) 0 0;
   border-bottom: var(--line) var(--color-ink);
 }
 
@@ -23,7 +206,7 @@
 
 /* Узел на линии: кольцо ультрамарином, центр — на самой линии */
 .about-fact::before {
-  content: "";
+  content: '';
   position: absolute;
   top: calc(-1 * var(--node-size) / 2);
   left: 0;
@@ -44,21 +227,20 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-display);
-  font-size: var(--text-h2);
+  font-size: clamp(28px, 3.4vw, 48px);
   line-height: var(--leading-display);
-  /* У Cormorant цифры по умолчанию «старинные»: 7 уходит под строку. В фактах нужны ровные, как у прописных */
-  font-variant-numeric: lining-nums;
+  letter-spacing: var(--tracking-display);
 }
 
-/* Пояснение под значением — обычным текстом, как подпись, а не антиквой */
+/* Пояснение под значением — обычным текстом, как подпись */
 .about-fact-note {
   display: block;
   max-width: var(--text-width);
   margin-top: var(--space-3);
-  font-family: var(--font-body);
   font-weight: var(--weight-text);
   font-size: var(--text-m);
   line-height: var(--leading-text);
+  letter-spacing: 0;
   color: var(--color-muted-on-light);
 }
 
@@ -70,22 +252,39 @@
   }
 }
 
+/* Доля практики точками. Закрашенные загораются по одной */
+.share-dots {
+  display: inline-flex;
+  gap: 0.22em;
+  margin-left: 0.5em;
+  vertical-align: 0.06em;
+}
+
+.share-dots > span {
+  width: 0.42em;
+  height: 0.42em;
+  border: 1.5px solid var(--color-ultramarine);
+  border-radius: var(--radius-round);
+}
+
+.share-dots.is-shown > .is-filled {
+  background: var(--color-ultramarine);
+  transition: background-color var(--duration) var(--ease) calc(var(--index) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-dots.is-shown > .is-filled {
+    transition: none;
+  }
+}
+
 /* ---------- Навыки выпускника ---------- */
-.about-skills {
-  margin-top: var(--space-9);
-}
-
-.about-skills h2 {
-  margin-bottom: var(--space-7);
-  font-size: var(--text-h2);
-}
-
 /* Колонок столько, сколько влезает по 260 px: одна на телефоне, две на планшете, три на компьютере */
 .about-skills-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space-7) var(--space-6);
-  margin: 0;
+  margin: var(--space-7) 0 0;
   padding: 0;
   list-style: none;
   counter-reset: skill;

@@ -1,12 +1,14 @@
-// Главная (/): первый экран с колоннами, четыре семестра, три преимущества и призыв подать заявку (FR-05, FR-07).
+// Главная (/): первый экран с колоннами, четыре семестра, мини-терминал, три преимущества и призыв подать заявку (FR-05, FR-07, FR-28).
 import { Link } from 'react-router-dom'
 import ApplyLink from '../components/ApplyLink.jsx'
 import Colonnade from '../components/Colonnade.jsx'
 import HeroColumns from '../components/HeroColumns.jsx'
 import Pillars from '../components/Pillars.jsx'
 import StudyColumn from '../components/StudyColumn.jsx'
-import { curriculum } from '../data/curriculum.js'
-import { advantages, hero } from '../data/home.js'
+import SubjectAreas from '../components/SubjectAreas.jsx'
+import Terminal from '../components/Terminal.jsx'
+import { curriculum, programAreas } from '../data/curriculum.js'
+import { advantages, hero, terminalFiles } from '../data/home.js'
 import { technologies } from '../data/technologies.js'
 import { useUi } from '../hooks/useUi.js'
 import './Home.css'
@@ -18,17 +20,18 @@ export default function Home() {
   const names = technologies.map((item) => item.title)
   const technologyList = `${names.slice(0, -1).join(', ')} ${ui.home.and} ${names.at(-1)}`
 
-  // Текст семестра начинается с курса: семестры 1–4 — это 2 и 3 курс, а не первые два года
+  // Рядом с семестром — курс: семестры 1–4 — это 2 и 3 курс, а не первые два года. Под ним — предметы по темам:
+  // здесь только предметы направления, общие — в учебном плане
   const semesters = curriculum.map(({ id, course, subjects }) => ({
     id,
     title: `${ui.curriculum.semester} ${id}`,
-    text: [
-      `${ui.curriculum.courses[course]}.`,
-      subjects.length ? `${subjects.join(', ')}.` : `${ui.curriculum.subjectsPending}.`,
-      id === curriculum.length && ui.home.diploma,
-    ]
-      .filter(Boolean)
-      .join(' '),
+    note: ui.curriculum.courses[course],
+    content: (
+      <>
+        <SubjectAreas subjects={subjects} areas={programAreas} />
+        {id === curriculum.length && <p className="semester-diploma">{ui.home.diploma}</p>}
+      </>
+    ),
   }))
 
   return (
@@ -62,6 +65,14 @@ export default function Home() {
           </p>
         </div>
         <StudyColumn semesters={semesters} />
+      </section>
+
+      <section className="first-code" aria-labelledby="first-code-title">
+        <div>
+          <h2 id="first-code-title">{ui.home.terminalTitle}</h2>
+          <p className="home-lead">{ui.home.terminalLead}</p>
+        </div>
+        <Terminal files={terminalFiles} />
       </section>
 
       <section className="advantages" aria-labelledby="advantages-title">

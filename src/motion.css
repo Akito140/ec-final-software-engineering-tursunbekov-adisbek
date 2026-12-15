@@ -1,0 +1,49 @@
+/* Общее движение сайта: всё собирается из точек (docs/BRAND.md, метафора «точка — единица кода»).
+   Здесь только то, что повторяется на нескольких страницах. «Уменьшить движение» — анимаций нет вовсе. */
+
+/* Радиус точки в маске фото. Обычную переменную браузер плавно менять не умеет,
+   а зарегистрированную как длину — умеет */
+@property --dot-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 9px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Поле точек в полосе под шапкой: при открытии страницы точки съезжаются на свои места */
+  .page-intro::after {
+    animation: dots-gather 1.8s var(--ease);
+  }
+
+  /* Фото проявляется из точек, пока въезжает на экран: точки растут и смыкаются в снимок.
+     Ход анимации привязан к прокрутке (view()), поэтому JavaScript не нужен.
+     Где браузер этого не умеет, фото просто стоит на месте */
+  @supports (animation-timeline: view()) {
+    .from-dots,
+    .card-photo {
+      --cell: 12px; /* шаг сетки — как у точек в полосе */
+      mask-image: radial-gradient(circle, var(--color-lapis) var(--dot-radius), transparent calc(var(--dot-radius) + 0.5px));
+      mask-size: var(--cell) var(--cell);
+      animation: photo-from-dots linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 95%;
+    }
+  }
+}
+
+@keyframes dots-gather {
+  from {
+    opacity: 0;
+    background-position: 60px -44px;
+  }
+}
+
+/* 9px больше половины диагонали клетки (8.5px): соседние точки перекрываются, и маска закрашена целиком */
+@keyframes photo-from-dots {
+  from {
+    --dot-radius: 1.5px;
+  }
+  to {
+    --dot-radius: 9px;
+  }
+}

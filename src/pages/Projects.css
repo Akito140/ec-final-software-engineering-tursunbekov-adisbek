@@ -25,6 +25,41 @@
   text-decoration-thickness: 2px;
 }
 
+/* Заработок студентов: сумма на табло из точек — самое крупное на странице.
+   Телефон: подпись под суммой. С 768 px — справа, по нижнему краю табло */
+.projects-earned {
+  display: grid;
+  gap: var(--space-5) var(--space-8);
+  align-items: end;
+  margin-block: var(--space-8) var(--space-9);
+}
+
+.projects-earned .dot-number {
+  color: var(--color-ultramarine);
+}
+
+.projects-earned-text {
+  max-width: 15em;
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.projects-earned-source {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-s);
+  color: var(--color-muted-on-light);
+}
+
+@media (min-width: 768px) {
+  .projects-earned {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
 /* Избранные проекты из точек — голубая панель над карточками, как раздел на главной.
    С 1024 px слева заголовок и названия, справа обложка во всю высоту панели */
 .projects-showcase {
