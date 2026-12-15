@@ -1,4 +1,4 @@
-// Футер сайта: логотип, адрес, телефон, соцсети колледжа и авторы сайта (FR-06).
+// Футер сайта: логотип, адрес, номер WhatsApp, соцсети колледжа и авторы сайта (FR-06).
 import { contacts } from '../data/contacts.js'
 import { useUi } from '../hooks/useUi.js'
 import Logo from './Logo.jsx'
@@ -21,10 +21,12 @@ export default function Footer() {
               </div>
 
               <div>
-                <dt>{ui.footer.phone}</dt>
+                {/* Номер только для WhatsApp — ссылка открывает чат, а не звонок */}
+                <dt>{ui.footer.whatsapp}</dt>
                 <dd>
-                  <a className="footer-link" href={contacts.phoneHref}>
+                  <a className="footer-link" href={contacts.whatsappHref} target="_blank" rel="noreferrer">
                     {contacts.phone}
+                    <span className="visually-hidden"> ({ui.newTab})</span>
                   </a>
                 </dd>
               </div>

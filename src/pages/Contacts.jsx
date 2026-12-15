@@ -23,10 +23,12 @@ export default function Contacts() {
               <dd>{contacts.address}</dd>
             </div>
             <div>
-              <dt>{ui.contacts.phone}</dt>
+              {/* Номер только для WhatsApp — ссылка открывает чат, а не звонок */}
+              <dt>{ui.contacts.whatsapp}</dt>
               <dd>
-                <a className="contacts-phone" href={contacts.phoneHref}>
+                <a className="contacts-phone" href={contacts.whatsappHref} target="_blank" rel="noreferrer">
                   {contacts.phone}
+                  <span className="visually-hidden"> ({ui.newTab})</span>
                 </a>
               </dd>
             </div>
