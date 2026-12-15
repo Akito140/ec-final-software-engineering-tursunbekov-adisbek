@@ -59,9 +59,13 @@ export const en = {
   },
 
   curriculum: {
-    lead: 'Two years of study, four semesters. Choose a semester to see its subjects.',
+    lead: 'The program covers years 2 and 3, four semesters. Year 1 follows the school curriculum; after grade 11 you start straight in year 2. Choose a semester to see its subjects.',
     tabsLabel: 'Semesters',
     semester: 'Semester',
+    courses: {
+      2: 'Year 2',
+      3: 'Year 3',
+    },
     subjectsPending: 'The list of subjects is being confirmed',
   },
 

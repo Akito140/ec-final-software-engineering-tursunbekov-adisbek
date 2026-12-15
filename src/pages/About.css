@@ -50,6 +50,18 @@
   font-variant-numeric: lining-nums;
 }
 
+/* Пояснение под значением — обычным текстом, как подпись, а не антиквой */
+.about-fact-note {
+  display: block;
+  max-width: var(--text-width);
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-weight: var(--weight-text);
+  font-size: var(--text-m);
+  line-height: var(--leading-text);
+  color: var(--color-muted-on-light);
+}
+
 @media (min-width: 768px) {
   .about-fact {
     grid-template-columns: minmax(180px, 1fr) 3fr;

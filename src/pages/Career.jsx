@@ -1,4 +1,4 @@
-// Страница «Карьера» (/career): профессии выпускника, стажировка в 4 семестре и компании-партнёры (FR-13).
+// Страница «Карьера» (/career): профессии выпускника, производственная практика в 3 семестре и компании-партнёры (FR-13).
 import { Link } from 'react-router-dom'
 import { internship, partners, professions } from '../data/career.js'
 import { curriculum } from '../data/curriculum.js'
@@ -53,7 +53,13 @@ export default function Career() {
                 {/* Есть файл логотипа — показываем его, нет — заглушку той же ячейки.
                     У заглушки роль картинки и то же название, что было бы в alt */}
                 {partner.logo ? (
-                  <img className="partner-logo" src={partner.logo} alt={partner.name} loading="lazy" decoding="async" />
+                  <img
+                    className={partner.invert ? 'partner-logo is-inverted' : 'partner-logo'}
+                    src={partner.logo}
+                    alt={partner.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ) : (
                   <div className="partner-logo partner-placeholder" role="img" aria-label={partner.name} />
                 )}

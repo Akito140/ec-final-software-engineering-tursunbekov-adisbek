@@ -1,4 +1,5 @@
-// Страница «Учебный план» (/curriculum): дорожная карта из 4 семестров, выбранный семестр показывает свои предметы (FR-10).
+// Страница «Учебный план» (/curriculum): дорожная карта из 4 семестров направления (2 и 3 курс),
+// выбранный семестр показывает свои предметы (FR-10).
 import { useId, useRef, useState } from 'react'
 import { curriculum } from '../data/curriculum.js'
 import { useUi } from '../hooks/useUi.js'
@@ -74,6 +75,11 @@ export default function Curriculum() {
                 {/* Пробел между словом и цифрой — чтобы экранный чтец прочитал «Семестр 3», а не «Семестр3» */}
                 <span className="roadmap-label">{ui.curriculum.semester}</span>{' '}
                 <span className="roadmap-number">{semester.id}</span>
+                {/* Курс под номером. Запятая только для экранного чтеца: «Семестр 1, 2 курс», а не «Семестр 1 2 курс» */}
+                <span className="roadmap-course">
+                  <span className="visually-hidden">, </span>
+                  {ui.curriculum.courses[semester.course]}
+                </span>
               </button>
             )
           })}

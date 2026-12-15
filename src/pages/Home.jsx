@@ -26,10 +26,12 @@ export default function Home() {
   const names = technologies.map((item) => item.title)
   const technologyList = `${names.slice(0, -1).join(', ')} ${ui.home.and} ${names.at(-1)}`
 
-  const semesters = curriculum.map(({ id, subjects }) => ({
+  // Текст семестра начинается с курса: семестры 1–4 — это 2 и 3 курс, а не первые два года
+  const semesters = curriculum.map(({ id, course, subjects }) => ({
     id,
     title: `${ui.curriculum.semester} ${id}`,
     text: [
+      `${ui.curriculum.courses[course]}.`,
       subjects.length ? `${subjects.join(', ')}.` : `${ui.curriculum.subjectsPending}.`,
       id === curriculum.length && ui.home.diploma,
     ]

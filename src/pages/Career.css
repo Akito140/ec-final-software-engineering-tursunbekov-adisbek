@@ -232,6 +232,11 @@ img.partner-logo {
   mix-blend-mode: multiply;
 }
 
+/* Белый логотип на прозрачном фоне при multiply исчез бы: переворачиваем яркость, белое становится тёмным */
+img.partner-logo.is-inverted {
+  filter: grayscale(1) invert(1);
+}
+
 /* Пока логотипа нет — поле точек, как у карточки без фото (Card.css) */
 .partner-placeholder {
   background-image: radial-gradient(var(--color-muted-on-light) 1px, transparent 1.5px);

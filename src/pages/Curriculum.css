@@ -110,6 +110,11 @@
   line-height: var(--leading-display);
 }
 
+/* Курс — мелкой подписью под номером, как слово «Семестр» над ним */
+.roadmap-course {
+  font-size: var(--text-s);
+}
+
 /* ---------- Предметы выбранного семестра ---------- */
 .semester-panel {
   margin-top: var(--space-7);

@@ -13,12 +13,16 @@ export default function About() {
       </div>
 
       {/* Факты — пары «подпись: значение», поэтому список определений <dl>:
-          экранный чтец так и прочитает «Срок обучения — 2 года» */}
+          экранный чтец так и прочитает «Формат — очно, в Бишкеке» */}
       <dl className="about-facts">
         {facts.map((fact) => (
           <div className="about-fact" key={fact.id}>
             <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
+            <dd>
+              {fact.value}
+              {/* Пояснение — часть того же значения, поэтому внутри <dd> */}
+              {fact.note && <span className="about-fact-note">{fact.note}</span>}
+            </dd>
           </div>
         ))}
       </dl>
