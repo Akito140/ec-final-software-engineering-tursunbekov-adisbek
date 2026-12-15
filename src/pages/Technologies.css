@@ -1,4 +1,175 @@
-/* Страница «Технологии»: сетка и карточки — в components/Card.css, здесь только отступ до футера. */
+/* Страница «Технологии»: три группы, в каждой — строки, которые раскрываются в пример кода.
+   Телефон: название группы над списком. С 1024 px — слева, и оно стоит на месте, пока листают группу. */
+
 .technologies {
   padding-bottom: var(--space-10);
+}
+
+.technologies-lead {
+  max-width: var(--text-width);
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-l);
+  color: var(--color-muted-on-light);
+}
+
+.tech-group {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tech-group + .tech-group {
+  margin-top: var(--space-9);
+}
+
+.tech-group h2 {
+  font-size: clamp(30px, 3.2vw, 46px);
+  text-wrap: balance;
+}
+
+.tech-list {
+  border-bottom: var(--line) var(--color-ink);
+}
+
+.tech {
+  border-top: var(--line) var(--color-ink);
+}
+
+/* Телефон: иконка и название в строке, под ними — для чего технология. С 768 px всё в одну строку */
+.tech-summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.tech-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-summary h3 {
+  font-size: var(--text-h3);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.tech-text {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  max-width: 34em;
+  color: var(--color-muted-on-light);
+}
+
+/* Иконка на плашке. Открыта технология — плашка закрашена */
+.tech-icon {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border-radius: var(--radius);
+  background: var(--color-parchment-deep);
+  color: var(--color-ultramarine);
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.tech[open] .tech-icon {
+  background: var(--color-ultramarine);
+  color: var(--color-parchment);
+}
+
+.tech-summary:hover h3,
+.tech[open] h3 {
+  color: var(--color-ultramarine);
+}
+
+/* Плюс из двух линий. Открыли — вертикальная линия ложится, остаётся минус */
+.tech-toggle {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: var(--color-ultramarine);
+}
+
+.tech-toggle::before,
+.tech-toggle::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.75px);
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--duration) var(--ease);
+}
+
+.tech-toggle::after {
+  transform: rotate(90deg);
+}
+
+.tech[open] .tech-toggle::after {
+  transform: none;
+}
+
+/* Высота — под самый длинный пример (8 строк): строки ниже не прыгают, пока печатается код */
+.tech-code {
+  min-height: 8em;
+  margin-bottom: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius);
+}
+
+/* Плавное открытие — тот же приём, что у частых вопросов (Contacts.css) */
+.tech {
+  interpolate-size: allow-keywords;
+}
+
+.tech::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration) var(--ease),
+    content-visibility var(--duration) allow-discrete;
+}
+
+.tech[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech::details-content {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .tech-summary {
+    grid-template-columns: auto minmax(0, 4fr) minmax(0, 9fr) auto;
+    column-gap: var(--space-5);
+  }
+
+  .tech-text {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .tech-code {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--space-8);
+  }
+
+  .tech-group h2 {
+    position: sticky;
+    top: var(--space-6);
+    align-self: start;
+    padding-top: var(--space-5);
+  }
 }
