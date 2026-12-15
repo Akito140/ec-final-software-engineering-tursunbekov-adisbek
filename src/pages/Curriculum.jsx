@@ -1,12 +1,12 @@
-// Страница «Учебный план» (/curriculum): дорожная карта из 4 семестров направления (2 и 3 курс),
-// выбранный семестр показывает свои предметы (FR-10).
+// Страница «Учебный план» (/curriculum): дорожная карта из трёх курсов. Выбранный курс показывает,
+// что изучают в этом году: на 1 курсе — школьную программу, на 2 и 3 — предметы по семестрам (FR-10).
 import { useId, useRef, useState } from 'react'
-import { curriculum } from '../data/curriculum.js'
+import { courses, curriculum } from '../data/curriculum.js'
 import { useUi } from '../hooks/useUi.js'
 import './Curriculum.css'
 
-// Управление с клавиатуры по шаблону «Вкладки» из WAI-ARIA APG: клавиша → номер следующего семестра.
-// Ряд семестров горизонтальный на любой ширине, поэтому стрелки влево и вправо; с краю — по кругу
+// Управление с клавиатуры по шаблону «Вкладки» из WAI-ARIA APG: клавиша → номер следующего курса.
+// Ряд курсов горизонтальный на любой ширине, поэтому стрелки влево и вправо; с краю — по кругу
 const keySteps = {
   ArrowLeft: (index, count) => (index - 1 + count) % count,
   ArrowRight: (index, count) => (index + 1) % count,
@@ -14,25 +14,35 @@ const keySteps = {
   End: (index, count) => count - 1,
 }
 
+// Семестры курса со своими предметами: курс хранит только их id
+const semestersOf = (course) => course.semesterIds.map((id) => curriculum.find((semester) => semester.id === id))
+
 export default function Curriculum() {
-  // При открытии страницы выбран семестр 1 (FR-10)
+  // При открытии страницы выбран 1 курс (FR-10)
   const [selectedIndex, setSelectedIndex] = useState(0)
-  // Кнопки семестров: стрелкой переводим фокус на соседнюю
+  // Кнопки курсов: стрелкой переводим фокус на соседнюю
   const tabRefs = useRef([])
-  // Уникальная приставка для id: связывает кнопку семестра с его списком предметов
+  // Уникальная приставка для id: связывает кнопку курса с его панелью
   const baseId = useId()
   const ui = useUi()
-  const tabId = (semester) => `${baseId}-tab-${semester.id}`
-  const panelId = (semester) => `${baseId}-panel-${semester.id}`
+  const tabId = (course) => `${baseId}-tab-${course.id}`
+  const panelId = (course) => `${baseId}-panel-${course.id}`
 
-  // Выбор и фокус переходят вместе: в ряду в Tab попадает только выбранный семестр
-  // (roving tabindex), поэтому один Tab с семестров ведёт сразу к предметам, а не через 4 кнопки
+  // Подпись под номером курса: «Школьная программа» или «Семестры 1–2».
+  // ⁠ — «склейка» после тире: на узкой колонке «1–2» не разорвётся на «1–» и «2»
+  function courseCaption(course) {
+    if (course.semesterIds.length === 0) return ui.curriculum.school
+    return `${ui.curriculum.semesters} ${course.semesterIds[0]}–⁠${course.semesterIds.at(-1)}`
+  }
+
+  // Выбор и фокус переходят вместе: в ряду в Tab попадает только выбранный курс
+  // (roving tabindex), поэтому один Tab с курсов ведёт сразу к панели, а не через 3 кнопки
   function handleKeyDown(event, index) {
     const step = keySteps[event.key]
     if (!step) return
 
     event.preventDefault() // Home и End не должны прокручивать страницу
-    const next = step(index, curriculum.length)
+    const next = step(index, courses.length)
     setSelectedIndex(next)
     tabRefs.current[next].focus()
   }
@@ -42,70 +52,82 @@ export default function Curriculum() {
       <section className="container page-intro">
         <h1>{ui.pages.curriculum}</h1>
         <p className="curriculum-lead">{ui.curriculum.lead}</p>
+        <p className="curriculum-note">{ui.curriculum.afterGrade11}</p>
       </section>
 
       <div className="container curriculum">
-        {/* --progress — доля ширины до выбранного семестра: по ней CSS рисует пройденную часть маршрута */}
+        {/* --progress — доля ширины до выбранного курса: по ней CSS рисует пройденную часть маршрута */}
         <div
           className="roadmap"
           role="tablist"
           aria-label={ui.curriculum.tabsLabel}
-          style={{ '--progress': selectedIndex / curriculum.length }}
+          style={{ '--progress': selectedIndex / courses.length }}
         >
-          {curriculum.map((semester, index) => {
+          {courses.map((course, index) => {
             const isSelected = index === selectedIndex
 
             return (
               <button
-                key={semester.id}
+                key={course.id}
                 ref={(element) => {
                   tabRefs.current[index] = element
                 }}
                 className="roadmap-tab"
-                id={tabId(semester)}
+                id={tabId(course)}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                aria-controls={panelId(semester)}
+                aria-controls={panelId(course)}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedIndex(index)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
               >
                 <span className="roadmap-node" aria-hidden="true" />
-                {/* Пробел между словом и цифрой — чтобы экранный чтец прочитал «Семестр 3», а не «Семестр3» */}
-                <span className="roadmap-label">{ui.curriculum.semester}</span>{' '}
-                <span className="roadmap-number">{semester.id}</span>
-                {/* Курс под номером. Запятая только для экранного чтеца: «Семестр 1, 2 курс», а не «Семестр 1 2 курс» */}
-                <span className="roadmap-course">
+                {/* Пробел между словом и цифрой — чтобы экранный чтец прочитал «Курс 2», а не «Курс2» */}
+                <span className="roadmap-label">{ui.curriculum.course}</span>{' '}
+                <span className="roadmap-number">{course.id}</span>
+                {/* Запятая только для экранного чтеца: «Курс 2, Семестры 1–2», а не «Курс 2 Семестры 1–2» */}
+                <span className="roadmap-caption">
                   <span className="visually-hidden">, </span>
-                  {ui.curriculum.courses[semester.course]}
+                  {courseCaption(course)}
                 </span>
               </button>
             )
           })}
         </div>
 
-        {/* Панель у каждого семестра своя, невыбранные спрятаны через hidden: так aria-controls
+        {/* Панель у каждого курса своя, невыбранные спрятаны через hidden: так aria-controls
             каждой кнопки указывает на существующий элемент. tabIndex 0 — в панели нет ссылок,
             и без него с клавиатуры до предметов не добраться */}
-        {curriculum.map((semester, index) => (
+        {courses.map((course, index) => (
           <div
-            key={semester.id}
-            className="semester-panel"
-            id={panelId(semester)}
+            key={course.id}
+            className="course-panel"
+            id={panelId(course)}
             role="tabpanel"
-            aria-labelledby={tabId(semester)}
+            aria-labelledby={tabId(course)}
             tabIndex={0}
             hidden={index !== selectedIndex}
           >
-            {semester.subjects.length > 0 ? (
-              <ul className="semester-subjects">
-                {semester.subjects.map((subject) => (
-                  <li key={subject}>{subject}</li>
-                ))}
-              </ul>
+            {course.semesterIds.length === 0 ? (
+              <p className="course-school">{ui.curriculum.schoolProgram}</p>
             ) : (
-              <p className="semester-pending">{ui.curriculum.subjectsPending}</p>
+              semestersOf(course).map((semester) => (
+                <section className="semester" key={semester.id} aria-labelledby={`${panelId(course)}-${semester.id}`}>
+                  <h2 className="semester-title" id={`${panelId(course)}-${semester.id}`}>
+                    {ui.curriculum.semester} {semester.id}
+                  </h2>
+                  {semester.subjects.length > 0 ? (
+                    <ul className="semester-subjects">
+                      {semester.subjects.map((subject) => (
+                        <li key={subject}>{subject}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="semester-pending">{ui.curriculum.subjectsPending}</p>
+                  )}
+                </section>
+              ))
             )}
           </div>
         ))}

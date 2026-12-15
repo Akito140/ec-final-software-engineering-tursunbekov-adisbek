@@ -55,3 +55,12 @@ export const curriculum = [
     subjects: [],
   },
 ]
+
+// Курсы для дорожной карты на /curriculum (FR-10): какие семестры идут в этом году.
+// Ссылаются на семестры по id, сами предметы — только в curriculum выше.
+// У 1 курса семестров направления нет: там школьная программа, её текст — в ui.js
+export const courses = [
+  { id: 1, semesterIds: [] },
+  { id: 2, semesterIds: [1, 2] },
+  { id: 3, semesterIds: [3, 4] },
+]
