@@ -97,6 +97,9 @@ export const en = {
       study: 'Studies',
     },
     placeholder: 'Placeholder: not a real news story',
+    back: 'Back to news',
+    notFound: 'Story not found',
+    allNews: 'View all news',
   },
 
   footer: {
