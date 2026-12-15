@@ -107,4 +107,28 @@ export const ky = {
     },
     faqTitle: 'Көп берилген суроолор',
   },
+
+  questionForm: {
+    title: 'Суроо берүү',
+    lead: 'Көп берилген суроолордон жооп таппадыңызбы? Өз сурооңузду жазыңыз.',
+    labels: {
+      name: 'Атыңыз',
+      phone: 'Телефон',
+      email: 'Email',
+      question: 'Суроо',
+    },
+    errors: {
+      nameEmpty: 'Атыңызды жазыңыз',
+      phoneEmpty: 'Телефонду көрсөтүңүз',
+      phoneFormat: 'Формат: +996 жана 9 сан',
+      emailEmpty: 'Email көрсөтүңүз',
+      emailFormat: 'Email туура эмес форматта',
+      questionEmpty: 'Сурооңузду жазыңыз',
+    },
+    submit: 'Жөнөтүү',
+    status: {
+      success: 'Рахмат! Сурооңуз сакталды',
+      saveError: 'Браузер суроону сактоого уруксат берген жок. Бизге WhatsApp аркылуу жазыңыз — номер беттин башында',
+    },
+  },
 }

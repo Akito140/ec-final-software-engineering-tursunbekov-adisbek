@@ -130,4 +130,31 @@ export const ui = {
     },
     faqTitle: 'Частые вопросы',
   },
+
+  // Форма вопроса на «Контактах» (FR-21–FR-23). Тексты ошибок — дословно из критериев приёмки SRS
+  questionForm: {
+    title: 'Задать вопрос',
+    lead: 'Не нашли ответа среди частых вопросов? Напишите свой.',
+    labels: {
+      name: 'Имя',
+      phone: 'Телефон',
+      email: 'Email',
+      question: 'Вопрос',
+    },
+    // Ключ — то, что вернула validate() в QuestionForm.jsx
+    errors: {
+      nameEmpty: 'Укажите имя',
+      phoneEmpty: 'Укажите телефон',
+      phoneFormat: 'Формат: +996 и 9 цифр',
+      emailEmpty: 'Укажите email',
+      emailFormat: 'Неверный формат email',
+      questionEmpty: 'Напишите вопрос',
+    },
+    submit: 'Отправить',
+    status: {
+      success: 'Спасибо! Ваш вопрос сохранён',
+      // Браузер запретил localStorage — повторная попытка не поможет, поэтому предлагаем написать в WhatsApp
+      saveError: 'Браузер не дал сохранить вопрос. Напишите нам в WhatsApp — номер в начале страницы',
+    },
+  },
 }

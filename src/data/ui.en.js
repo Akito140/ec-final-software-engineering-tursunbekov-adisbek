@@ -106,4 +106,28 @@ export const en = {
     },
     faqTitle: 'Frequently asked questions',
   },
+
+  questionForm: {
+    title: 'Ask a question',
+    lead: 'Didn’t find your answer among the frequently asked questions? Write your own.',
+    labels: {
+      name: 'Name',
+      phone: 'Phone',
+      email: 'Email',
+      question: 'Question',
+    },
+    errors: {
+      nameEmpty: 'Enter your name',
+      phoneEmpty: 'Enter your phone number',
+      phoneFormat: 'Format: +996 and 9 digits',
+      emailEmpty: 'Enter your email',
+      emailFormat: 'Invalid email format',
+      questionEmpty: 'Write your question',
+    },
+    submit: 'Send',
+    status: {
+      success: 'Thank you! Your question has been saved',
+      saveError: 'Your browser did not let us save the question. Please message us on WhatsApp — the number is at the top of the page',
+    },
+  },
 }

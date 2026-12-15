@@ -1,7 +1,8 @@
-// Страница «Контакты» (/contacts): адрес, телефон, карта и ссылки на сервисы карт (FR-19), частые вопросы (FR-20).
+// Страница «Контакты» (/contacts): адрес, телефон, карта и ссылки на сервисы карт (FR-19), частые вопросы (FR-20), форма вопроса (FR-21–FR-23).
 import { contacts } from '../data/contacts.js'
 import { faq } from '../data/faq.js'
 import { useUi } from '../hooks/useUi.js'
+import QuestionForm from '../components/QuestionForm.jsx'
 import './Contacts.css'
 
 export default function Contacts() {
@@ -74,7 +75,7 @@ export default function Contacts() {
         </div>
       </section>
 
-      {/* Здесь, под FAQ, будет форма вопроса (FR-21–FR-23) — задача 18 из docs/PLAN.md */}
+      <QuestionForm />
     </div>
   )
 }
