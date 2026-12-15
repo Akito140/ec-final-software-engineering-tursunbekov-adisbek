@@ -7,8 +7,11 @@
   min-height: 100dvh;
 }
 
+/* Полоса под шапкой выходит за контейнер на всю ширину окна. 100vw шире страницы на полосу прокрутки —
+   лишнее обрезаем. clip, а не hidden: прокрутки не появляется, и липкие блоки главной продолжают работать */
 .layout-main {
   flex: 1;
+  overflow-x: clip;
 }
 
 /* Фокус на <main> ставит только ссылка «Перейти к содержанию». Рамка вокруг всей страницы не нужна:
@@ -56,13 +59,48 @@
   padding-inline: var(--page-padding);
 }
 
-/* Верх внутренней страницы: заголовок страницы с отступом сверху */
+/* Верх внутренней страницы — лазурная полоса во всю ширину окна: продолжает шапку и первый экран главной.
+   Справа поле точек, к заголовку оно гаснет. Лёгкий CSS, без WebGL: колонны — только на главной */
 .page-intro {
-  padding-block: var(--space-9) var(--space-7);
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--space-7);
+  padding-block: var(--space-8) var(--space-7);
+  color: var(--color-parchment);
+  /* Страницы красят вводный текст и ссылки токенами для белого фона. На полосе подменяем их на светлые —
+     код страниц не меняется. Рамка фокуса берёт --color-ultramarine и тоже становится светлой */
+  --color-ink: var(--color-parchment);
+  --color-muted-on-light: var(--color-muted-on-dark);
+  --color-ultramarine: var(--color-parchment);
+}
+
+.page-intro::before,
+.page-intro::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+}
+
+.page-intro::before {
+  background: var(--color-lapis);
+}
+
+/* Точки — та же сетка, что у карточки без фото. В маске важна только непрозрачность цвета */
+.page-intro::after {
+  background: radial-gradient(var(--color-dots) 1px, transparent 1.5px) 0 0 / var(--space-3) var(--space-3);
+  opacity: 0.55;
+  mask-image: linear-gradient(100deg, transparent 30%, var(--color-lapis) 85%);
 }
 
 .page-intro h1 {
   font-size: var(--text-h2);
+}
+
+@media (min-width: 768px) {
+  .page-intro {
+    padding-block: var(--space-9) var(--space-8);
+  }
 }
 
 /* ---------- Переход между страницами: «погружение» за --duration-page ----------

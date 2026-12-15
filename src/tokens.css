@@ -2,39 +2,44 @@
    Правила и примеры — в docs/BRAND.md, витрина — docs/style-guide.html.
    В остальном CSS цвета и размеры берём только отсюда через var(--...). */
 
-/* Шрифты с кириллицей: антиква эпохи Возрождения для заголовков и технический гротеск для текста */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Geologica:wght@300..600&family=Jura:wght@400..700&display=swap");
+/* Тема «Колонны»: один шрифт с кириллицей — Geologica, переменная насыщенность */
+@import url("https://fonts.googleapis.com/css2?family=Geologica:wght@300..600&display=swap");
 
 :root {
   /* ---------- Цвета ---------- */
-  --color-lapis: #0d1847;          /* лазурит: тёмный фон первого экрана, меню, футера */
-  --color-lapis-line: #233271;     /* линии и разделители на лазурите (только декор) */
-  --color-parchment: #f1ede3;      /* пергамент: светлый фон страниц и текст на лазурите */
-  --color-parchment-deep: #e6e0d2; /* пергамент темнее: фон карточек и плашек */
-  --color-ink: #151a33;            /* чернила: основной текст на пергаменте */
-  --color-ultramarine: #2a3bc4;    /* ультрамарин: ссылки, линии, главная кнопка на светлом */
+  --color-lapis: #0a1747;          /* лазурит: тёмный фон первого экрана, полосы под шапкой, меню, футера */
+  --color-lapis-line: #22357f;     /* линии и разделители на лазурите (только декор) */
+  --color-parchment: #ffffff;      /* белый: фон страниц и текст на лазурите */
+  --color-parchment-deep: #edf2ff; /* голубой: фон карточек и плашек */
+  --color-ink: #0a1747;            /* чернила: основной текст на белом */
+  --color-ultramarine: #2450f0;    /* синий: ссылки, линии, главная кнопка на светлом. На белом 6.03 : 1, на голубом 5.39 : 1 */
   --color-verdigris: #276b52;      /* ярь-медянка: «готово», успешная отправка формы */
   --color-vermilion: #b0281c;      /* киноварь: ошибки формы на светлом фоне */
   --color-vermilion-light: #ff8f80;/* киноварь светлая: ошибки на лазурите */
-  --color-muted-on-dark: #b8bfdc;  /* второстепенный текст на лазурите */
-  --color-muted-on-light: #4c5170; /* второстепенный текст на пергаменте */
+  --color-muted-on-dark: #a9c0ff;  /* второстепенный текст на лазурите */
+  --color-muted-on-light: #4a5a94; /* второстепенный текст на белом */
+  --color-stone: #15298a;          /* тёмный камень: тень колонн на белом */
+  --color-dots: #86a4ff;           /* точки на лазурите: полутон, поле точек */
+  --color-quiet-on-dark: #7f95de;  /* невыбранный пункт на лазурите (семестр) */
+  --color-quiet-on-light: #5a6ca8; /* невыбранный пункт на белом (проект) */
 
   /* ---------- Шрифты ---------- */
-  --font-display: "Cormorant Garamond", Georgia, serif;  /* заголовки */
-  --font-body: "Jura", system-ui, sans-serif;            /* текст, меню, кнопки */
+  --font-display: "Geologica", system-ui, sans-serif; /* заголовки */
+  --font-body: var(--font-display);                   /* текст, меню, кнопки — тот же шрифт, тоньше */
 
   /* Шкала размеров. Меньше 16 px текста на сайте нет */
   --text-s: 16px;      /* подписи, выноски, меню */
   --text-m: 18px;      /* основной текст */
   --text-l: 21px;      /* вводный абзац */
   --text-h3: 28px;     /* заголовок карточки */
-  --text-h2: clamp(40px, 5vw, 72px);    /* заголовок раздела */
-  --text-h1: clamp(56px, 8.4vw, 128px); /* заголовок первого экрана */
-  --leading-text: 1.55;     /* межстрочный для текста */
-  --leading-display: 0.95;  /* межстрочный для крупных заголовков */
-  --weight-text: 500;
-  --weight-bold: 700;
-  --weight-display: 600;
+  --text-h2: clamp(34px, 4.4vw, 64px);  /* заголовок раздела */
+  --text-h1: clamp(42px, 7.5vw, 108px); /* заголовок первого экрана */
+  --leading-text: 1.5;      /* межстрочный для текста */
+  --leading-display: 1.1;   /* межстрочный для крупных заголовков */
+  --tracking-display: -0.03em; /* крупный гротеск собираем плотнее */
+  --weight-text: 300;
+  --weight-bold: 500;
+  --weight-display: 500;
 
   /* ---------- Отступы (шаг 8 px) ---------- */
   --space-1: 4px;
@@ -47,12 +52,13 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
-  --page-padding: clamp(20px, 4vw, 56px); /* поля страницы слева и справа */
-  --content-width: 1200px;                /* максимальная ширина контента */
-  --text-width: 64ch;                     /* максимальная длина строки текста */
+  --space-section: clamp(80px, 9vw, 140px); /* воздух между разделами главной */
+  --page-padding: clamp(20px, 4vw, 56px);   /* поля страницы слева и справа */
+  --content-width: 1440px;                  /* максимальная ширина контента */
+  --text-width: 64ch;                       /* максимальная длина строки текста */
 
   /* ---------- Формы ---------- */
-  --radius: 2px;            /* углы почти острые, как у камня и бумаги */
+  --radius: 12px;           /* мягкие углы кнопок, карточек и рамок */
   --radius-round: 50%;      /* только для точек-узлов */
   --line: 1px solid;        /* тонкая линия: рамки кнопок, разделители */
   --tap-size: 44px;         /* минимальный размер кнопки и ссылки в меню */
@@ -66,38 +72,6 @@
   --duration: 400ms;        /* открытие меню, аккордеона, смена семестра */
   --duration-page: 600ms;   /* переход между страницами */
   --ease: cubic-bezier(0.22, 1, 0.36, 1); /* плавное замедление в конце */
-}
-
-/* ---------- Тема «Колонны»: главная ----------
-   Меняем значения переменных, поэтому шапка и футер на главной перекрашиваются сами, их код не трогаем.
-   Чтобы тема стала общей для всего сайта, достаточно заменить селектор на :root. */
-:root:has(.home) {
-  --color-lapis: #0a1747;
-  --color-lapis-line: #22357f;
-  --color-parchment: #ffffff;
-  --color-parchment-deep: #edf2ff;
-  --color-ink: #0a1747;
-  --color-ultramarine: #2450f0;    /* на белом 6.03 : 1, на голубом фоне 5.39 : 1 */
-  --color-muted-on-dark: #a9c0ff;
-  --color-muted-on-light: #4a5a94;
-  --color-stone: #15298a;          /* тёмный камень: тень колонн на белом */
-  --color-dots: #86a4ff;           /* точки в полутоне на тёмном */
-  --color-quiet-on-dark: #7f95de;  /* невыбранный семестр */
-  --color-quiet-on-light: #5a6ca8; /* невыбранный проект */
-
-  --font-display: "Geologica", system-ui, sans-serif;
-  --font-body: var(--font-display);
-  --text-h1: clamp(42px, 7.5vw, 108px);
-  --text-h2: clamp(34px, 4.4vw, 64px);
-  --leading-text: 1.5;
-  --leading-display: 1.1;
-  --weight-text: 300;
-  --weight-bold: 500;
-  --weight-display: 500;
-
-  --radius: 12px;
-  --content-width: 1440px;
-  --space-section: clamp(80px, 9vw, 140px); /* воздух между разделами */
 }
 
 /* Поле слева и справа у блоков во всю ширину окна: их текст стоит вровень с логотипом в шапке */
@@ -122,7 +96,7 @@ body {
   background: var(--color-parchment);
 }
 
-/* Заголовки — антиквой (docs/BRAND.md, раздел 5). Размер и отступы задаёт страница */
+/* Заголовки (docs/BRAND.md, раздел 5). Размер и отступы задаёт страница */
 h1,
 h2,
 h3 {
@@ -130,6 +104,7 @@ h3 {
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
 }
 
 /* Видимый фокус для клавиатуры на любом фоне */

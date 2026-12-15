@@ -43,8 +43,6 @@
   font-weight: var(--weight-display);
   font-size: var(--text-h3);
   line-height: 1.2;
-  /* У Cormorant цифры по умолчанию «старинные» и прыгают по высоте. В адресе и телефоне нужны ровные */
-  font-variant-numeric: lining-nums;
 }
 
 /* Телефон — ссылка для звонка. Зона нажатия не меньше --tap-size */
