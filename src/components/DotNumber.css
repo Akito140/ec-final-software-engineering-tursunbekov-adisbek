@@ -1,0 +1,37 @@
+/* Табло из точек. Цвет — цвет текста вокруг. */
+
+.dot-number svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* точки прилетают из-за края рисунка */
+  fill: currentColor;
+}
+
+.dot-off {
+  opacity: 0.3;
+}
+
+/* Пока табло не долистали, точки разлетелись. rotate, сдвиг и обратный поворот — полёт по своему углу */
+.dot-on {
+  opacity: 0;
+  transform: rotate(var(--angle)) translateX(var(--distance)) rotate(calc(-1 * var(--angle)));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 1.3s var(--ease) var(--delay),
+    opacity var(--duration) linear var(--delay);
+}
+
+.is-shown .dot-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-on {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

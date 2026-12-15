@@ -1,4 +1,5 @@
 // Страница «Новости» (/news): список от новых к старым (FR-15) и фильтр по категориям (FR-16).
+// Самая свежая новость с фото стоит первой и крупно, остальные — сеткой под ней.
 // Выбранная категория хранится в адресе: /news?category=achievements. Так фильтр переживает
 // переход в новость и кнопку «Назад» браузера, а ссылку с фильтром можно отправить другому.
 import { useSearchParams } from 'react-router-dom'
@@ -21,6 +22,9 @@ export default function News() {
   const requested = searchParams.get('category')
   const active = categories.includes(requested) ? requested : null
   const visibleNews = active ? sortedNews.filter((item) => item.category === active) : sortedNews
+  // Заглушку крупно не показываем: у неё нет фото. Нет ни одной новости с фото — все идут сеткой
+  const lead = visibleNews.find((item) => item.image)
+  const rest = visibleNews.filter((item) => item !== lead)
 
   // replace: смена фильтра не плодит записей в истории — «Назад» уводит со страницы, а не по фильтрам
   function selectCategory(category) {
@@ -47,21 +51,40 @@ export default function News() {
         ))}
       </div>
 
-      <ul className="card-grid">
-        {visibleNews.map((item) => (
-          <li key={item.id}>
+      {/* key — при смене фильтра список новый и проявляется заново: видно, что фильтр сработал */}
+      <div className="news-list" key={active ?? 'all'}>
+        {lead && (
+          <div className="news-lead">
             <Card
-              title={item.title}
-              caption={<NewsMeta item={item} />}
-              image={item.image}
-              imageAlt={item.imageAlt}
-              mediaLabel={item.placeholder ? ui.news.placeholder : undefined}
-              href={`/news/${item.id}`}
+              title={lead.title}
+              caption={<NewsMeta item={lead} />}
+              text={lead.text[0]}
+              image={lead.image}
+              imageAlt={lead.imageAlt}
+              href={`/news/${lead.id}`}
               linkText={ui.news.read}
             />
-          </li>
-        ))}
-      </ul>
+          </div>
+        )}
+
+        {rest.length > 0 && (
+          <ul className="card-grid">
+            {rest.map((item) => (
+              <li key={item.id}>
+                <Card
+                  title={item.title}
+                  caption={<NewsMeta item={item} />}
+                  image={item.image}
+                  imageAlt={item.imageAlt}
+                  mediaLabel={item.placeholder ? ui.news.placeholder : undefined}
+                  href={`/news/${item.id}`}
+                  linkText={ui.news.read}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   )
 }

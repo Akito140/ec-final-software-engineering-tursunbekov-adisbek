@@ -11,6 +11,11 @@
 // Площадка целиком: ссылка над карточками
 export const nerdsUrl = 'https://nerds.college.edu.kg'
 
+// Сколько студенты заработали на своих проектах: «Total earnings» на главной странице площадки, $2 017,08.
+// Число меняется: обновляя value, обновите и date (ГГГГ-ММ-ДД) — она написана под суммой.
+// value — целые доллары, тысячи отделены пробелом
+export const earnings = { value: '$2 017', date: '2026-12-16' }
+
 export const projects = [
   {
     id: 'employment-kg',
