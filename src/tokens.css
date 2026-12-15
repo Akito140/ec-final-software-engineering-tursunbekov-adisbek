@@ -3,7 +3,7 @@
    В остальном CSS цвета и размеры берём только отсюда через var(--...). */
 
 /* Шрифты с кириллицей: антиква эпохи Возрождения для заголовков и технический гротеск для текста */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jura:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Geologica:wght@300..600&family=Jura:wght@400..700&display=swap");
 
 :root {
   /* ---------- Цвета ---------- */
@@ -66,6 +66,43 @@
   --duration: 400ms;        /* открытие меню, аккордеона, смена семестра */
   --duration-page: 600ms;   /* переход между страницами */
   --ease: cubic-bezier(0.22, 1, 0.36, 1); /* плавное замедление в конце */
+}
+
+/* ---------- Тема «Колонны»: главная ----------
+   Меняем значения переменных, поэтому шапка и футер на главной перекрашиваются сами, их код не трогаем.
+   Чтобы тема стала общей для всего сайта, достаточно заменить селектор на :root. */
+:root:has(.home) {
+  --color-lapis: #0a1747;
+  --color-lapis-line: #22357f;
+  --color-parchment: #ffffff;
+  --color-parchment-deep: #edf2ff;
+  --color-ink: #0a1747;
+  --color-ultramarine: #2450f0;    /* на белом 6.03 : 1, на голубом фоне 5.39 : 1 */
+  --color-muted-on-dark: #a9c0ff;
+  --color-muted-on-light: #4a5a94;
+  --color-stone: #15298a;          /* тёмный камень: тень колонн на белом */
+  --color-dots: #86a4ff;           /* точки в полутоне на тёмном */
+  --color-quiet-on-dark: #7f95de;  /* невыбранный семестр */
+  --color-quiet-on-light: #5a6ca8; /* невыбранный проект */
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --text-h1: clamp(42px, 7.5vw, 108px);
+  --text-h2: clamp(34px, 4.4vw, 64px);
+  --leading-text: 1.5;
+  --leading-display: 1.1;
+  --weight-text: 300;
+  --weight-bold: 500;
+  --weight-display: 500;
+
+  --radius: 12px;
+  --content-width: 1440px;
+  --space-section: clamp(80px, 9vw, 140px); /* воздух между разделами */
+}
+
+/* Поле слева и справа у блоков во всю ширину окна: их текст стоит вровень с логотипом в шапке */
+.home {
+  --edge: max(var(--page-padding), (100% - var(--content-width)) / 2 + var(--page-padding));
 }
 
 /* ---------- Базовые стили всего сайта ---------- */

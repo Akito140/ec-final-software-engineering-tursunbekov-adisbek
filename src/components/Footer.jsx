@@ -1,10 +1,12 @@
 // Футер сайта: логотип, адрес, телефон, соцсети колледжа и авторы сайта (FR-06).
 import { contacts } from '../data/contacts.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import Logo from './Logo.jsx'
 import './Footer.css'
 
 export default function Footer() {
+  const ui = useUi()
+
   return (
     <footer className="footer dark">
       <div className="container">

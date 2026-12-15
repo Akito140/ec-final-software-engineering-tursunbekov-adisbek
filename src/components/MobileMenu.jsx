@@ -1,9 +1,11 @@
-// Меню на телефоне (до 767 px, FR-02): кнопка «Меню» в шапке и окно на весь экран — 9 ссылок и «Подать заявку».
+// Меню на телефоне (до 767 px, FR-02): кнопка «Меню» в шапке и окно на весь экран —
+// 9 ссылок, переключатель языка (FR-03) и «Подать заявку».
 import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { navigation } from '../data/navigation.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import ApplyLink from './ApplyLink.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
 import Logo from './Logo.jsx'
 import './MobileMenu.css'
 
@@ -26,6 +28,7 @@ const CLOSE_ICON = (
 export default function MobileMenu() {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
+  const ui = useUi()
 
   // Окно — <dialog> в модальном режиме. Браузер сам делает страницу под ним недоступной для Tab
   // и экранного чтеца, закрывает окно по Escape и после закрытия возвращает фокус на кнопку «Меню»
@@ -85,6 +88,12 @@ export default function MobileMenu() {
             ))}
           </ul>
         </nav>
+
+        {/* Язык — сразу под ссылками. Кнопки языка — не ссылки, поэтому окно остаётся открытым
+            и видно, как сменились названия страниц */}
+        <div className="container menu-language">
+          <LanguageSwitch />
+        </div>
 
         {/* В шапке телефона рядом с логотипом места для «Подать заявку» нет — она здесь, внизу окна */}
         <div className="container menu-apply">

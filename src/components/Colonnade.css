@@ -1,0 +1,43 @@
+/* Проход по колоннаде: пока листают .colonnade, экран стоит на месте, а камера идёт вперёд. */
+
+.colonnade {
+  height: 200svh;
+}
+
+.colonnade-view {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  padding-inline: var(--page-padding);
+}
+
+.colonnade-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* Мгла в глубине колоннады, чтобы текст читался */
+.colonnade-text::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-lapis) 88%, transparent) 35%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.colonnade .colonnade-text h2 {
+  max-width: 6em;
+  margin: 0 auto var(--space-6);
+  font-size: clamp(44px, 6.4vw, 92px);
+  line-height: 1.04;
+}

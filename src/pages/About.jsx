@@ -1,9 +1,11 @@
 // Страница «О направлении» (/about): главное о программе и навыки выпускника (FR-09).
 import { facts, skills } from '../data/about.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './About.css'
 
 export default function About() {
+  const ui = useUi()
+
   return (
     <div className="container about">
       <div className="page-intro">

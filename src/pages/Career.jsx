@@ -2,10 +2,12 @@
 import { Link } from 'react-router-dom'
 import { internship, partners, professions } from '../data/career.js'
 import { curriculum } from '../data/curriculum.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Career.css'
 
 export default function Career() {
+  const ui = useUi()
+
   return (
     <>
       <section className="container page-intro">
@@ -68,6 +70,7 @@ export default function Career() {
 // путь до него — сплошная линия, после — точки (дальше — профессия).
 // Только рисунок: номер семестра стоит и в тексте рядом, поэтому экранный чтец маршрут пропускает
 function InternshipRoute({ semester }) {
+  const ui = useUi()
   // id семестра — его номер (src/data/curriculum.js), --progress — доля ширины до отмеченного узла
   const progress = (semester - 1) / curriculum.length
 

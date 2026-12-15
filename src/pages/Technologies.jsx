@@ -2,10 +2,12 @@
 import Card from '../components/Card.jsx'
 import TechIcon from '../components/TechIcon.jsx'
 import { technologies } from '../data/technologies.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Technologies.css'
 
 export default function Technologies() {
+  const ui = useUi()
+
   return (
     <div className="container technologies">
       <div className="page-intro">

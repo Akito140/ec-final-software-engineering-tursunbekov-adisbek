@@ -1,10 +1,12 @@
 // Страница «Контакты» (/contacts): адрес, телефон, карта и ссылки на сервисы карт (FR-19), частые вопросы (FR-20).
 import { contacts } from '../data/contacts.js'
 import { faq } from '../data/faq.js'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Contacts.css'
 
 export default function Contacts() {
+  const ui = useUi()
+
   return (
     <div className="container contacts">
       <div className="page-intro">

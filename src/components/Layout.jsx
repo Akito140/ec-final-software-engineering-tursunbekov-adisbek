@@ -1,7 +1,7 @@
 // Общий каркас всех страниц: шапка, контент страницы с плавным переходом, футер, название вкладки, прокрутка.
 import { useEffect, ViewTransition } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router-dom'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 import './Layout.css'
@@ -9,12 +9,13 @@ import './Layout.css'
 export default function Layout() {
   const { pathname } = useLocation()
   const page = useMatches().at(-1)?.handle?.page
+  const ui = useUi()
 
-  // Название вкладки: «Страница · Сайт», на главной — только название сайта
+  // Название вкладки: «Страница · Сайт», на главной — только название сайта. Меняется и со сменой языка
   useEffect(() => {
     const name = page === 'home' ? null : ui.pages[page]
     document.title = name ? `${name} · ${ui.siteTitle}` : ui.siteTitle
-  }, [page])
+  }, [page, ui])
 
   return (
     <div className="layout">

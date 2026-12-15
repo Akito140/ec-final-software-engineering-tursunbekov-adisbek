@@ -1,9 +1,11 @@
 // Страница 404: открывается на любом несуществующем адресе (FR-24).
 import { Link } from 'react-router-dom'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './NotFound.css'
 
 export default function NotFound() {
+  const ui = useUi()
+
   return (
     <section className="container page-intro">
       <p className="not-found-code">{ui.notFound.code}</p>

@@ -1,6 +1,6 @@
 // Общая карточка для преподавателей, проектов, новостей и технологий: всё содержимое приходит через props.
 import { Link } from 'react-router-dom'
-import { ui } from '../data/ui.js'
+import { useUi } from '../hooks/useUi.js'
 import './Card.css'
 
 /**
@@ -17,6 +17,7 @@ import './Card.css'
  */
 export default function Card({ title, caption, text, image, imageAlt, icon, href, linkText, headingLevel = 2 }) {
   const Heading = `h${headingLevel}`
+  const ui = useUi()
 
   return (
     <article className={href ? 'card card-linked' : 'card'}>
@@ -26,7 +27,7 @@ export default function Card({ title, caption, text, image, imageAlt, icon, href
       {caption && <p className="card-caption">{caption}</p>}
       {renderMedia(icon, image, imageAlt)}
       {text && <p className="card-text">{text}</p>}
-      {href && renderLink(href, linkText, title)}
+      {href && renderLink(href, linkText, title, ui.newTab)}
     </article>
   )
 }
@@ -51,8 +52,9 @@ function renderMedia(icon, image, imageAlt) {
 }
 
 // Ссылка карточки. На экране — короткий глагол («Читать новость»), а экранный чтец
-// слышит ещё и название: в списке ссылок пять одинаковых «Читать новость» не различить
-function renderLink(href, linkText, title) {
+// слышит ещё и название: в списке ссылок пять одинаковых «Читать новость» не различить.
+// newTabText — подсказка «откроется в новой вкладке» на текущем языке
+function renderLink(href, linkText, title, newTabText) {
   const content = (
     <>
       {linkText}
@@ -72,7 +74,7 @@ function renderLink(href, linkText, title) {
   return (
     <a className="card-link" href={href} target="_blank" rel="noreferrer">
       {content}
-      <span className="visually-hidden"> ({ui.newTab})</span>
+      <span className="visually-hidden"> ({newTabText})</span>
     </a>
   )
 }
