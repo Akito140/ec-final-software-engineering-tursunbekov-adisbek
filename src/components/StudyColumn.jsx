@@ -7,6 +7,8 @@ import { useScene } from '../hooks/useScene.js'
 import './StudyColumn.css'
 
 const REST = [0, 0, 1, 0] // часть колонны на своём месте
+const SETTLED = 0.35 // барабан ниже этой высоты считаем вставшим: можно раскрыть текст семестра
+const DRUM_EDGE = 1.15 // радиус барабана с запасом: линия приходит к его левому краю
 
 // Какую долю блока уже пролистали: от 0 до 1
 function getProgress(track) {
@@ -24,8 +26,39 @@ function setup(s, live) {
   const lift = [0, 7, 7, 7, 7, 7] // высота, на которой ждёт каждая часть
   const glow = [0, 0, 0, 0, 0, 0]
   let camera
+  let rest // камера без покачивания: к ней привязаны концы линий
   let cam
   let turn = 0
+  let settled = 0 // сколько барабанов снизу уже стоят на месте
+
+  // Линии «название семестра → его барабан» — как выноски на чертеже: прямые отрезки с острыми изломами.
+  // Вдоль списка — горизонталь, в просвете между списком и колонной — наклон, у барабана — снова горизонталь.
+  // Названия стоят на месте, концы берём у колонны в покое, поэтому линии не качаются.
+  // Считаем в каждом кадре — так линии сами догоняют загрузку шрифта и смену размера окна, а в DOM пишем только изменения
+  const gap = parseFloat(getComputedStyle(view).getPropertyValue('--space-4'))
+  const drawn = []
+  const linkDrums = () => {
+    const { svg, labels, paths, nodes } = live.current
+    const area = svg?.getBoundingClientRect()
+    // До 768 px линий нет: колонна над списком. Пустые элементы — страница как раз уходит
+    if (!area?.width || labels.some((label) => !label)) return
+    const turnX = Math.round(stage.getBoundingClientRect().left - area.left) // первый излом — у левого края колонны
+    labels.forEach((label, index) => {
+      const middle = column.baseHeight + (column.shaft * (index + 0.5)) / 4
+      const [x, y] = project(rest.vp, [-DRUM_EDGE, middle, 0], rest.shift)
+      const [endX, endY] = [((x + 1) / 2) * area.width, ((1 - y) / 2) * area.height].map(Math.round)
+      const box = label.getBoundingClientRect()
+      const startX = Math.round(box.right - area.left + gap)
+      const startY = Math.round(box.top - area.top + box.height / 2)
+      const knee = Math.round(turnX + (endX - turnX) * 0.6)
+      const d = `M${startX},${startY} H${turnX} L${knee},${endY} H${endX}`
+      if (drawn[index] === d) return
+      drawn[index] = d
+      paths[index].setAttribute('d', d)
+      nodes[index].setAttribute('cx', endX)
+      nodes[index].setAttribute('cy', endY)
+    })
+  }
 
   // Какой барабан под точкой экрана: 1–4 или 0. Сравниваем с краями барабанов на экране
   const drumAt = (x, y) => {
@@ -54,6 +87,7 @@ function setup(s, live) {
         targetY: 3.6,
         fov: 0.55,
       })
+      rest = camera.view(0, 0)
     },
     draw() {
       const { pointer } = s
@@ -72,6 +106,14 @@ function setup(s, live) {
         glow[i] = s.approach(glow[i], current ? 0.5 : hovered && i === hovered ? 0.35 : 0, 4)
         return [lift[i], lift[i] * 0.28, i ? smooth(clamp(1.25 - lift[i] / 4)) : 1, glow[i]]
       })
+      // Сообщаем странице, сколько барабанов встало: текст семестра раскрывается после своего барабана
+      let top = 0
+      while (top < 4 && lift[top + 1] < SETTLED) top++
+      if (top !== settled) {
+        settled = top
+        live.current.settle(top)
+      }
+      linkDrums()
       // Бледный чертёж того, что ещё не построено
       const plan = Array.from({ length: 8 }, (_, i) => [
         0,
@@ -99,11 +141,17 @@ function setup(s, live) {
   }
 }
 
+// Семестр относительно выбранного: пройден, выбран или ещё впереди
+const stateOf = (index, active) => (index < active ? 'is-done' : index === active ? 'is-active' : undefined)
+
 // semesters: [{ id, title, text }] — ровно четыре, по числу барабанов
 export default function StudyColumn({ semesters }) {
   const [active, setActive] = useState(0)
+  // Сколько барабанов снизу уже встало. Текст семестра виден, только когда его барабан на месте
+  const [settled, setSettled] = useState(0)
   const track = useRef(null)
-  const live = useRef({ active: 0, go })
+  // Связь со сценой: выбранный семестр, переход к семестру, элементы линий к барабанам
+  const live = useRef({ active: 0, go, settle: setSettled, svg: null, labels: [], paths: [], nodes: [] })
   const canvas = useScene(ON_DARK, setup, live)
 
   // Страница доезжает до семестра сама, а колонна растёт следом
@@ -135,10 +183,24 @@ export default function StudyColumn({ semesters }) {
       <div className="study-view">
         <canvas className="scene" ref={canvas} aria-hidden="true" />
         <div className="study-stage" />
+        {/* Линии к барабанам — только рисунок. Положение концов задаёт сцена в каждом кадре */}
+        <svg className="semester-links" ref={(element) => { live.current.svg = element }} aria-hidden="true">
+          {semesters.map((semester, index) => (
+            <g className={stateOf(index, active)} key={semester.id}>
+              <path ref={(element) => { live.current.paths[index] = element }} />
+              <circle r="4" ref={(element) => { live.current.nodes[index] = element }} />
+            </g>
+          ))}
+        </svg>
         <ol className="semesters">
           {semesters.map((semester, index) => (
-            <li className={index < active ? 'is-done' : undefined} key={semester.id}>
-              <button type="button" aria-expanded={index === active} onClick={() => go(index)}>
+            <li className={stateOf(index, active)} key={semester.id}>
+              <button
+                type="button"
+                ref={(element) => { live.current.labels[index] = element }}
+                aria-expanded={index === active && index < settled}
+                onClick={() => go(index)}
+              >
                 {semester.title}
               </button>
               <div className="semester-fold">

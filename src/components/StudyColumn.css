@@ -57,8 +57,51 @@
   color: var(--color-muted-on-dark);
 }
 
-.semesters button[aria-expanded='true'] {
+/* Выбранный семестр светлый сразу, а его текст раскрывается позже — когда барабан встанет на место */
+.semesters .is-active button {
   color: var(--color-parchment);
+}
+
+/* Линии от названий к барабанам — пунктир из квадратных точек, как пустые клетки логотипа.
+   Сплошная светлая — только у выбранного семестра. Пройденные точки ярче, чем те, что впереди.
+   Кольцо — узел на краю барабана */
+.semester-links {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--color-quiet-on-dark);
+}
+
+.semester-links g {
+  transition: stroke var(--duration) var(--ease);
+}
+
+.semester-links path {
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+}
+
+.semester-links circle {
+  fill: var(--color-lapis);
+  stroke-width: 1.5;
+}
+
+.semester-links .is-active path {
+  stroke-width: 1;
+  stroke-dasharray: none;
+}
+
+.semester-links .is-done {
+  stroke: var(--color-muted-on-dark);
+}
+
+.semester-links .is-active {
+  stroke: var(--color-parchment);
 }
 
 /* Высота складки плавно растёт от 0 до высоты текста. visibility прячет закрытый текст и от экранного чтеца */
@@ -94,9 +137,36 @@
     margin-block: var(--space-8);
   }
 
+  /* Список снизу вверх, как этажи: семестр 1 — у нижнего барабана, и линии не пересекаются.
+     В разметке порядок прежний, 1 → 4: так его читает экранный чтец и проходит Tab.
+     Под списком — постоянное место для текста семестра (самый длинный — 7 строк):
+     текст открывается там, названия и линии к ним не двигаются */
   .semesters {
-    display: grid;
+    display: flex;
+    flex-direction: column-reverse;
     gap: var(--space-3);
+    margin-bottom: calc(7lh + var(--space-6));
+  }
+
+  /* Все тексты в одном месте под списком. Старый гаснет, новый проявляется следом */
+  .semester-fold {
+    position: absolute;
+    top: calc(100% + var(--space-6));
+    left: 0;
+    grid-template-rows: 1fr;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease),
+      visibility var(--duration-fast);
+  }
+
+  [aria-expanded='true'] + .semester-fold {
+    opacity: 1;
+    transition-delay: var(--duration-fast);
+  }
+
+  .semester-links {
+    display: block;
   }
 
   .semesters::before {
@@ -104,6 +174,6 @@
   }
 
   .semester-fold p {
-    font-size: var(--text-l);
+    max-width: 28em;
   }
 }
