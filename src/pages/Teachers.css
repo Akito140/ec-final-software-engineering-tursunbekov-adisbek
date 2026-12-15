@@ -1,23 +1,30 @@
-/* Страница «Преподаватели»: вводный текст. Сетка и карточки — в components/Card.css. */
+/* Страница «Преподаватели»: вся на лазурите, как первый экран главной, — на тёмном карточки летают вокруг колонны. */
+
 .teachers {
-  padding-bottom: var(--space-10);
+  overflow: clip; /* разлетевшиеся карточки не растягивают страницу */
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.teachers h1 {
+  font-size: var(--text-h2);
 }
 
 .teachers-lead {
   max-width: var(--text-width);
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-l);
-  color: var(--color-muted-on-light);
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted-on-dark);
 }
 
-/* Шесть карточек: колонки шире общих 260 px, чтобы на компьютере было ровно 3 + 3, а не 4 + 2 */
-.teachers .card-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-}
+/* Заголовок и вводный текст в одну строку: карусель целиком видна на экране ноутбука */
+@media (min-width: 1024px) {
+  .teachers-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    column-gap: var(--space-7);
+  }
 
-/* Фото — вертикальные портреты 2:3. Общие 4:3 оставляли от них одно лицо, поэтому здесь кадр
-   вертикальный 3:4: виден человек по пояс. Лишнее срезаем снизу, макушку не трогаем */
-.teachers .card-photo {
-  aspect-ratio: 3 / 4;
-  object-position: 50% 0;
+  .teachers-lead {
+    margin: 0;
+  }
 }
