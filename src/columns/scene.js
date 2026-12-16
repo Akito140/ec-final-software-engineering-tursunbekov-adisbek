@@ -102,7 +102,7 @@ export function startScene(canvas, palette, setup, live) {
   window.addEventListener('pointercancel', leave, passive)
   document.documentElement.addEventListener('pointerleave', leave, passive)
   // Без анимации перерисовываем только в ответ на действие — после того как обновятся данные в live
-  for (const type of ['scroll', 'click', 'pointerover']) {
+  for (const type of ['scroll', 'click', 'pointerover', 'pointerup', 'keydown', 'wheel']) {
     window.addEventListener(type, () => s.still && visible && requestAnimationFrame(paint), passive)
   }
   reducedMotion.addEventListener('change', update, { signal })

@@ -79,10 +79,11 @@ export const en = {
   curriculum: {
     lead: 'Three years from the school curriculum to a diploma. Choose a year to see what you study in it.',
     tabsLabel: 'Years',
+    flightLabel: 'Study roadmap. Left and right arrows switch the year',
+    flightHint: 'Click the far column →',
     semester: 'Semester',
     school: 'School curriculum',
     semesters: 'Semesters',
-    finish: 'Diploma',
     courses: {
       1: 'Year 1',
       2: 'Year 2',

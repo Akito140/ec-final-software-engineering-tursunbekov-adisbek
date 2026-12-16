@@ -8,7 +8,7 @@ uniform mat4 uVP;
 uniform vec2 uShift, uCursor;
 uniform vec3 uOffset, uEye, uLight, uLow, uMid, uHigh, uHot, uBg, uRipple;
 uniform vec4 uPart[8]; // подъём, поворот, видимость, подсветка
-uniform float uYaw, uScale, uTime, uBuild, uHeight, uDot, uPx, uAspect, uMesh, uFill, uFogFrom, uFogTo, uInvert, uMinPx, uPush;
+uniform float uYaw, uScale, uTime, uBuild, uHeight, uDot, uPx, uAspect, uMesh, uFill, uFogFrom, uFogTo, uInvert, uMinPx, uMaxPx, uPush;
 varying vec4 vColor;
 
 vec2 turn(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(v.x * c - v.y * s, v.x * s + v.y * c); }
@@ -80,6 +80,7 @@ void main() {
   float alpha = part.z * built * (1.0 - fog) * (id == 7 ? 0.55 : 1.0);
   if (id == 6 && uInvert < 0.5) alpha *= aMeta.y;
   if (size < uMinPx) { alpha *= size / uMinPx; size = uMinPx; }
+  size = min(size, uMaxPx);
   vec3 color = ink < 0.5 ? mix(uLow, uMid, ink * 2.0) : mix(uMid, uHigh, ink * 2.0 - 1.0);
   color = mix(color, uHot, glow * (uInvert > 0.5 ? 0.35 + 0.65 * ink : 0.75));
   vColor = vec4(color, alpha);
@@ -185,6 +186,7 @@ export function createRenderer(canvas, palette) {
           f1('uDot', item.shape.step * (item.dot ?? 1))
           f1('uBuild', item.build ?? 2)
           f1('uFill', item.fill ?? -1)
+          f1('uMaxPx', (item.maxDot ?? 1e4) * dpr) // предел размера точки в CSS-пикселях: звезда у самой камеры не раздувается
           gl.drawArrays(solid ? gl.TRIANGLES : gl.POINTS, 0, data.length / 9)
         }
       }
