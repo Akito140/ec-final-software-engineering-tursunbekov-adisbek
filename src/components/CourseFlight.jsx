@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { lookAt, multiply, perspective, project } from '../columns/camera.js'
 import { clamp, createLamp, ON_DARK, startScene } from '../columns/scene.js'
 import { buildColumn } from '../columns/shapes.js'
-import { courses, curriculum, programAreas } from '../data/curriculum.js'
+import { courses, curriculum, programAreas, shortNames } from '../data/curriculum.js'
 import { useUi } from '../hooks/useUi.js'
 import './CourseFlight.css'
 
@@ -124,11 +124,12 @@ function setup(s, live) {
         const [cx, , cz] = at(c)
         const depth = eye[2] - cz
         const label = live.current.labels[c]
-        if (depth > 0.5) {
+        // Подпись — только у колонны на экране: у ушедшей за край она торчала бы обрезком
+        const [lx, ly] = depth > 0.5 ? toPx(project(vp, [cx, -HEIGHT / 2 - 0.55, cz])) : [-1, 0]
+        if (lx >= 0 && lx <= s.box.width) {
           const [x0, y1] = toPx(project(vp, [cx - 1.6 * scale, -HEIGHT / 2, cz]))
           const [x1, y0] = toPx(project(vp, [cx + 1.6 * scale, HEIGHT / 2, cz]))
           if (Math.abs(c - target) === 1) boxes[c - target] = [x0, y0, x1, y1]
-          const [lx, ly] = toPx(project(vp, [cx, -HEIGHT / 2 - 0.55, cz]))
           const style = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)|${near.toFixed(2)}`
           if (label && drawn[c] !== style) {
             drawn[c] = style
@@ -307,7 +308,8 @@ export default function CourseFlight() {
         ))}
       </div>
 
-      <div className={`flight-info${fading ? ' is-fading' : ''}`}>
+      {/* has-semesters: на телефоне у таких курсов прячем заголовок и описание — остаются предметы */}
+      <div className={`flight-info${fading ? ' is-fading' : ''}${semesters.length ? ' has-semesters' : ''}`}>
         <p className="flight-kicker">
           {ui.curriculum.courses[course.id]} · {note}
         </p>
@@ -321,9 +323,18 @@ export default function CourseFlight() {
                 {ui.curriculum.semester} {semester.id}
               </h3>
               <ul>
-                {(subjects.length ? subjects : [ui.curriculum.subjectsPending]).map((subject) => (
-                  <li key={subject}>{subject}</li>
-                ))}
+                {subjects.map((subject) =>
+                  // Короткое английское название, полное — в подсказке при наведении.
+                  // lang: чтец прочтёт «OOP» и «InfoSec» по-английски, а не по-русски
+                  shortNames[subject] ? (
+                    <li key={subject} title={subject} lang="en">
+                      {shortNames[subject]}
+                    </li>
+                  ) : (
+                    <li key={subject}>{subject}</li>
+                  ),
+                )}
+                {!subjects.length && <li>{ui.curriculum.subjectsPending}</li>}
               </ul>
             </section>
           )

@@ -67,10 +67,9 @@
   letter-spacing: 0.04em;
 }
 
-/* На телефоне между колоннами узко: заголовок мельче, длинное слово целиком помещается */
 .flight-info h2 {
   margin: var(--space-2) 0 var(--space-3);
-  font-size: var(--text-h3);
+  font-size: var(--text-h2);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
@@ -160,9 +159,32 @@
   display: none;
 }
 
+/* Телефон: между колоннами узко, текст выходил длиннее колонны. Заголовок курса и описание прячем,
+   остаются подпись «3 курс · Семестры 3, 4» и предметы. Прячем только с экрана — чтец их читает.
+   У 1 курса описание остаётся: предметов там нет, а в описании сказано, что после 11 класса
+   поступают сразу на 2 курс (FR-10) */
+@media (max-width: 767px) {
+  .flight-info h2,
+  .flight-info.has-semesters .flight-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Без заголовка подпись курса стоит прямо над описанием */
+  .flight-kicker {
+    margin-bottom: var(--space-3);
+  }
+}
+
 @media (min-width: 768px) {
-  .flight-info h2 {
-    font-size: var(--text-h2);
+  /* Короткие названия предметов помещаются в две колонки */
+  .flight-semester ul {
+    columns: 2;
   }
 
   .flight-text {
@@ -188,8 +210,3 @@
   }
 }
 
-@media (min-width: 1100px) {
-  .flight-semester ul {
-    columns: 2;
-  }
-}

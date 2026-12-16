@@ -76,3 +76,28 @@ export const curriculum = [
     subjects: {},
   },
 ]
+
+// Короткие названия для дорожной карты на /curriculum: полные не помещаются между колоннами.
+// Сокращены от английских названий из расписания (docs/material.md, раздел 3.1) — так предметы
+// называют в профессии, поэтому на всех языках сайта одинаковые. Номера частей («Web Programming 1») убраны:
+// они нужны студентам, чтобы не путать группы, а абитуриенту ничего не говорят. Ключ — полное название выше
+export const shortNames = {
+  'Программирование на Java': 'Java', // Programming: Java
+  'Веб-программирование 1': 'Web', // Web Programming 1
+  'Операционные системы и среды': 'Operating Systems', // Operating Systems and Environments
+  'Компьютерные сети': 'Computer Networks',
+  'Профессиональная математика 1': 'Prof Math', // Professional Mathematics 1
+  'Инструменты искусственного интеллекта': 'AI Tools',
+  'Объектно-ориентированное программирование': 'OOP', // Object-Oriented Programming
+  'Разработка программного обеспечения 1': 'Software Dev', // Software Development 1
+  'Программное обеспечение компьютерных сетей': 'Network Software', // Computer Network Software
+  'Базы данных': 'Databases',
+  'Дискретная математика': 'Discrete Math', // Discrete Mathematics
+  'Разработка программного обеспечения 2': 'Software Dev', // Software Development 2
+  'Разработка мобильных приложений': 'Mobile Apps', // Mobile App Development
+  'Компьютерная графика и мультимедиа': 'Graphics & Multimedia', // Computer Graphics and Multimedia
+  'Информационная безопасность': 'InfoSec', // Information Security
+  'Технические средства информатизации': 'IT Hardware', // Technical Means of Informatisation
+  'Структуры данных': 'Data Structures',
+  'Производственная практика': 'Internship', // Industrial Internship
+}
