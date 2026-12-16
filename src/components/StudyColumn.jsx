@@ -40,16 +40,18 @@ function setup(s, live) {
   const linkDrums = () => {
     const { svg, labels, paths, nodes } = live.current
     const area = svg?.getBoundingClientRect()
-    // До 768 px линий нет: колонна над списком. Пустые элементы — страница как раз уходит
+    // Пустые элементы или нулевой размер — страница как раз уходит или ещё не показана
     if (!area?.width || labels.some((label) => !label)) return
     const turnX = Math.round(stage.getBoundingClientRect().left - area.left) // первый излом — у левого края колонны
     labels.forEach((label, index) => {
       const middle = column.baseHeight + (column.shaft * (index + 0.5)) / 4
       const [x, y] = project(rest.vp, [-DRUM_EDGE, middle, 0], rest.shift)
       const [endX, endY] = [((x + 1) / 2) * area.width, ((1 - y) / 2) * area.height].map(Math.round)
+      // Линия начинается справа от названия с подписью курса, на высоте строки с названием
       const box = label.getBoundingClientRect()
+      const title = label.firstElementChild.getBoundingClientRect()
       const startX = Math.round(box.right - area.left + gap)
-      const startY = Math.round(box.top - area.top + box.height / 2)
+      const startY = Math.round(title.top - area.top + title.height / 2)
       const knee = Math.round(turnX + (endX - turnX) * 0.6)
       const d = `M${startX},${startY} H${turnX} L${knee},${endY} H${endX}`
       if (drawn[index] === d) return
@@ -82,7 +84,7 @@ function setup(s, live) {
     layout() {
       const { width, height } = stage.getBoundingClientRect()
       camera = stageCamera(s, stage, {
-        unit: Math.min(height / 9.6, width / 4.2),
+        unit: Math.min(height / 9.6, width / 4.6), // по ширине — с запасом: капитель при повороте шире ствола
         eyeY: 7.4,
         targetY: 3.6,
         fov: 0.55,
@@ -202,7 +204,8 @@ export default function StudyColumn({ semesters }) {
                 aria-expanded={index === active && index < settled}
                 onClick={() => go(index)}
               >
-                {semester.title} <span className="semester-note">{semester.note}</span>
+                <span className="semester-title">{semester.title}</span>{' '}
+                <span className="semester-note">{semester.note}</span>
               </button>
               <div className="semester-fold">
                 <div className="semester-content">{semester.content}</div>

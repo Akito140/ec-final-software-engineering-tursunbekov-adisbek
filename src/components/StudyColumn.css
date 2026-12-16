@@ -1,48 +1,71 @@
 /* Колонна из четырёх семестров. Пока листают .study-track, .study-view стоит на месте и колонна растёт.
-   Телефон: колонна сверху, список под ней. С 768 px — список слева, колонна справа. */
+   На любой ширине список слева, колонна справа, от названий к барабанам идут линии.
+   Список снизу вверх, как этажи: семестр 1 — у нижнего барабана, и линии не пересекаются.
+   В разметке порядок прежний, 1 → 4: так его читает экранный чтец и проходит Tab.
+   Текст семестра открывается в одном месте под списком и ничего не сдвигает: на телефоне — во всю ширину,
+   колонна заканчивается над ним; с 768 px — в левой половине. */
 
 .study-track {
   height: 380svh;
 }
 
 .study-view {
+  /* Место под предметы семестра на телефоне — по самому длинному, семестру 3: 4 темы и 7 предметов.
+     На 320 px длинные названия переносятся, выходит 15 строк по 16 px × 1.4. Над текстом и под ним — по --text-gap */
+  --text-lines: 15;
+  --text-gap: var(--space-4);
+  --text-room: calc(var(--text-lines) * var(--text-s) * 1.4 + 2 * var(--text-gap));
+
   position: sticky;
   top: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--space-4);
   height: 100svh;
   min-height: 540px;
   overflow: hidden;
   padding-inline: var(--edge);
-  padding-bottom: var(--space-5);
 }
 
+/* Колонна справа. На телефоне она заканчивается над местом для текста */
 .study-stage {
-  margin-block: var(--space-5) var(--space-6);
+  grid-area: 1 / 2;
+  margin-block: var(--space-6) calc(var(--text-room) + var(--space-5));
 }
 
+/* На телефоне список занимает всю ширину, чтобы текст семестра шёл во всю строку.
+   Названия короткие и стоят у левого края — колонну справа не закрывают */
 .semesters {
   position: relative;
   z-index: 1;
-  align-self: center;
+  grid-area: 1 / 1 / 2 / 3;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-1);
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--text-room);
   list-style: none;
 }
 
-/* Телефон: пол с точками растворяется перед списком */
+/* Телефон: под текстом семестра пол с точками растворяется, чтобы текст читался */
 .semesters::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--space-6)) calc(-1 * var(--page-padding)) calc(-1 * var(--space-5));
+  inset: auto calc(-1 * var(--edge)) 0;
+  height: calc(var(--text-room) + var(--space-6));
   z-index: -1;
-  background: linear-gradient(transparent, var(--color-lapis) var(--space-6));
+  background: linear-gradient(transparent, var(--color-lapis) var(--space-7));
 }
 
+/* На телефоне название и курс под ним как раз занимают высоту кнопки, отступы не нужны */
 .semesters button {
   min-height: var(--tap-size);
-  padding: var(--space-1) 0;
+  padding: 0;
   border: 0;
+  vertical-align: top; /* без места под хвосты букв строки: пункт списка ровно с кнопку */
   background: none;
   color: var(--color-quiet-on-dark);
   font: var(--weight-display) clamp(24px, 3.4vw, 48px) / 1.15 var(--font-display);
@@ -68,7 +91,6 @@
 .semester-links {
   position: absolute;
   inset: 0;
-  display: none;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -104,44 +126,60 @@
   stroke: var(--color-parchment);
 }
 
-/* Высота складки плавно растёт от 0 до высоты текста. visibility прячет закрытый текст и от экранного чтеца */
+/* Все тексты в одном месте: на телефоне — в месте под списком, во всю ширину. Короткий текст начинается там же,
+   где длинный. Старый гаснет, новый проявляется следом. visibility прячет закрытый текст и от экранного чтеца */
 .semester-fold {
-  display: grid;
-  grid-template-rows: 0fr;
+  position: absolute;
+  inset: calc(100% - var(--text-room) + var(--text-gap)) 0 auto;
   visibility: hidden;
+  opacity: 0;
   transition:
-    grid-template-rows var(--duration-page) var(--ease),
-    visibility var(--duration-page);
+    opacity var(--duration-fast) var(--ease),
+    visibility var(--duration-fast);
 }
 
 [aria-expanded='true'] + .semester-fold {
-  grid-template-rows: 1fr;
   visibility: visible;
+  opacity: 1;
+  transition-delay: var(--duration-fast);
 }
 
-/* Курс — мелко рядом с названием семестра */
+/* По названию считается высота линии к барабану: блок высотой в строку, как и сама строка */
+.semester-title {
+  display: inline-block;
+}
+
+/* Курс — мелко под названием семестра: рядом он не помещается слева от колонны */
 .semester-note {
-  margin-left: var(--space-2);
+  display: block;
   font: var(--weight-text) var(--text-s) / 1 var(--font-body);
   letter-spacing: 0;
 }
 
-/* Предметы плотно: колонна и все четыре семестра помещаются на один экран */
+/* Предметы плотно, 16 px: на телефоне самый длинный семестр помещается под колонной.
+   Длинное название делится на две строки поровну, а не «Профессиональная математика / 1» */
 .semester-content {
-  overflow: hidden;
   font-size: var(--text-s);
   line-height: 1.4;
+  text-wrap: balance;
 }
 
+/* На телефоне темы идут подряд: их отделяет цвет названия, а не воздух */
 .semester-content .subject-areas {
-  gap: var(--space-1);
-  padding-bottom: var(--space-3); /* на телефоне под текстом сразу стоит следующий семестр */
+  gap: 0;
 }
 
 /* Названия тем — небесным, сами предметы — белым: сначала читается предмет */
 .semester-content dt {
   color: var(--color-muted-on-dark);
-  line-height: inherit;
+}
+
+/* На телефоне тема — обычная строка, без лишнего воздуха: межстрочный 1.6 из SubjectAreas.css здесь не нужен.
+   С 768 px тема стоит сбоку от своих предметов, там он остаётся */
+@media (max-width: 767px) {
+  .semester-content .subject-area dt {
+    line-height: inherit;
+  }
 }
 
 .semester-content p {
@@ -153,56 +191,61 @@
   margin-top: var(--space-2);
 }
 
+/* На 320 px высоты в обрез: названия семестров стоят теснее. С 375 px переносов меньше — 13 строк,
+   и места хватает на поля пошире */
+@media (min-width: 375px) {
+  .study-view {
+    --text-lines: 13;
+    --text-gap: var(--space-5);
+  }
+
+  .semesters {
+    gap: var(--space-2);
+  }
+}
+
+/* С 768 px: список посередине левой половины, под ним — постоянное место для предметов
+   (самый длинный семестр — 8 строк): текст открывается там, названия и линии к ним не двигаются */
 @media (min-width: 768px) {
   .study-view {
-    grid-template-rows: 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding-bottom: 0;
+    column-gap: 0;
   }
 
   .study-stage {
-    order: 1;
     margin-block: var(--space-8);
   }
 
-  /* Список снизу вверх, как этажи: семестр 1 — у нижнего барабана, и линии не пересекаются.
-     В разметке порядок прежний, 1 → 4: так его читает экранный чтец и проходит Tab.
-     Под списком — постоянное место для предметов семестра (самый длинный — 8 строк):
-     текст открывается там, названия и линии к ним не двигаются */
   .semesters {
-    display: flex;
-    flex-direction: column-reverse;
+    grid-area: 1 / 1;
+    align-self: center;
     gap: var(--space-3);
     margin-bottom: calc(8lh + var(--space-6));
-  }
-
-  /* Все тексты в одном месте под списком. Старый гаснет, новый проявляется следом */
-  .semester-fold {
-    position: absolute;
-    inset: calc(100% + var(--space-6)) 0 auto;
-    grid-template-rows: 1fr;
-    opacity: 0;
-    transition:
-      opacity var(--duration-fast) var(--ease),
-      visibility var(--duration-fast);
-  }
-
-  [aria-expanded='true'] + .semester-fold {
-    opacity: 1;
-    transition-delay: var(--duration-fast);
-  }
-
-  .semester-links {
-    display: block;
+    padding: 0;
   }
 
   .semesters::before {
     content: none;
   }
 
+  .semesters button {
+    padding-block: var(--space-1);
+  }
+
+  .semester-note {
+    display: inline;
+    margin-left: var(--space-2);
+  }
+
+  .semester-fold {
+    inset: calc(100% + var(--space-6)) 0 auto;
+  }
+
+  .semester-content {
+    text-wrap: wrap;
+  }
+
   .semester-content .subject-areas {
     gap: var(--space-2);
-    padding-bottom: 0;
   }
 }
 
