@@ -177,7 +177,6 @@ export const en = {
     },
     faqTitle: 'Frequently asked questions',
   },
-
   questionForm: {
     title: 'Ask a question',
     lead: 'Didn’t find your answer among the frequently asked questions? Write your own.',
